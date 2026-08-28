@@ -1,0 +1,77 @@
+{
+  "$defs": {
+    "AgentCapability": {
+      "enum": [
+        "knowledge_search",
+        "rule_explain",
+        "run_analyze",
+        "run_status_read",
+        "score_result_read",
+        "comparison_result_read",
+        "data_quality_read",
+        "jira_issue_read",
+        "report_fact_read"
+      ],
+      "title": "AgentCapability",
+      "type": "string"
+    },
+    "AgentKey": {
+      "enum": [
+        "basic_qa",
+        "kei_explain",
+        "comparison_insight",
+        "jira_analysis",
+        "report_draft"
+      ],
+      "title": "AgentKey",
+      "type": "string"
+    },
+    "RouteTargetType": {
+      "enum": [
+        "dify_app",
+        "business_service"
+      ],
+      "title": "RouteTargetType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agentKey": {
+      "$ref": "#/$defs/AgentKey"
+    },
+    "capabilities": {
+      "items": {
+        "$ref": "#/$defs/AgentCapability"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": "agent-route.v1",
+      "default": "agent-route.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "targetRef": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Targetref",
+      "type": "string"
+    },
+    "targetType": {
+      "$ref": "#/$defs/RouteTargetType"
+    }
+  },
+  "required": [
+    "agentKey",
+    "targetType",
+    "targetRef",
+    "capabilities"
+  ],
+  "title": "AgentRouteV1",
+  "type": "object"
+}

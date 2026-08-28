@@ -1,0 +1,345 @@
+{
+  "$defs": {
+    "FeishuChatType": {
+      "enum": [
+        "p2p",
+        "group"
+      ],
+      "title": "FeishuChatType",
+      "type": "string"
+    },
+    "FeishuEventHeader": {
+      "additionalProperties": false,
+      "properties": {
+        "app_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "App Id",
+          "type": "string"
+        },
+        "create_time": {
+          "pattern": "^[0-9]{10,16}$",
+          "title": "Create Time",
+          "type": "string"
+        },
+        "event_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "im.message.receive_v1",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "tenant_key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Tenant Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "create_time",
+        "tenant_key",
+        "app_id"
+      ],
+      "title": "FeishuEventHeader",
+      "type": "object"
+    },
+    "FeishuEventSender": {
+      "additionalProperties": false,
+      "properties": {
+        "sender_id": {
+          "$ref": "#/$defs/FeishuSenderId"
+        },
+        "sender_type": {
+          "$ref": "#/$defs/FeishuSenderType"
+        },
+        "tenant_key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Tenant Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sender_id",
+        "sender_type",
+        "tenant_key"
+      ],
+      "title": "FeishuEventSender",
+      "type": "object"
+    },
+    "FeishuMention": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/FeishuMentionId"
+        },
+        "key": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "tenant_key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Tenant Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "id",
+        "name",
+        "tenant_key"
+      ],
+      "title": "FeishuMention",
+      "type": "object"
+    },
+    "FeishuMentionId": {
+      "additionalProperties": false,
+      "properties": {
+        "open_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Open Id",
+          "type": "string"
+        },
+        "union_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Union Id"
+        },
+        "user_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Id"
+        }
+      },
+      "required": [
+        "open_id"
+      ],
+      "title": "FeishuMentionId",
+      "type": "object"
+    },
+    "FeishuMessageReceiveEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "message": {
+          "$ref": "#/$defs/FeishuTextMessage"
+        },
+        "sender": {
+          "$ref": "#/$defs/FeishuEventSender"
+        }
+      },
+      "required": [
+        "sender",
+        "message"
+      ],
+      "title": "FeishuMessageReceiveEvent",
+      "type": "object"
+    },
+    "FeishuSenderId": {
+      "additionalProperties": false,
+      "properties": {
+        "open_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Open Id",
+          "type": "string"
+        },
+        "union_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Union Id"
+        },
+        "user_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Id"
+        }
+      },
+      "required": [
+        "open_id"
+      ],
+      "title": "FeishuSenderId",
+      "type": "object"
+    },
+    "FeishuSenderType": {
+      "enum": [
+        "user",
+        "bot",
+        "app"
+      ],
+      "title": "FeishuSenderType",
+      "type": "string"
+    },
+    "FeishuTextMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "chat_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Chat Id",
+          "type": "string"
+        },
+        "chat_type": {
+          "$ref": "#/$defs/FeishuChatType"
+        },
+        "content": {
+          "maxLength": 8192,
+          "minLength": 2,
+          "title": "Content",
+          "type": "string"
+        },
+        "create_time": {
+          "pattern": "^[0-9]{10,16}$",
+          "title": "Create Time",
+          "type": "string"
+        },
+        "mentions": {
+          "items": {
+            "$ref": "#/$defs/FeishuMention"
+          },
+          "maxItems": 50,
+          "title": "Mentions",
+          "type": "array"
+        },
+        "message_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Message Id",
+          "type": "string"
+        },
+        "message_type": {
+          "const": "text",
+          "title": "Message Type",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "root_id": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Root Id"
+        }
+      },
+      "required": [
+        "message_id",
+        "create_time",
+        "chat_id",
+        "chat_type",
+        "message_type",
+        "content"
+      ],
+      "title": "FeishuTextMessage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Strict normalized v2.0 ``im.message.receive_v1`` domain event.",
+  "properties": {
+    "event": {
+      "$ref": "#/$defs/FeishuMessageReceiveEvent"
+    },
+    "header": {
+      "$ref": "#/$defs/FeishuEventHeader"
+    },
+    "schema": {
+      "const": "2.0",
+      "title": "Schema",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "header",
+    "event"
+  ],
+  "title": "FeishuV2MessageReceiveEnvelope",
+  "type": "object"
+}

@@ -1,0 +1,21 @@
+{
+  "classification": "S2",
+  "confidence": 1.0,
+  "createdById": "system-synthetic-001",
+  "createdByType": "system",
+  "evidenceType": "measurement",
+  "excerpt": "Synthetic measurement excerpt; no business data.",
+  "id": "evidence-synthetic-001",
+  "permissionScopeId": "scope-synthetic-001",
+  "schemaVersion": "evidence.v1",
+  "sourceHash": "8888888888888888888888888888888888888888888888888888888888888888",
+  "sourceId": "file-synthetic-001",
+  "sourceKind": "lab_result_cell",
+  "sourceLocator": {
+    "cellRange": "B2:C2",
+    "kind": "sheet_cell",
+    "sheet": "Synthetic Measurements"
+  },
+  "testRunId": "test-run-synthetic-001",
+  "validationStatus": "valid"
+}

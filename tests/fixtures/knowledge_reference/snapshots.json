@@ -1,0 +1,387 @@
+{
+  "implementation": {
+    "functions": [
+      "buildRetrievalPlan",
+      "getKnowledgeStatus",
+      "search"
+    ],
+    "runtime": "bundled-from-pinned-typescript"
+  },
+  "knowledgeStatusIdle": {
+    "buildRunId": null,
+    "degraded": false,
+    "documentCount": 0,
+    "durationMs": null,
+    "embeddedChunkCount": 0,
+    "embeddingEnabled": false,
+    "evidenceCount": 0,
+    "indexVersion": "none",
+    "lastBuildAt": null,
+    "lastBuildStatus": "idle",
+    "lastErrorSummary": null,
+    "parseFailedCount": 0,
+    "sectionCount": 0,
+    "skippedCount": 0,
+    "sourceSpecJson": null,
+    "vectorIndexAvailable": false
+  },
+  "knowledgeStatusSuccess": {
+    "buildRunId": "synthetic-run-1",
+    "degraded": false,
+    "documentCount": 1,
+    "durationMs": 1000,
+    "embeddedChunkCount": 0,
+    "embeddingEnabled": false,
+    "evidenceCount": 1,
+    "indexVersion": "synthetic-run-1",
+    "lastBuildAt": "2025-01-01T00:00:01.000Z",
+    "lastBuildStatus": "success",
+    "lastErrorSummary": null,
+    "parseFailedCount": 0,
+    "sectionCount": 1,
+    "skippedCount": 0,
+    "sourceSpecJson": "{\"type\":\"local_dir\",\"path\":\"synthetic/reference\"}",
+    "vectorIndexAvailable": false
+  },
+  "outOfDomainResult": {
+    "candidates": [],
+    "evidence": [],
+    "meta": {
+      "degraded": false,
+      "entryLayer": "L3",
+      "scopeApplied": false,
+      "strategy": "evidence_first"
+    },
+    "plan": {
+      "budget": {
+        "maxCandidates": 10,
+        "maxEvidenceChunks": 10
+      },
+      "execution": {
+        "entryLayer": "L3",
+        "strategy": "evidence_first",
+        "targetLayers": [
+          "L3",
+          "L1"
+        ]
+      },
+      "intent": {
+        "mode": "lookup",
+        "questionType": "open"
+      },
+      "meta": {
+        "planVersion": "1.0.0",
+        "plannedBy": "default_planner"
+      },
+      "query": "synthetic out of domain"
+    },
+    "query": "synthetic out of domain",
+    "strategy": "evidence_first"
+  },
+  "retrievalPlans": {
+    "explore": {
+      "budget": {
+        "maxCandidates": 12,
+        "maxEvidenceChunks": 24
+      },
+      "execution": {
+        "entryLayer": "L1",
+        "strategy": "evidence_first",
+        "targetLayers": [
+          "L3",
+          "L1"
+        ]
+      },
+      "intent": {
+        "mode": "explore",
+        "questionType": "comparison"
+      },
+      "meta": {
+        "planVersion": "1.0.0",
+        "plannedBy": "default_planner"
+      },
+      "query": "比较两个 synthetic 方案"
+    },
+    "hinted": {
+      "budget": {
+        "maxCandidates": 3,
+        "maxEvidenceChunks": 6
+      },
+      "execution": {
+        "entryLayer": "L3",
+        "strategy": "evidence_first",
+        "targetLayers": [
+          "L3",
+          "L1"
+        ]
+      },
+      "intent": {
+        "mode": "lookup",
+        "questionType": "fact"
+      },
+      "meta": {
+        "planVersion": "1.0.0",
+        "plannedBy": "skill"
+      },
+      "query": "synthetic 原始问题",
+      "scope": {
+        "docTypes": [
+          "markdown"
+        ],
+        "paths": [
+          "synthetic/reference.md"
+        ],
+        "tags": [
+          "synthetic"
+        ]
+      }
+    },
+    "lookup": {
+      "budget": {
+        "maxCandidates": 10,
+        "maxEvidenceChunks": 10
+      },
+      "execution": {
+        "entryLayer": "L3",
+        "strategy": "evidence_first",
+        "targetLayers": [
+          "L3",
+          "L1"
+        ]
+      },
+      "intent": {
+        "mode": "lookup",
+        "questionType": "definition"
+      },
+      "meta": {
+        "planVersion": "1.0.0",
+        "plannedBy": "default_planner"
+      },
+      "query": "synthetic 状态是什么"
+    },
+    "map": {
+      "budget": {
+        "maxCandidates": 10,
+        "maxEvidenceChunks": 10
+      },
+      "execution": {
+        "entryLayer": "L0",
+        "strategy": "structure_first",
+        "targetLayers": [
+          "L0",
+          "L1",
+          "L3"
+        ]
+      },
+      "intent": {
+        "mode": "map",
+        "questionType": "fact"
+      },
+      "meta": {
+        "planVersion": "1.0.0",
+        "plannedBy": "default_planner"
+      },
+      "query": "synthetic 包含哪些模块"
+    },
+    "read": {
+      "budget": {
+        "maxCandidates": 6,
+        "maxEvidenceChunks": 12
+      },
+      "execution": {
+        "entryLayer": "L1",
+        "strategy": "structure_first",
+        "targetLayers": [
+          "L1",
+          "L3"
+        ]
+      },
+      "intent": {
+        "mode": "read",
+        "questionType": "howto"
+      },
+      "meta": {
+        "planVersion": "1.0.0",
+        "plannedBy": "default_planner"
+      },
+      "query": "如何阅读 synthetic 设计"
+    }
+  },
+  "retrievalResult": {
+    "candidates": [
+      {
+        "content": "Synthetic alpha evidence for deterministic retrieval.",
+        "document": "Synthetic Reference",
+        "id": "synthetic-evidence-1",
+        "path": "synthetic/reference.md",
+        "score": 0,
+        "section": "Synthetic Overview",
+        "source": "fts",
+        "title": "Synthetic Reference"
+      }
+    ],
+    "evidence": [
+      {
+        "content": "Synthetic alpha evidence for deterministic retrieval.",
+        "document": "Synthetic Reference",
+        "documentId": "synthetic-document-1",
+        "endLine": 2,
+        "path": "synthetic/reference.md",
+        "section": "Synthetic Overview",
+        "sectionId": "synthetic-section-1",
+        "source": "fts",
+        "startLine": 1
+      }
+    ],
+    "meta": {
+      "degraded": false,
+      "entryLayer": "L3",
+      "scopeApplied": false,
+      "strategy": "evidence_first"
+    },
+    "plan": {
+      "budget": {
+        "maxCandidates": 3,
+        "maxEvidenceChunks": 6
+      },
+      "execution": {
+        "entryLayer": "L3",
+        "strategy": "evidence_first",
+        "targetLayers": [
+          "L3",
+          "L1"
+        ]
+      },
+      "intent": {
+        "mode": "lookup",
+        "questionType": "open"
+      },
+      "meta": {
+        "planVersion": "1.0.0",
+        "plannedBy": "default_planner"
+      },
+      "query": "synthetic alpha"
+    },
+    "query": "synthetic alpha",
+    "strategy": "evidence_first"
+  },
+  "schemaVersion": "knowledge-reference-runtime.v2",
+  "sourceCommit": "59b8b513bb40909e214b2f47758d99336dcaca7b",
+  "syntheticInputs": {
+    "planInputs": {
+      "explore": {
+        "execution": {
+          "mode": "explore"
+        },
+        "query": "比较两个 synthetic 方案"
+      },
+      "hinted": {
+        "planHints": {
+          "budget": {
+            "maxCandidates": 3,
+            "maxEvidenceChunks": 6
+          },
+          "domain": {
+            "decision": "in_domain",
+            "reason": "synthetic fixture"
+          },
+          "execution": {
+            "allowFallback": false,
+            "entryLayer": "L3",
+            "mode": "lookup",
+            "strategy": "evidence_first"
+          },
+          "filters": {
+            "exclude": [
+              "excluded"
+            ],
+            "mustInclude": [
+              "alpha"
+            ],
+            "shouldInclude": [
+              "synthetic"
+            ]
+          },
+          "hints": {
+            "preferredDocuments": [
+              "Synthetic Reference"
+            ],
+            "preferredSections": [
+              "Synthetic Overview"
+            ],
+            "resultStyle": "compact"
+          },
+          "intent": {
+            "questionType": "fact"
+          },
+          "meta": {
+            "plannedBy": "skill",
+            "skillName": "synthetic-skill"
+          },
+          "queryAliases": [
+            "synthetic alias"
+          ],
+          "rewrittenQuery": "synthetic alpha",
+          "scope": {
+            "docTypes": [
+              "markdown"
+            ],
+            "paths": [
+              "synthetic/reference.md"
+            ],
+            "tags": [
+              "synthetic"
+            ]
+          }
+        },
+        "query": "synthetic 原始问题"
+      },
+      "lookup": {
+        "execution": {
+          "mode": "lookup"
+        },
+        "query": "synthetic 状态是什么"
+      },
+      "map": {
+        "execution": {
+          "mode": "map"
+        },
+        "query": "synthetic 包含哪些模块"
+      },
+      "read": {
+        "execution": {
+          "mode": "read"
+        },
+        "query": "如何阅读 synthetic 设计"
+      }
+    },
+    "sourceSpecs": [
+      {
+        "exclude": [
+          "**/excluded/**"
+        ],
+        "include": [
+          "**/*.md"
+        ],
+        "path": "synthetic/reference",
+        "type": "local_dir"
+      },
+      {
+        "path": "synthetic/reference.md",
+        "type": "local_file"
+      },
+      {
+        "knowledgeBase": "synthetic-kb",
+        "type": "honghu"
+      },
+      {
+        "spaceId": "synthetic-space",
+        "type": "feishu"
+      },
+      {
+        "folderToken": "synthetic-folder",
+        "type": "feishu_drive"
+      }
+    ]
+  }
+}

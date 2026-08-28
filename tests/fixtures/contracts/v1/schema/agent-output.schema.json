@@ -1,0 +1,462 @@
+{
+  "$defs": {
+    "AgentConclusionCode": {
+      "enum": [
+        "analysis_completed",
+        "evidence_insufficient",
+        "conflict_requires_review",
+        "score_results_available",
+        "processing_failed"
+      ],
+      "title": "AgentConclusionCode",
+      "type": "string"
+    },
+    "AgentConclusionV1": {
+      "additionalProperties": false,
+      "description": "Candidate narrative; formal numeric facts remain ScoreResult references only.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/AgentConclusionCode"
+        },
+        "subjectRefs": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Subjectrefs",
+          "type": "array"
+        },
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "text"
+      ],
+      "title": "AgentConclusionV1",
+      "type": "object"
+    },
+    "AgentFindingV1": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidenceRefs": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Evidencerefs",
+          "type": "array"
+        },
+        "findingType": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Findingtype",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Limitations",
+          "type": "array"
+        },
+        "risk": {
+          "$ref": "#/$defs/RiskLevel"
+        },
+        "ruleRefs": {
+          "items": {
+            "$ref": "#/$defs/AgentRuleReferenceV1"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Rulerefs",
+          "type": "array"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "findingType",
+        "title",
+        "severity",
+        "evidenceRefs",
+        "ruleRefs",
+        "confidence",
+        "risk"
+      ],
+      "title": "AgentFindingV1",
+      "type": "object"
+    },
+    "AgentFormulaReferenceV1": {
+      "additionalProperties": false,
+      "properties": {
+        "formulaHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Formulahash",
+          "type": "string"
+        },
+        "formulaId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Formulaid",
+          "type": "string"
+        },
+        "sourceDocumentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Sourcedocumentid",
+          "type": "string"
+        },
+        "sourceHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sourcehash",
+          "type": "string"
+        },
+        "sourceLocator": {
+          "discriminator": {
+            "mapping": {
+              "document_section": "#/$defs/DocumentSectionLocatorV1",
+              "knowledge_document": "#/$defs/KnowledgeDocumentLocatorV1",
+              "sheet_cell": "#/$defs/SheetCellLocatorV1",
+              "time_range": "#/$defs/TimeRangeLocatorV1"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/DocumentSectionLocatorV1"
+            },
+            {
+              "$ref": "#/$defs/SheetCellLocatorV1"
+            },
+            {
+              "$ref": "#/$defs/TimeRangeLocatorV1"
+            },
+            {
+              "$ref": "#/$defs/KnowledgeDocumentLocatorV1"
+            }
+          ],
+          "title": "Sourcelocator"
+        },
+        "version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "formulaId",
+        "version",
+        "formulaHash",
+        "sourceDocumentId",
+        "sourceLocator",
+        "sourceHash"
+      ],
+      "title": "AgentFormulaReferenceV1",
+      "type": "object"
+    },
+    "AgentOutputStatus": {
+      "enum": [
+        "success",
+        "insufficient_data",
+        "conflict",
+        "failed"
+      ],
+      "title": "AgentOutputStatus",
+      "type": "string"
+    },
+    "AgentRuleReferenceV1": {
+      "additionalProperties": false,
+      "properties": {
+        "ruleAtomId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Ruleatomid",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ruleAtomId",
+        "version"
+      ],
+      "title": "AgentRuleReferenceV1",
+      "type": "object"
+    },
+    "DocumentSectionLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "document_section",
+          "default": "document_section",
+          "title": "Kind",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "maximum": 100000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "section": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Section",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section"
+      ],
+      "title": "DocumentSectionLocatorV1",
+      "type": "object"
+    },
+    "KnowledgeDocumentLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "documentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "kind": {
+          "const": "knowledge_document",
+          "default": "knowledge_document",
+          "title": "Kind",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "segmentId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segmentid"
+        }
+      },
+      "required": [
+        "documentId"
+      ],
+      "title": "KnowledgeDocumentLocatorV1",
+      "type": "object"
+    },
+    "RiskLevel": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "blocker",
+        "critical",
+        "major",
+        "minor",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SheetCellLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cellRange": {
+          "maxLength": 40,
+          "minLength": 2,
+          "pattern": "^[A-Z]{1,3}[1-9][0-9]*(?::[A-Z]{1,3}[1-9][0-9]*)?$",
+          "title": "Cellrange",
+          "type": "string"
+        },
+        "kind": {
+          "const": "sheet_cell",
+          "default": "sheet_cell",
+          "title": "Kind",
+          "type": "string"
+        },
+        "sheet": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Sheet",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sheet",
+        "cellRange"
+      ],
+      "title": "SheetCellLocatorV1",
+      "type": "object"
+    },
+    "TimeRangeLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "endMs": {
+          "exclusiveMinimum": 0,
+          "maximum": 86400000,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "time_range",
+          "default": "time_range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "startMs": {
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startMs",
+        "endMs"
+      ],
+      "title": "TimeRangeLocatorV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conclusion": {
+      "$ref": "#/$defs/AgentConclusionV1"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/AgentFindingV1"
+      },
+      "maxItems": 100,
+      "title": "Findings",
+      "type": "array"
+    },
+    "formulaRefs": {
+      "items": {
+        "$ref": "#/$defs/AgentFormulaReferenceV1"
+      },
+      "maxItems": 50,
+      "title": "Formularefs",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Limitations",
+      "type": "array"
+    },
+    "needsHumanReview": {
+      "title": "Needshumanreview",
+      "type": "boolean"
+    },
+    "runId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Runid",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "agent-output.v1",
+      "default": "agent-output.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "scoreResultRefs": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Scoreresultrefs",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/AgentOutputStatus"
+    }
+  },
+  "required": [
+    "runId",
+    "status",
+    "conclusion",
+    "needsHumanReview"
+  ],
+  "title": "AgentOutputV1",
+  "type": "object"
+}

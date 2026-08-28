@@ -1,0 +1,22 @@
+{
+  "agentKey": "comparison_insight",
+  "conversationId": "conversation-synthetic-001",
+  "entities": {
+    "subjectCount": 2
+  },
+  "intent": "comparison",
+  "knowledgeVersion": "SYNTHETIC-KNOWLEDGE-V1",
+  "pageContext": {
+    "activeRunRef": "run-synthetic-001",
+    "schemaVersion": "page-context.v1",
+    "selectedComparisonRef": null,
+    "selectedScoreResultRef": null,
+    "selectedSubjectRefs": [
+      "subject-synthetic-a",
+      "subject-synthetic-b"
+    ],
+    "selectedView": null
+  },
+  "query": "Compare two synthetic result references.",
+  "schemaVersion": "parsed-query.v1"
+}

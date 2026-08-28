@@ -1,0 +1,62 @@
+{
+  "$defs": {
+    "FeishuChatType": {
+      "enum": [
+        "p2p",
+        "group"
+      ],
+      "title": "FeishuChatType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Untrusted channel identifiers that must be resolved by the server.",
+  "properties": {
+    "appId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Appid",
+      "type": "string"
+    },
+    "chatId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Chatid",
+      "type": "string"
+    },
+    "chatType": {
+      "$ref": "#/$defs/FeishuChatType"
+    },
+    "openId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Openid",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "feishu-identity-key.v1",
+      "default": "feishu-identity-key.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "tenantKey": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "title": "Tenantkey",
+      "type": "string"
+    }
+  },
+  "required": [
+    "appId",
+    "tenantKey",
+    "openId",
+    "chatId",
+    "chatType"
+  ],
+  "title": "FeishuInboundIdentityKey",
+  "type": "object"
+}

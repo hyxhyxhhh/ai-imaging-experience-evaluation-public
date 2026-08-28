@@ -1,0 +1,6612 @@
+{
+  "components": {
+    "schemas": {
+      "AdvisorAnswerMode": {
+        "enum": [
+          "professional_direct",
+          "deep_analysis",
+          "macro_guide",
+          "executive_brief"
+        ],
+        "title": "AdvisorAnswerMode",
+        "type": "string"
+      },
+      "AdvisorCitation": {
+        "additionalProperties": false,
+        "properties": {
+          "evidenceId": {
+            "maxLength": 240,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+            "title": "Evidenceid",
+            "type": "string"
+          },
+          "locator": {
+            "$ref": "#/components/schemas/EvidenceLocator"
+          },
+          "retrievedAt": {
+            "format": "date-time",
+            "title": "Retrievedat",
+            "type": "string"
+          },
+          "sourceType": {
+            "$ref": "#/components/schemas/AdvisorySourceType"
+          },
+          "title": {
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidenceId",
+          "sourceType",
+          "title",
+          "locator",
+          "retrievedAt"
+        ],
+        "title": "AdvisorCitation",
+        "type": "object"
+      },
+      "AdvisorConflict": {
+        "additionalProperties": false,
+        "properties": {
+          "conflictId": {
+            "maxLength": 240,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+            "title": "Conflictid",
+            "type": "string"
+          },
+          "evidenceRefs": {
+            "items": {
+              "maxLength": 240,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 2,
+            "title": "Evidencerefs",
+            "type": "array"
+          },
+          "judgement": {
+            "maxLength": 800,
+            "minLength": 1,
+            "title": "Judgement",
+            "type": "string"
+          },
+          "rationale": {
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Rationale",
+            "type": "string"
+          }
+        },
+        "required": [
+          "conflictId",
+          "evidenceRefs",
+          "judgement",
+          "rationale"
+        ],
+        "title": "AdvisorConflict",
+        "type": "object"
+      },
+      "AdvisorConflictTruncationReason": {
+        "enum": [
+          "advisor_conflict_budget"
+        ],
+        "title": "AdvisorConflictTruncationReason",
+        "type": "string"
+      },
+      "AdvisorySourceType": {
+        "enum": [
+          "confirmed_result",
+          "approved_knowledge",
+          "public_web",
+          "formal_tool_result"
+        ],
+        "title": "AdvisorySourceType",
+        "type": "string"
+      },
+      "AnswerStatus": {
+        "enum": [
+          "success",
+          "insufficient",
+          "conflict",
+          "unsupported",
+          "unverified"
+        ],
+        "title": "AnswerStatus",
+        "type": "string"
+      },
+      "AssistantAnswer": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Answer",
+            "type": "string"
+          },
+          "assistantPayload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssistantPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "maxItems": 20,
+            "title": "Citations",
+            "type": "array"
+          },
+          "demoMode": {
+            "title": "Demomode",
+            "type": "boolean"
+          },
+          "knowledgeVersion": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Knowledgeversion",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Limitations",
+            "type": "array"
+          },
+          "provider": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Provider",
+            "type": "string"
+          },
+          "providerConversationId": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Providerconversationid"
+          },
+          "providerMessageId": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Providermessageid"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnswerStatus"
+          },
+          "traceId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "answer",
+          "knowledgeVersion",
+          "provider",
+          "traceId",
+          "demoMode"
+        ],
+        "title": "AssistantAnswer",
+        "type": "object"
+      },
+      "AssistantAnswerContentV1": {
+        "additionalProperties": false,
+        "properties": {
+          "advisorProjection": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IntelligentAdvisorProjection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "analysisSummary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicAnalysisSummaryV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assistantPayload": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AssistantPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "citationIds": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Citationids",
+            "type": "array"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/FormalKnowledgeCitationV1"
+            },
+            "maxItems": 20,
+            "title": "Citations",
+            "type": "array"
+          },
+          "kind": {
+            "const": "assistant_answer",
+            "default": "assistant_answer",
+            "title": "Kind",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Limitations",
+            "type": "array"
+          },
+          "markdown": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Markdown",
+            "type": "string"
+          },
+          "providerTrace": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProviderTraceV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "runStatusResultIds": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Runstatusresultids",
+            "type": "array"
+          },
+          "scoreResultIds": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Scoreresultids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "markdown"
+        ],
+        "title": "AssistantAnswerContentV1",
+        "type": "object"
+      },
+      "AssistantMessageContent": {
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "$ref": "#/components/schemas/AssistantAnswer"
+          },
+          "kind": {
+            "const": "assistant_answer",
+            "default": "assistant_answer",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer"
+        ],
+        "title": "AssistantMessageContent",
+        "type": "object"
+      },
+      "AssistantPayload": {
+        "additionalProperties": false,
+        "properties": {
+          "contextUpdates": {
+            "$ref": "#/components/schemas/ContextUpdates"
+          },
+          "intent": {
+            "$ref": "#/components/schemas/QueryIntent"
+          },
+          "resultRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resultref"
+          },
+          "schemaVersion": {
+            "const": "assistant-payload.v1",
+            "default": "assistant-payload.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AssistantPayloadStatus"
+          },
+          "turnRef": {
+            "maxLength": 128,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Turnref",
+            "type": "string"
+          },
+          "uiView": {
+            "$ref": "#/components/schemas/UiView"
+          }
+        },
+        "required": [
+          "turnRef",
+          "intent",
+          "status",
+          "uiView"
+        ],
+        "title": "AssistantPayload",
+        "type": "object"
+      },
+      "AssistantPayloadStatus": {
+        "enum": [
+          "ok",
+          "clarification_required",
+          "insufficient",
+          "conflict",
+          "failed"
+        ],
+        "title": "AssistantPayloadStatus",
+        "type": "string"
+      },
+      "BaseTierEvidenceV1": {
+        "additionalProperties": false,
+        "properties": {
+          "evidenceId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Evidenceid",
+            "type": "string"
+          },
+          "locator": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Locator",
+            "type": "string"
+          },
+          "measurementId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Measurementid",
+            "type": "string"
+          },
+          "ruleId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Ruleid",
+            "type": "string"
+          },
+          "sourceId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Sourceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidenceId",
+          "sourceId",
+          "ruleId",
+          "measurementId",
+          "locator"
+        ],
+        "title": "BaseTierEvidenceV1",
+        "type": "object"
+      },
+      "BaseTierResultV1": {
+        "additionalProperties": false,
+        "properties": {
+          "calculationHash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Calculationhash",
+            "type": "string"
+          },
+          "classification": {
+            "enum": [
+              "S1",
+              "S2",
+              "S3",
+              "S4"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/BaseTierEvidenceV1"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "generatedAt": {
+            "format": "date-time",
+            "title": "Generatedat",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BaseTierScoreItemV1"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Items",
+            "type": "array"
+          },
+          "limitation": {
+            "const": "基础档位，不含未具备变量的扣分项",
+            "default": "基础档位，不含未具备变量的扣分项",
+            "title": "Limitation",
+            "type": "string"
+          },
+          "metricLabel": {
+            "const": "最大丢帧数基础档位",
+            "default": "最大丢帧数基础档位",
+            "title": "Metriclabel",
+            "type": "string"
+          },
+          "ownerUserId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Owneruserid",
+            "type": "string"
+          },
+          "permissionScopeId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Permissionscopeid",
+            "type": "string"
+          },
+          "queryKind": {
+            "enum": [
+              "score",
+              "comparison",
+              "explanation",
+              "quality"
+            ],
+            "title": "Querykind",
+            "type": "string"
+          },
+          "resultId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Resultid",
+            "type": "string"
+          },
+          "ruleHash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Rulehash",
+            "type": "string"
+          },
+          "ruleId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Ruleid",
+            "type": "string"
+          },
+          "ruleVersion": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Ruleversion",
+            "type": "string"
+          },
+          "schemaVersion": {
+            "const": "base-tier-result.v1",
+            "default": "base-tier-result.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "scoreSemantics": {
+            "const": "base_tier_only",
+            "default": "base_tier_only",
+            "title": "Scoresemantics",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SourceLocatorV1"
+          },
+          "synthetic": {
+            "const": false,
+            "default": false,
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "tenantId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Tenantid",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resultId",
+          "tenantId",
+          "ownerUserId",
+          "permissionScopeId",
+          "classification",
+          "queryKind",
+          "title",
+          "items",
+          "source",
+          "ruleId",
+          "ruleVersion",
+          "ruleHash",
+          "calculationHash",
+          "evidence",
+          "generatedAt"
+        ],
+        "title": "BaseTierResultV1",
+        "type": "object"
+      },
+      "BaseTierScoreItemV1": {
+        "additionalProperties": false,
+        "properties": {
+          "availability": {
+            "$ref": "#/components/schemas/ScoreAvailability"
+          },
+          "baseTierScore": {
+            "anyOf": [
+              {
+                "maximum": 100.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Basetierscore"
+          },
+          "evidenceId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Evidenceid",
+            "type": "string"
+          },
+          "maximumDroppedFrames": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximumdroppedframes"
+          },
+          "measurementId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Measurementid",
+            "type": "string"
+          },
+          "runLabel": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Runlabel",
+            "type": "string"
+          },
+          "subject": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Subject",
+            "type": "string"
+          },
+          "unavailableReason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScoreUnavailableReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "subject",
+          "runLabel",
+          "measurementId",
+          "evidenceId",
+          "availability"
+        ],
+        "title": "BaseTierScoreItemV1",
+        "type": "object"
+      },
+      "BusinessCapability": {
+        "enum": [
+          "context_read",
+          "run_analyze",
+          "score_query",
+          "comparison_query",
+          "score_explain",
+          "quality_query",
+          "report_facts"
+        ],
+        "title": "BusinessCapability",
+        "type": "string"
+      },
+      "BusinessCapabilityRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "conversationRef": {
+            "maxLength": 42,
+            "minLength": 42,
+            "pattern": "^dify-user-[a-f0-9]{32}$",
+            "title": "Conversationref",
+            "type": "string"
+          },
+          "queryPlan": {
+            "$ref": "#/components/schemas/QueryPlan"
+          },
+          "schemaVersion": {
+            "const": "business-capability-request.v1",
+            "default": "business-capability-request.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "turnRef": {
+            "maxLength": 128,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Turnref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "conversationRef",
+          "turnRef",
+          "queryPlan"
+        ],
+        "title": "BusinessCapabilityRequest",
+        "type": "object"
+      },
+      "BusinessCapabilityResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/BusinessCapabilityResult"
+          }
+        },
+        "required": [
+          "requestId",
+          "result"
+        ],
+        "title": "BusinessCapabilityResponse",
+        "type": "object"
+      },
+      "BusinessCapabilityResult": {
+        "additionalProperties": false,
+        "properties": {
+          "contextUpdates": {
+            "$ref": "#/components/schemas/ContextUpdates"
+          },
+          "evidenceRefs": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "maxItems": 20,
+            "title": "Evidencerefs",
+            "type": "array"
+          },
+          "previewRows": {
+            "items": {
+              "$ref": "#/components/schemas/PreviewRow"
+            },
+            "maxItems": 20,
+            "title": "Previewrows",
+            "type": "array"
+          },
+          "queryIntent": {
+            "$ref": "#/components/schemas/QueryIntent"
+          },
+          "resultRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resultref"
+          },
+          "schemaVersion": {
+            "const": "business-capability-result.v1",
+            "default": "business-capability-result.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "sourceCapability": {
+            "$ref": "#/components/schemas/BusinessCapability"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BusinessResultStatus"
+          },
+          "summaryFacts": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ScalarValue"
+            },
+            "maxProperties": 20,
+            "propertyNames": {
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "title": "Summaryfacts",
+            "type": "object"
+          },
+          "turnRef": {
+            "maxLength": 128,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Turnref",
+            "type": "string"
+          },
+          "uiView": {
+            "$ref": "#/components/schemas/UiView"
+          }
+        },
+        "required": [
+          "turnRef",
+          "sourceCapability",
+          "queryIntent",
+          "status",
+          "uiView"
+        ],
+        "title": "BusinessCapabilityResult",
+        "type": "object"
+      },
+      "BusinessEventContentV1": {
+        "additionalProperties": false,
+        "properties": {
+          "eventType": {
+            "maxLength": 120,
+            "minLength": 3,
+            "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)+$",
+            "title": "Eventtype",
+            "type": "string"
+          },
+          "kind": {
+            "const": "business_event",
+            "default": "business_event",
+            "title": "Kind",
+            "type": "string"
+          },
+          "resourceRefs": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Resourcerefs",
+            "type": "array"
+          },
+          "summary": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "eventType",
+          "summary"
+        ],
+        "title": "BusinessEventContentV1",
+        "type": "object"
+      },
+      "BusinessEventMessageContent": {
+        "additionalProperties": false,
+        "properties": {
+          "eventType": {
+            "$ref": "#/components/schemas/PublicEventType"
+          },
+          "kind": {
+            "const": "business_event",
+            "default": "business_event",
+            "title": "Kind",
+            "type": "string"
+          },
+          "summary": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "eventType",
+          "summary"
+        ],
+        "title": "BusinessEventMessageContent",
+        "type": "object"
+      },
+      "BusinessResultResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/BusinessResultSnapshot"
+          }
+        },
+        "required": [
+          "requestId",
+          "result"
+        ],
+        "title": "BusinessResultResponse",
+        "type": "object"
+      },
+      "BusinessResultSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "contextUpdates": {
+            "$ref": "#/components/schemas/ContextUpdates"
+          },
+          "data": {
+            "discriminator": {
+              "mapping": {
+                "clarification": "#/components/schemas/ClarificationData",
+                "comparison_chart": "#/components/schemas/ComparisonChartData",
+                "quality_summary": "#/components/schemas/QualitySummaryData",
+                "run_status": "#/components/schemas/RunStatusData",
+                "score_overview": "#/components/schemas/ScoreOverviewData"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScoreOverviewData"
+              },
+              {
+                "$ref": "#/components/schemas/ComparisonChartData"
+              },
+              {
+                "$ref": "#/components/schemas/QualitySummaryData"
+              },
+              {
+                "$ref": "#/components/schemas/RunStatusData"
+              },
+              {
+                "$ref": "#/components/schemas/ClarificationData"
+              }
+            ],
+            "title": "Data"
+          },
+          "evidenceRefs": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceRef"
+            },
+            "maxItems": 20,
+            "title": "Evidencerefs",
+            "type": "array"
+          },
+          "expiresAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expiresat"
+          },
+          "generatedAt": {
+            "format": "date-time",
+            "title": "Generatedat",
+            "type": "string"
+          },
+          "queryIntent": {
+            "$ref": "#/components/schemas/QueryIntent"
+          },
+          "resultRef": {
+            "maxLength": 128,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Resultref",
+            "type": "string"
+          },
+          "sourceCapability": {
+            "$ref": "#/components/schemas/BusinessCapability"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BusinessResultStatus"
+          },
+          "synthetic": {
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "turnRef": {
+            "maxLength": 128,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Turnref",
+            "type": "string"
+          },
+          "uiView": {
+            "$ref": "#/components/schemas/UiView"
+          }
+        },
+        "required": [
+          "resultRef",
+          "turnRef",
+          "sourceCapability",
+          "queryIntent",
+          "status",
+          "uiView",
+          "title",
+          "synthetic",
+          "data",
+          "generatedAt"
+        ],
+        "title": "BusinessResultSnapshot",
+        "type": "object"
+      },
+      "BusinessResultStatus": {
+        "enum": [
+          "ok",
+          "clarification_required",
+          "insufficient",
+          "failed"
+        ],
+        "title": "BusinessResultStatus",
+        "type": "string"
+      },
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "dataStatus": {
+            "$ref": "#/components/schemas/CitationDataStatus"
+          },
+          "knowledgeId": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Knowledgeid",
+            "type": "string"
+          },
+          "providerDatasetId": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Providerdatasetid"
+          },
+          "providerDocumentId": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Providerdocumentid"
+          },
+          "providerSegmentId": {
+            "anyOf": [
+              {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Providersegmentid"
+          },
+          "ruleVersion": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ruleversion"
+          },
+          "sourceFile": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Sourcefile",
+            "type": "string"
+          },
+          "sourceHash": {
+            "anyOf": [
+              {
+                "pattern": "^[a-fA-F0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourcehash"
+          },
+          "sourceLocator": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Sourcelocator",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "knowledgeId",
+          "title",
+          "sourceFile",
+          "sourceLocator",
+          "ruleVersion",
+          "dataStatus"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "CitationDataStatus": {
+        "enum": [
+          "confirmed",
+          "candidate",
+          "insufficient",
+          "unverified"
+        ],
+        "title": "CitationDataStatus",
+        "type": "string"
+      },
+      "ClarificationData": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "clarification",
+            "default": "clarification",
+            "title": "Kind",
+            "type": "string"
+          },
+          "missingFields": {
+            "items": {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Missingfields",
+            "type": "array"
+          },
+          "prompt": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Prompt",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt",
+          "missingFields"
+        ],
+        "title": "ClarificationData",
+        "type": "object"
+      },
+      "Classification": {
+        "enum": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "title": "Classification",
+        "type": "string"
+      },
+      "ComparisonChartData": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "comparison_chart",
+            "default": "comparison_chart",
+            "title": "Kind",
+            "type": "string"
+          },
+          "metricLabel": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Metriclabel",
+            "type": "string"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/ComparisonSeriesItem"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Series",
+            "type": "array"
+          },
+          "unit": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "metricLabel",
+          "unit",
+          "series"
+        ],
+        "title": "ComparisonChartData",
+        "type": "object"
+      },
+      "ComparisonSeriesItem": {
+        "additionalProperties": false,
+        "properties": {
+          "subject": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Subject",
+            "type": "string"
+          },
+          "value": {
+            "maximum": 100000.0,
+            "minimum": -100000.0,
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "subject",
+          "value"
+        ],
+        "title": "ComparisonSeriesItem",
+        "type": "object"
+      },
+      "ComponentStatus": {
+        "enum": [
+          "ready",
+          "degraded",
+          "not_ready"
+        ],
+        "title": "ComponentStatus",
+        "type": "string"
+      },
+      "ContextUpdates": {
+        "additionalProperties": false,
+        "properties": {
+          "activeRunRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activerunref"
+          },
+          "pendingUploadRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pendinguploadref"
+          },
+          "ruleVersionRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ruleversionref"
+          },
+          "selectedComparisonId": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selectedcomparisonid"
+          },
+          "selectedScoreResultId": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selectedscoreresultid"
+          },
+          "selectedSubjectRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selectedsubjectref"
+          },
+          "selectedView": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UiView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "ContextUpdates",
+        "type": "object"
+      },
+      "ControlledPageContext": {
+        "additionalProperties": false,
+        "properties": {
+          "activeRunRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activerunref"
+          },
+          "schemaVersion": {
+            "const": "page-context.v1",
+            "default": "page-context.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "selectedComparisonRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selectedcomparisonref"
+          },
+          "selectedScoreResultRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selectedscoreresultref"
+          },
+          "selectedSubjectRefs": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Selectedsubjectrefs",
+            "type": "array"
+          },
+          "selectedView": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UiView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "title": "ControlledPageContext",
+        "type": "object"
+      },
+      "Conversation": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "demoMode": {
+            "default": true,
+            "title": "Demomode",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "ownerUserId": {
+            "title": "Owneruserid",
+            "type": "string"
+          },
+          "persistence": {
+            "const": "in_memory_restart_clears",
+            "default": "in_memory_restart_clears",
+            "title": "Persistence",
+            "type": "string"
+          },
+          "sourceChannel": {
+            "const": "web_demo",
+            "default": "web_demo",
+            "title": "Sourcechannel",
+            "type": "string"
+          },
+          "status": {
+            "default": "active",
+            "enum": [
+              "active",
+              "archived"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ownerUserId",
+          "title"
+        ],
+        "title": "Conversation",
+        "type": "object"
+      },
+      "ConversationListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "hasMore": {
+            "default": false,
+            "title": "Hasmore",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Conversation"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          },
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "items"
+        ],
+        "title": "ConversationListResponse",
+        "type": "object"
+      },
+      "ConversationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "conversation": {
+            "$ref": "#/components/schemas/Conversation"
+          },
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "conversation"
+        ],
+        "title": "ConversationResponse",
+        "type": "object"
+      },
+      "ConversationStatus": {
+        "enum": [
+          "active",
+          "archived"
+        ],
+        "title": "ConversationStatus",
+        "type": "string"
+      },
+      "ConversationV1": {
+        "additionalProperties": false,
+        "properties": {
+          "archivedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archivedat"
+          },
+          "classification": {
+            "$ref": "#/components/schemas/Classification"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "lastMessageAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lastmessageat"
+          },
+          "ownerUserId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Owneruserid",
+            "type": "string"
+          },
+          "permissionScopeId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Permissionscopeid",
+            "type": "string"
+          },
+          "rowVersion": {
+            "minimum": 0.0,
+            "title": "Rowversion",
+            "type": "integer"
+          },
+          "schemaVersion": {
+            "const": "conversation.v1",
+            "default": "conversation.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "sourceChannel": {
+            "$ref": "#/components/schemas/SourceChannel"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ConversationStatus"
+          },
+          "title": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ownerUserId",
+          "title",
+          "status",
+          "sourceChannel",
+          "classification",
+          "permissionScopeId",
+          "rowVersion",
+          "createdAt"
+        ],
+        "title": "ConversationV1",
+        "type": "object"
+      },
+      "CreateConversationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "default": "Demo 会话",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "title": "CreateConversationRequest",
+        "type": "object"
+      },
+      "CreateConversationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "conversation": {
+            "$ref": "#/components/schemas/Conversation"
+          },
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "conversation"
+        ],
+        "title": "CreateConversationResponse",
+        "type": "object"
+      },
+      "DemoUser": {
+        "additionalProperties": false,
+        "properties": {
+          "displayName": {
+            "title": "Displayname",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "roles"
+        ],
+        "title": "DemoUser",
+        "type": "object"
+      },
+      "ErrorBody": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": true,
+            "title": "Details",
+            "type": "object"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          },
+          "retryable": {
+            "default": false,
+            "title": "Retryable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "title": "ErrorBody",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
+      "EvidenceLocator": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/EvidenceLocatorKind"
+          },
+          "value": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "value"
+        ],
+        "title": "EvidenceLocator",
+        "type": "object"
+      },
+      "EvidenceLocatorKind": {
+        "enum": [
+          "result_ref",
+          "dataset_citation",
+          "public_url",
+          "formal_tool_ref"
+        ],
+        "title": "EvidenceLocatorKind",
+        "type": "string"
+      },
+      "EvidenceRef": {
+        "additionalProperties": false,
+        "properties": {
+          "evidenceId": {
+            "maxLength": 128,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Evidenceid",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "workbook_source",
+              "rule_atom",
+              "result_snapshot"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "locator": {
+            "anyOf": [
+              {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locator"
+          },
+          "sourceRef": {
+            "maxLength": 128,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Sourceref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "evidenceId",
+          "kind",
+          "sourceRef"
+        ],
+        "title": "EvidenceRef",
+        "type": "object"
+      },
+      "FormalBaseTierResultResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/BaseTierResultV1"
+          }
+        },
+        "required": [
+          "requestId",
+          "result"
+        ],
+        "title": "FormalBaseTierResultResponse",
+        "type": "object"
+      },
+      "FormalConversationListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "hasMore": {
+            "title": "Hasmore",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConversationV1"
+            },
+            "maxItems": 100,
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          },
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "items",
+          "hasMore"
+        ],
+        "title": "FormalConversationListResponse",
+        "type": "object"
+      },
+      "FormalConversationResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "conversation": {
+            "$ref": "#/components/schemas/ConversationV1"
+          },
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "conversation"
+        ],
+        "title": "FormalConversationResponse",
+        "type": "object"
+      },
+      "FormalCreateConversationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "default": "新对话",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "title": "FormalCreateConversationRequest",
+        "type": "object"
+      },
+      "FormalErrorBody": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Details",
+            "type": "object"
+          },
+          "message": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          },
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          },
+          "retryable": {
+            "default": false,
+            "title": "Retryable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "requestId"
+        ],
+        "title": "FormalErrorBody",
+        "type": "object"
+      },
+      "FormalErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/FormalErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "FormalErrorResponse",
+        "type": "object"
+      },
+      "FormalKnowledgeCitationV1": {
+        "additionalProperties": false,
+        "description": "Public, source-located citation from the single approved Dify Dataset.",
+        "properties": {
+          "authorityStatus": {
+            "const": "department_approved",
+            "default": "department_approved",
+            "title": "Authoritystatus",
+            "type": "string"
+          },
+          "citationId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Citationid",
+            "type": "string"
+          },
+          "datasetId": {
+            "const": "afdc4fa9-818c-44d2-a481-f0ec9ed05442",
+            "title": "Datasetid",
+            "type": "string"
+          },
+          "documentId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Documentid",
+            "type": "string"
+          },
+          "documentName": {
+            "maxLength": 250,
+            "minLength": 1,
+            "title": "Documentname",
+            "type": "string"
+          },
+          "retrievalStatus": {
+            "const": "source_located",
+            "default": "source_located",
+            "title": "Retrievalstatus",
+            "type": "string"
+          },
+          "segmentId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Segmentid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "citationId",
+          "datasetId",
+          "documentId",
+          "documentName",
+          "segmentId"
+        ],
+        "title": "FormalKnowledgeCitationV1",
+        "type": "object"
+      },
+      "FormalKnowledgeStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "authorityStatus": {
+            "$ref": "#/components/schemas/KnowledgeAuthorityStatus"
+          },
+          "knowledgeVersion": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Knowledgeversion",
+            "type": "string"
+          },
+          "preparationStatus": {
+            "$ref": "#/components/schemas/KnowledgePreparationStatus"
+          },
+          "retrievalStatus": {
+            "$ref": "#/components/schemas/KnowledgeRetrievalStatus"
+          }
+        },
+        "required": [
+          "authorityStatus",
+          "preparationStatus",
+          "retrievalStatus",
+          "knowledgeVersion"
+        ],
+        "title": "FormalKnowledgeStatus",
+        "type": "object"
+      },
+      "FormalLiveResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "apiVersion": {
+            "const": "v1",
+            "default": "v1",
+            "title": "Apiversion",
+            "type": "string"
+          },
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          },
+          "status": {
+            "const": "live",
+            "default": "live",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId"
+        ],
+        "title": "FormalLiveResponse",
+        "type": "object"
+      },
+      "FormalMeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "capabilities": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "maxProperties": 30,
+            "title": "Capabilities",
+            "type": "object"
+          },
+          "principal": {
+            "$ref": "#/components/schemas/FormalPrincipal"
+          },
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "principal",
+          "capabilities"
+        ],
+        "title": "FormalMeResponse",
+        "type": "object"
+      },
+      "FormalMessageListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "hasMore": {
+            "description": "Whether older visible messages are available.",
+            "title": "Hasmore",
+            "type": "boolean"
+          },
+          "items": {
+            "description": "Messages in chronological order within this window. Without a cursor, the window contains the newest visible messages.",
+            "items": {
+              "$ref": "#/components/schemas/MessageV1"
+            },
+            "maxItems": 100,
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque cursor for the next older message window.",
+            "title": "Nextcursor"
+          },
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "items",
+          "hasMore"
+        ],
+        "title": "FormalMessageListResponse",
+        "type": "object"
+      },
+      "FormalPatchConversationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "archive": {
+            "anyOf": [
+              {
+                "const": true,
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Archive"
+          },
+          "rowVersion": {
+            "minimum": 0.0,
+            "title": "Rowversion",
+            "type": "integer"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "rowVersion"
+        ],
+        "title": "FormalPatchConversationRequest",
+        "type": "object"
+      },
+      "FormalPrincipal": {
+        "additionalProperties": false,
+        "properties": {
+          "displayName": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Displayname",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "roles": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Roles",
+            "type": "array"
+          },
+          "scopes": {
+            "items": {
+              "$ref": "#/components/schemas/PrincipalScope"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Scopes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "roles",
+          "scopes"
+        ],
+        "title": "FormalPrincipal",
+        "type": "object"
+      },
+      "FormalProgressContext": {
+        "additionalProperties": false,
+        "properties": {
+          "basis": {
+            "default": "pending",
+            "enum": [
+              "pending",
+              "approved_knowledge",
+              "postgresql_scoring_facts",
+              "postgresql_run_status",
+              "controlled_status"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "capability": {
+            "anyOf": [
+              {
+                "enum": [
+                  "context_read",
+                  "run_analyze",
+                  "score_query",
+                  "comparison_query",
+                  "score_explain",
+                  "quality_query",
+                  "report_facts"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Capability"
+          },
+          "citationCount": {
+            "default": 0,
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Citationcount",
+            "type": "integer"
+          },
+          "evidenceCount": {
+            "default": 0,
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Evidencecount",
+            "type": "integer"
+          },
+          "intent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QueryIntent"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "resultRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Resultref"
+          },
+          "stage": {
+            "enum": [
+              "understanding",
+              "retrieving",
+              "validating",
+              "composing"
+            ],
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage"
+        ],
+        "title": "FormalProgressContext",
+        "type": "object"
+      },
+      "FormalPublicEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "correlationId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Correlationid",
+            "type": "string"
+          },
+          "eventId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Eventid",
+            "type": "string"
+          },
+          "eventType": {
+            "maxLength": 120,
+            "minLength": 3,
+            "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)+$",
+            "title": "Eventtype",
+            "type": "string"
+          },
+          "occurredAt": {
+            "format": "date-time",
+            "title": "Occurredat",
+            "type": "string"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FormalProgressContext"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "resourceRefs": {
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Resourcerefs",
+            "type": "array"
+          },
+          "status": {
+            "maxLength": 40,
+            "minLength": 2,
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "eventId",
+          "eventType",
+          "occurredAt",
+          "correlationId",
+          "status"
+        ],
+        "title": "FormalPublicEvent",
+        "type": "object"
+      },
+      "FormalReadyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "components": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ReadinessComponent"
+            },
+            "maxProperties": 12,
+            "title": "Components",
+            "type": "object"
+          },
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "not_ready"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "components"
+        ],
+        "title": "FormalReadyResponse",
+        "type": "object"
+      },
+      "FormalRunStatusResultResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/RunStatusResultV1"
+          }
+        },
+        "required": [
+          "requestId",
+          "result"
+        ],
+        "title": "FormalRunStatusResultResponse",
+        "type": "object"
+      },
+      "FormalSendMessageRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "pageContext": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ControlledPageContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "title": "FormalSendMessageRequest",
+        "type": "object"
+      },
+      "FormalSystemStatusResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "buildVersion": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Buildversion",
+            "type": "string"
+          },
+          "capabilities": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "maxProperties": 30,
+            "title": "Capabilities",
+            "type": "object"
+          },
+          "knowledge": {
+            "$ref": "#/components/schemas/FormalKnowledgeStatus"
+          },
+          "persistence": {
+            "$ref": "#/components/schemas/ReadinessComponent"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/ReadinessComponent"
+          },
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "buildVersion",
+          "persistence",
+          "provider",
+          "knowledge",
+          "capabilities"
+        ],
+        "title": "FormalSystemStatusResponse",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "demoMode": {
+            "title": "Demomode",
+            "type": "boolean"
+          },
+          "environment": {
+            "title": "Environment",
+            "type": "string"
+          },
+          "knowledgeStatus": {
+            "title": "Knowledgestatus",
+            "type": "string"
+          },
+          "knowledgeVersion": {
+            "title": "Knowledgeversion",
+            "type": "string"
+          },
+          "persistence": {
+            "title": "Persistence",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "environment",
+          "demoMode",
+          "provider",
+          "knowledgeVersion",
+          "knowledgeStatus",
+          "persistence"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "IntelligentAdvisorProjection": {
+        "additionalProperties": false,
+        "properties": {
+          "answerMode": {
+            "$ref": "#/components/schemas/AdvisorAnswerMode"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/ProjectionChannel"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/AdvisorCitation"
+            },
+            "maxItems": 60,
+            "title": "Citations",
+            "type": "array"
+          },
+          "conflictIncludedCount": {
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Conflictincludedcount",
+            "type": "integer"
+          },
+          "conflictOmittedCount": {
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Conflictomittedcount",
+            "type": "integer"
+          },
+          "conflictTotalCount": {
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Conflicttotalcount",
+            "type": "integer"
+          },
+          "conflictTruncated": {
+            "title": "Conflicttruncated",
+            "type": "boolean"
+          },
+          "conflictTruncationReason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AdvisorConflictTruncationReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conflicts": {
+            "items": {
+              "$ref": "#/components/schemas/AdvisorConflict"
+            },
+            "maxItems": 20,
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "externalLinks": {
+            "items": {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 60,
+            "title": "Externallinks",
+            "type": "array"
+          },
+          "judgementSummary": {
+            "maxLength": 1500,
+            "minLength": 1,
+            "title": "Judgementsummary",
+            "type": "string"
+          },
+          "mainAnswer": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Mainanswer",
+            "type": "string"
+          },
+          "nextSteps": {
+            "items": {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Nextsteps",
+            "type": "array"
+          },
+          "resultRefs": {
+            "items": {
+              "maxLength": 240,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+              "type": "string"
+            },
+            "maxItems": 60,
+            "title": "Resultrefs",
+            "type": "array"
+          },
+          "schemaVersion": {
+            "const": "intelligent-advisor-projection.v1",
+            "default": "intelligent-advisor-projection.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "snapshotSha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Snapshotsha256",
+            "type": "string"
+          },
+          "sourceStates": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievalState"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Sourcestates",
+            "type": "array"
+          },
+          "turnRef": {
+            "maxLength": 240,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+            "title": "Turnref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "turnRef",
+          "snapshotSha256",
+          "answerMode",
+          "mainAnswer",
+          "judgementSummary",
+          "conflictTotalCount",
+          "conflictIncludedCount",
+          "conflictOmittedCount",
+          "conflictTruncated",
+          "conflictTruncationReason",
+          "sourceStates"
+        ],
+        "title": "IntelligentAdvisorProjection",
+        "type": "object"
+      },
+      "JsonValue": {},
+      "KnowledgeAuthorityStatus": {
+        "enum": [
+          "department_approved"
+        ],
+        "title": "KnowledgeAuthorityStatus",
+        "type": "string"
+      },
+      "KnowledgePreparationStatus": {
+        "enum": [
+          "source_material_pending_structuring",
+          "structured"
+        ],
+        "title": "KnowledgePreparationStatus",
+        "type": "string"
+      },
+      "KnowledgeRetrievalStatus": {
+        "enum": [
+          "not_connected",
+          "ready",
+          "degraded",
+          "conflict"
+        ],
+        "title": "KnowledgeRetrievalStatus",
+        "type": "string"
+      },
+      "MeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "demoMode": {
+            "title": "Demomode",
+            "type": "boolean"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/DemoUser"
+          }
+        },
+        "required": [
+          "requestId",
+          "user",
+          "demoMode",
+          "limitations"
+        ],
+        "title": "MeResponse",
+        "type": "object"
+      },
+      "Message": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UserMessageContent"
+              },
+              {
+                "$ref": "#/components/schemas/AssistantMessageContent"
+              },
+              {
+                "$ref": "#/components/schemas/BusinessEventMessageContent"
+              }
+            ],
+            "title": "Content"
+          },
+          "conversationId": {
+            "title": "Conversationid",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/MessageRole"
+          },
+          "traceId": {
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "conversationId",
+          "role",
+          "content",
+          "traceId"
+        ],
+        "title": "Message",
+        "type": "object"
+      },
+      "MessageCommandAcceptedResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "commandId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Commandid",
+            "type": "string"
+          },
+          "eventsUrl": {
+            "pattern": "^/api/v1/conversations/[A-Za-z0-9-]+/events$",
+            "title": "Eventsurl",
+            "type": "string"
+          },
+          "idempotentReplay": {
+            "title": "Idempotentreplay",
+            "type": "boolean"
+          },
+          "jobId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Jobid",
+            "type": "string"
+          },
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MessageCommandStatus"
+          },
+          "statusUrl": {
+            "pattern": "^/api/v1/message-commands/[A-Za-z0-9-]+$",
+            "title": "Statusurl",
+            "type": "string"
+          },
+          "userMessage": {
+            "$ref": "#/components/schemas/MessageV1"
+          }
+        },
+        "required": [
+          "requestId",
+          "commandId",
+          "jobId",
+          "status",
+          "userMessage",
+          "statusUrl",
+          "eventsUrl",
+          "idempotentReplay"
+        ],
+        "title": "MessageCommandAcceptedResponse",
+        "type": "object"
+      },
+      "MessageCommandStatus": {
+        "enum": [
+          "queued",
+          "running",
+          "succeeded",
+          "failed",
+          "dead",
+          "cancelled"
+        ],
+        "title": "MessageCommandStatus",
+        "type": "string"
+      },
+      "MessageCommandStatusResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantMessageId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Assistantmessageid",
+            "type": "string"
+          },
+          "attempt": {
+            "minimum": 0.0,
+            "title": "Attempt",
+            "type": "integer"
+          },
+          "commandId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Commandid",
+            "type": "string"
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errorcode"
+          },
+          "jobId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Jobid",
+            "type": "string"
+          },
+          "maxAttempts": {
+            "minimum": 1.0,
+            "title": "Maxattempts",
+            "type": "integer"
+          },
+          "requestId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Requestid",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MessageCommandStatus"
+          },
+          "userMessageId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Usermessageid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "commandId",
+          "jobId",
+          "status",
+          "attempt",
+          "maxAttempts",
+          "userMessageId",
+          "assistantMessageId"
+        ],
+        "title": "MessageCommandStatusResponse",
+        "type": "object"
+      },
+      "MessageListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "hasMore": {
+            "default": false,
+            "title": "Hasmore",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          },
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "items"
+        ],
+        "title": "MessageListResponse",
+        "type": "object"
+      },
+      "MessageRole": {
+        "enum": [
+          "user",
+          "assistant",
+          "business_event"
+        ],
+        "title": "MessageRole",
+        "type": "string"
+      },
+      "MessageStatus": {
+        "enum": [
+          "accepted",
+          "failed",
+          "redacted"
+        ],
+        "title": "MessageStatus",
+        "type": "string"
+      },
+      "MessageSubmissionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "assistantMessage": {
+            "$ref": "#/components/schemas/Message"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/PublicEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          },
+          "userMessage": {
+            "$ref": "#/components/schemas/Message"
+          }
+        },
+        "required": [
+          "requestId",
+          "userMessage",
+          "assistantMessage",
+          "events"
+        ],
+        "title": "MessageSubmissionResponse",
+        "type": "object"
+      },
+      "MessageType": {
+        "enum": [
+          "user_text",
+          "assistant_answer",
+          "business_event"
+        ],
+        "title": "MessageType",
+        "type": "string"
+      },
+      "MessageV1": {
+        "additionalProperties": false,
+        "properties": {
+          "classification": {
+            "$ref": "#/components/schemas/Classification"
+          },
+          "content": {
+            "discriminator": {
+              "mapping": {
+                "assistant_answer": "#/components/schemas/AssistantAnswerContentV1",
+                "business_event": "#/components/schemas/BusinessEventContentV1",
+                "user_text": "#/components/schemas/UserTextContentV1"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/UserTextContentV1"
+              },
+              {
+                "$ref": "#/components/schemas/AssistantAnswerContentV1"
+              },
+              {
+                "$ref": "#/components/schemas/BusinessEventContentV1"
+              }
+            ],
+            "title": "Content"
+          },
+          "conversationId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Conversationid",
+            "type": "string"
+          },
+          "correlationId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Correlationid",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "messageType": {
+            "$ref": "#/components/schemas/MessageType"
+          },
+          "permissionScopeId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Permissionscopeid",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/MessageRole"
+          },
+          "schemaVersion": {
+            "const": "message.v1",
+            "default": "message.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MessageStatus"
+          }
+        },
+        "required": [
+          "id",
+          "conversationId",
+          "role",
+          "messageType",
+          "content",
+          "status",
+          "classification",
+          "permissionScopeId",
+          "correlationId",
+          "createdAt"
+        ],
+        "title": "MessageV1",
+        "type": "object"
+      },
+      "PresentationPreference": {
+        "additionalProperties": false,
+        "properties": {
+          "detailLevel": {
+            "default": "normal",
+            "enum": [
+              "compact",
+              "normal",
+              "detailed"
+            ],
+            "title": "Detaillevel",
+            "type": "string"
+          },
+          "includeEvidence": {
+            "default": true,
+            "title": "Includeevidence",
+            "type": "boolean"
+          },
+          "includeExplanation": {
+            "default": true,
+            "title": "Includeexplanation",
+            "type": "boolean"
+          },
+          "view": {
+            "$ref": "#/components/schemas/UiView",
+            "default": "text"
+          }
+        },
+        "title": "PresentationPreference",
+        "type": "object"
+      },
+      "PreviewRow": {
+        "additionalProperties": false,
+        "properties": {
+          "values": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ScalarValue"
+            },
+            "maxProperties": 20,
+            "propertyNames": {
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "title": "PreviewRow",
+        "type": "object"
+      },
+      "PrincipalScope": {
+        "additionalProperties": false,
+        "properties": {
+          "classificationClearance": {
+            "enum": [
+              "S1",
+              "S2",
+              "S3",
+              "S4"
+            ],
+            "title": "Classificationclearance",
+            "type": "string"
+          },
+          "id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "classificationClearance"
+        ],
+        "title": "PrincipalScope",
+        "type": "object"
+      },
+      "ProjectionChannel": {
+        "enum": [
+          "web",
+          "feishu"
+        ],
+        "title": "ProjectionChannel",
+        "type": "string"
+      },
+      "ProviderTraceV1": {
+        "additionalProperties": false,
+        "properties": {
+          "conversationId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Conversationid",
+            "type": "string"
+          },
+          "messageId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Messageid",
+            "type": "string"
+          },
+          "provider": {
+            "const": "dify",
+            "default": "dify",
+            "title": "Provider",
+            "type": "string"
+          },
+          "taskId": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taskid"
+          }
+        },
+        "required": [
+          "conversationId",
+          "messageId"
+        ],
+        "title": "ProviderTraceV1",
+        "type": "object"
+      },
+      "PublicAnalysisSummaryV1": {
+        "additionalProperties": false,
+        "description": "Deterministic public reasoning summary; never model chain-of-thought.",
+        "properties": {
+          "basis": {
+            "enum": [
+              "approved_knowledge",
+              "postgresql_scoring_facts",
+              "postgresql_run_status",
+              "controlled_status"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "capability": {
+            "anyOf": [
+              {
+                "enum": [
+                  "context_read",
+                  "run_analyze",
+                  "score_query",
+                  "comparison_query",
+                  "score_explain",
+                  "quality_query",
+                  "report_facts"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capability"
+          },
+          "citationCount": {
+            "default": 0,
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Citationcount",
+            "type": "integer"
+          },
+          "evidenceCount": {
+            "default": 0,
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Evidencecount",
+            "type": "integer"
+          },
+          "intent": {
+            "$ref": "#/components/schemas/QueryIntent"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/AssistantPayloadStatus"
+          },
+          "resultRef": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resultref"
+          },
+          "schemaVersion": {
+            "const": "public-analysis-summary.v1",
+            "default": "public-analysis-summary.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "verification": {
+            "enum": [
+              "citation_validated",
+              "result_snapshot_validated",
+              "status_validated"
+            ],
+            "title": "Verification",
+            "type": "string"
+          }
+        },
+        "required": [
+          "intent",
+          "outcome",
+          "basis",
+          "verification"
+        ],
+        "title": "PublicAnalysisSummaryV1",
+        "type": "object"
+      },
+      "PublicEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "conversationId": {
+            "title": "Conversationid",
+            "type": "string"
+          },
+          "details": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Details",
+            "type": "object"
+          },
+          "eventType": {
+            "$ref": "#/components/schemas/PublicEventType"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "occurredAt": {
+            "format": "date-time",
+            "title": "Occurredat",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "traceId": {
+            "title": "Traceid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "conversationId",
+          "eventType",
+          "label",
+          "status",
+          "traceId"
+        ],
+        "title": "PublicEvent",
+        "type": "object"
+      },
+      "PublicEventType": {
+        "enum": [
+          "message.received",
+          "input.validated",
+          "intent.parsed",
+          "agent.routed",
+          "knowledge.retrieved",
+          "citation.validated",
+          "answer.completed",
+          "answer.failed"
+        ],
+        "title": "PublicEventType",
+        "type": "string"
+      },
+      "QualityIssue": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 128,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Detail",
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "blocking",
+              "warning",
+              "info"
+            ],
+            "title": "Severity",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "severity",
+          "title",
+          "detail"
+        ],
+        "title": "QualityIssue",
+        "type": "object"
+      },
+      "QualitySummaryData": {
+        "additionalProperties": false,
+        "properties": {
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/QualityIssue"
+            },
+            "maxItems": 20,
+            "title": "Issues",
+            "type": "array"
+          },
+          "kind": {
+            "const": "quality_summary",
+            "default": "quality_summary",
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "title": "QualitySummaryData",
+        "type": "object"
+      },
+      "QueryFilters": {
+        "additionalProperties": false,
+        "properties": {
+          "scoreMax": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": -100000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scoremax"
+          },
+          "scoreMin": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": -100000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scoremin"
+          },
+          "sortBy": {
+            "default": "score",
+            "enum": [
+              "score",
+              "score_gap",
+              "name",
+              "quality_severity"
+            ],
+            "title": "Sortby",
+            "type": "string"
+          },
+          "sortOrder": {
+            "default": "desc",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "title": "Sortorder",
+            "type": "string"
+          },
+          "topN": {
+            "default": 10,
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Topn",
+            "type": "integer"
+          }
+        },
+        "title": "QueryFilters",
+        "type": "object"
+      },
+      "QueryIntent": {
+        "enum": [
+          "general_qa",
+          "rule_query",
+          "run_analyze",
+          "run_status",
+          "score_overview",
+          "score_detail",
+          "comparison",
+          "score_explain",
+          "data_quality",
+          "report_draft"
+        ],
+        "title": "QueryIntent",
+        "type": "string"
+      },
+      "QueryPlan": {
+        "additionalProperties": false,
+        "properties": {
+          "ambiguities": {
+            "items": {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 12,
+            "title": "Ambiguities",
+            "type": "array"
+          },
+          "filters": {
+            "$ref": "#/components/schemas/QueryFilters"
+          },
+          "intent": {
+            "$ref": "#/components/schemas/QueryIntent"
+          },
+          "missingFields": {
+            "items": {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Missingfields",
+            "type": "array"
+          },
+          "presentation": {
+            "$ref": "#/components/schemas/PresentationPreference"
+          },
+          "runRef": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "schemaVersion": {
+            "const": "query-plan.v1",
+            "default": "query-plan.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/QueryScope"
+          },
+          "subjects": {
+            "items": {
+              "$ref": "#/components/schemas/SubjectMention"
+            },
+            "maxItems": 8,
+            "title": "Subjects",
+            "type": "array"
+          }
+        },
+        "required": [
+          "intent"
+        ],
+        "title": "QueryPlan",
+        "type": "object"
+      },
+      "QueryScope": {
+        "additionalProperties": false,
+        "properties": {
+          "keiMentions": {
+            "items": {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Keimentions",
+            "type": "array"
+          },
+          "kepMentions": {
+            "items": {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Kepmentions",
+            "type": "array"
+          },
+          "loadStates": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Loadstates",
+            "type": "array"
+          },
+          "metricMentions": {
+            "items": {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 30,
+            "title": "Metricmentions",
+            "type": "array"
+          },
+          "phases": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 8,
+            "title": "Phases",
+            "type": "array"
+          }
+        },
+        "title": "QueryScope",
+        "type": "object"
+      },
+      "ReadinessComponent": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Code",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ComponentStatus"
+          }
+        },
+        "required": [
+          "status",
+          "code"
+        ],
+        "title": "ReadinessComponent",
+        "type": "object"
+      },
+      "RetrievalState": {
+        "additionalProperties": false,
+        "properties": {
+          "attempted": {
+            "const": true,
+            "default": true,
+            "title": "Attempted",
+            "type": "boolean"
+          },
+          "collectionRef": {
+            "maxLength": 240,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+            "title": "Collectionref",
+            "type": "string"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "maxLength": 240,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          },
+          "includedCount": {
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Includedcount",
+            "type": "integer"
+          },
+          "latencyMs": {
+            "maximum": 120000.0,
+            "minimum": 0.0,
+            "title": "Latencyms",
+            "type": "integer"
+          },
+          "matchCount": {
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Matchcount",
+            "type": "integer"
+          },
+          "omittedCount": {
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Omittedcount",
+            "type": "integer"
+          },
+          "snapshotVersion": {
+            "maxLength": 240,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+            "title": "Snapshotversion",
+            "type": "string"
+          },
+          "sourceType": {
+            "$ref": "#/components/schemas/AdvisorySourceType"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RetrievalStatus"
+          },
+          "totalCount": {
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Totalcount",
+            "type": "integer"
+          },
+          "truncated": {
+            "title": "Truncated",
+            "type": "boolean"
+          },
+          "truncationReason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TruncationReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "sourceType",
+          "status",
+          "latencyMs",
+          "matchCount",
+          "totalCount",
+          "includedCount",
+          "omittedCount",
+          "truncated",
+          "truncationReason",
+          "collectionRef",
+          "cursor",
+          "snapshotVersion"
+        ],
+        "title": "RetrievalState",
+        "type": "object"
+      },
+      "RetrievalStatus": {
+        "enum": [
+          "succeeded",
+          "empty",
+          "failed",
+          "timed_out",
+          "not_configured"
+        ],
+        "title": "RetrievalStatus",
+        "type": "string"
+      },
+      "RunReference": {
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "active",
+              "explicit"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "rawMention": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rawmention"
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "title": "RunReference",
+        "type": "object"
+      },
+      "RunStatusData": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt": {
+            "minimum": 0.0,
+            "title": "Attempt",
+            "type": "integer"
+          },
+          "commandId": {
+            "maxLength": 128,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Commandid",
+            "type": "string"
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 3,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errorcode"
+          },
+          "kind": {
+            "const": "run_status",
+            "default": "run_status",
+            "title": "Kind",
+            "type": "string"
+          },
+          "maxAttempts": {
+            "minimum": 1.0,
+            "title": "Maxattempts",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "dead",
+              "cancelled"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "commandId",
+          "status",
+          "attempt",
+          "maxAttempts"
+        ],
+        "title": "RunStatusData",
+        "type": "object"
+      },
+      "RunStatusResultV1": {
+        "additionalProperties": false,
+        "properties": {
+          "attempt": {
+            "minimum": 0.0,
+            "title": "Attempt",
+            "type": "integer"
+          },
+          "commandId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Commandid",
+            "type": "string"
+          },
+          "conversationId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Conversationid",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errorcode"
+          },
+          "maxAttempts": {
+            "minimum": 1.0,
+            "title": "Maxattempts",
+            "type": "integer"
+          },
+          "resultId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Resultid",
+            "type": "string"
+          },
+          "schemaVersion": {
+            "const": "run-status-result.v1",
+            "default": "run-status-result.v1",
+            "title": "Schemaversion",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MessageCommandStatus"
+          },
+          "synthetic": {
+            "const": false,
+            "default": false,
+            "title": "Synthetic",
+            "type": "boolean"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resultId",
+          "commandId",
+          "conversationId",
+          "status",
+          "attempt",
+          "maxAttempts",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "RunStatusResultV1",
+        "type": "object"
+      },
+      "ScalarValue": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "ScoreAvailability": {
+        "enum": [
+          "available",
+          "score_unavailable"
+        ],
+        "title": "ScoreAvailability",
+        "type": "string"
+      },
+      "ScoreOverviewData": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "score_overview",
+            "default": "score_overview",
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "scale": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 100000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scale"
+          },
+          "summary": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "maximum": 100000.0,
+                "minimum": -100000.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "label",
+          "summary"
+        ],
+        "title": "ScoreOverviewData",
+        "type": "object"
+      },
+      "ScoreUnavailableReason": {
+        "enum": [
+          "missing_measurement",
+          "invalid_measurement",
+          "outside_approved_tier"
+        ],
+        "title": "ScoreUnavailableReason",
+        "type": "string"
+      },
+      "SendMessageRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "pageContext": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ControlledPageContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "title": "SendMessageRequest",
+        "type": "object"
+      },
+      "SourceChannel": {
+        "enum": [
+          "web",
+          "feishu",
+          "cli",
+          "mcp"
+        ],
+        "title": "SourceChannel",
+        "type": "string"
+      },
+      "SourceLocatorV1": {
+        "additionalProperties": false,
+        "properties": {
+          "authorityStatus": {
+            "const": "department_approved",
+            "default": "department_approved",
+            "title": "Authoritystatus",
+            "type": "string"
+          },
+          "cells": {
+            "items": {
+              "pattern": "^[A-Z]{1,3}[1-9][0-9]{0,6}$",
+              "type": "string"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "title": "Cells",
+            "type": "array"
+          },
+          "fileName": {
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9A-F]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "sheetName": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Sheetname",
+            "type": "string"
+          },
+          "sourceId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "title": "Sourceid",
+            "type": "string"
+          },
+          "testCaseId": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Testcaseid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sourceId",
+          "fileName",
+          "sha256",
+          "sheetName",
+          "testCaseId",
+          "cells"
+        ],
+        "title": "SourceLocatorV1",
+        "type": "object"
+      },
+      "SubjectMention": {
+        "additionalProperties": false,
+        "properties": {
+          "rawMention": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Rawmention",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/SubjectRole"
+          }
+        },
+        "required": [
+          "rawMention",
+          "role"
+        ],
+        "title": "SubjectMention",
+        "type": "object"
+      },
+      "SubjectRole": {
+        "enum": [
+          "subject",
+          "competitor"
+        ],
+        "title": "SubjectRole",
+        "type": "string"
+      },
+      "TruncationReason": {
+        "enum": [
+          "source_limit",
+          "model_context_budget"
+        ],
+        "title": "TruncationReason",
+        "type": "string"
+      },
+      "UiView": {
+        "enum": [
+          "text",
+          "rule_answer",
+          "run_status",
+          "score_overview",
+          "score_detail",
+          "comparison_chart",
+          "quality_summary",
+          "report_draft"
+        ],
+        "title": "UiView",
+        "type": "string"
+      },
+      "UserMessageContent": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "user_text",
+            "default": "user_text",
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "UserMessageContent",
+        "type": "object"
+      },
+      "UserTextContentV1": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "user_text",
+            "default": "user_text",
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "UserTextContentV1",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "DifyToolBearer": {
+        "description": "独立于 Dify App Key 和浏览器凭据的服务端工具 Bearer token。",
+        "scheme": "bearer",
+        "type": "http"
+      },
+      "LocalMvpBearer": {
+        "description": "Loopback local_mvp access token; tenant, user, roles, and scopes are server-owned.",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "正式本地 MVP API。知识资料权威性与检索质量分别公开；显式 scoring profile 提供有界确定性基础档位，不提供报告发布。",
+    "title": "影像体验 AI 正式 API",
+    "version": "1.0.0-local-mvp"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/conversations": {
+      "get": {
+        "operationId": "list_conversations_api_v1_conversations_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalConversationListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "List Conversations"
+      },
+      "post": {
+        "operationId": "create_conversation_api_v1_conversations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FormalCreateConversationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalConversationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "Create Conversation"
+      }
+    },
+    "/api/v1/conversations/{conversation_id}": {
+      "get": {
+        "operationId": "get_conversation_api_v1_conversations__conversation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalConversationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "Get Conversation"
+      },
+      "patch": {
+        "operationId": "patch_conversation_api_v1_conversations__conversation_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FormalPatchConversationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalConversationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "Patch Conversation"
+      }
+    },
+    "/api/v1/conversations/{conversation_id}/events": {
+      "get": {
+        "operationId": "stream_events_api_v1_conversations__conversation_id__events_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 200,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Last-Event-ID",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Last-Event-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Persisted public event replay"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "Stream Events",
+        "x-sse-event-schema": {
+          "$ref": "#/components/schemas/FormalPublicEvent"
+        }
+      }
+    },
+    "/api/v1/conversations/{conversation_id}/messages": {
+      "get": {
+        "operationId": "list_messages_api_v1_conversations__conversation_id__messages_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Opaque nextCursor from the previous response; loads the next older message window. Omit it to load the newest window.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 500,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Opaque nextCursor from the previous response; loads the next older message window. Omit it to load the newest window.",
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalMessageListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "List Messages"
+      },
+      "post": {
+        "operationId": "submit_message_api_v1_conversations__conversation_id__messages_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "conversation_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Conversation Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 80,
+              "minLength": 8,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FormalSendMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageCommandAcceptedResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "Submit Message"
+      }
+    },
+    "/api/v1/dify-tools/comparison_query": {
+      "post": {
+        "operationId": "tool_comparison_query_api_v1_dify_tools_comparison_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessCapabilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessCapabilityResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求或领域校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的服务错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出校验失败"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 未配置或服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "DifyToolBearer": []
+          }
+        ],
+        "summary": "Tool Comparison Query"
+      }
+    },
+    "/api/v1/dify-tools/context_read": {
+      "post": {
+        "operationId": "tool_context_read_api_v1_dify_tools_context_read_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessCapabilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessCapabilityResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求或领域校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的服务错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出校验失败"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 未配置或服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "DifyToolBearer": []
+          }
+        ],
+        "summary": "Tool Context Read"
+      }
+    },
+    "/api/v1/dify-tools/quality_query": {
+      "post": {
+        "operationId": "tool_quality_query_api_v1_dify_tools_quality_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessCapabilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessCapabilityResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求或领域校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的服务错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出校验失败"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 未配置或服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "DifyToolBearer": []
+          }
+        ],
+        "summary": "Tool Quality Query"
+      }
+    },
+    "/api/v1/dify-tools/report_facts": {
+      "post": {
+        "operationId": "tool_report_facts_api_v1_dify_tools_report_facts_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessCapabilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessCapabilityResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求或领域校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的服务错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出校验失败"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 未配置或服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "DifyToolBearer": []
+          }
+        ],
+        "summary": "Tool Report Facts"
+      }
+    },
+    "/api/v1/dify-tools/run_analyze": {
+      "post": {
+        "operationId": "tool_run_analyze_api_v1_dify_tools_run_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessCapabilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessCapabilityResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求或领域校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的服务错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出校验失败"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 未配置或服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "DifyToolBearer": []
+          }
+        ],
+        "summary": "Tool Run Analyze"
+      }
+    },
+    "/api/v1/dify-tools/score_explain": {
+      "post": {
+        "operationId": "tool_score_explain_api_v1_dify_tools_score_explain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessCapabilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessCapabilityResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求或领域校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的服务错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出校验失败"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 未配置或服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "DifyToolBearer": []
+          }
+        ],
+        "summary": "Tool Score Explain"
+      }
+    },
+    "/api/v1/dify-tools/score_query": {
+      "post": {
+        "operationId": "tool_score_query_api_v1_dify_tools_score_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessCapabilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessCapabilityResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "请求或领域校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的服务错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出校验失败"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 未配置或服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "DifyToolBearer": []
+          }
+        ],
+        "summary": "Tool Score Query"
+      }
+    },
+    "/api/v1/health/live": {
+      "get": {
+        "operationId": "health_live_api_v1_health_live_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalLiveResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health Live"
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "operationId": "health_ready_api_v1_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalReadyResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalReadyResponse"
+                }
+              }
+            },
+            "description": "依赖未就绪"
+          }
+        },
+        "summary": "Health Ready"
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "get_me_api_v1_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalMeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "Get Me"
+      }
+    },
+    "/api/v1/message-commands/{job_id}": {
+      "get": {
+        "operationId": "get_message_command_api_v1_message_commands__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageCommandStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "Get Message Command"
+      }
+    },
+    "/api/v1/run-status-results/{result_id}": {
+      "get": {
+        "operationId": "get_run_status_result_api_v1_run_status_results__result_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Result Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalRunStatusResultResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "Get Run Status Result"
+      }
+    },
+    "/api/v1/scoring-results/{result_id}": {
+      "get": {
+        "operationId": "get_scoring_result_api_v1_scoring_results__result_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "result_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Result Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalBaseTierResultResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "Get Scoring Result"
+      }
+    },
+    "/api/v1/system/status": {
+      "get": {
+        "operationId": "system_status_api_v1_system_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalSystemStatusResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求参数无效"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "未认证"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "操作不允许"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "资源不存在或不可访问"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "版本或幂等冲突"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "请求 Schema 校验失败"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "脱敏后的内部错误"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "Provider 输出无效"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FormalErrorResponse"
+                }
+              }
+            },
+            "description": "服务未就绪"
+          }
+        },
+        "security": [
+          {
+            "LocalMvpBearer": []
+          }
+        ],
+        "summary": "System Status"
+      }
+    }
+  },
+  "x-legacy-compatibility-schemas": true
+}

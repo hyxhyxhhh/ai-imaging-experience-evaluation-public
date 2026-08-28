@@ -1,0 +1,208 @@
+{
+  "$defs": {
+    "AdvisorySourceType": {
+      "enum": [
+        "confirmed_result",
+        "approved_knowledge",
+        "public_web",
+        "formal_tool_result"
+      ],
+      "title": "AdvisorySourceType",
+      "type": "string"
+    },
+    "Round2VerificationQueryPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "boundedLimitPresent": {
+          "const": true,
+          "default": true,
+          "title": "Boundedlimitpresent",
+          "type": "boolean"
+        },
+        "planSha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plansha256",
+          "type": "string"
+        },
+        "status": {
+          "const": "succeeded",
+          "default": "succeeded",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "planSha256"
+      ],
+      "title": "Round2VerificationQueryPlan",
+      "type": "object"
+    },
+    "Round2VerificationSourceState": {
+      "additionalProperties": false,
+      "properties": {
+        "attempted": {
+          "const": true,
+          "default": true,
+          "title": "Attempted",
+          "type": "boolean"
+        },
+        "includedCount": {
+          "maximum": 200,
+          "minimum": 0,
+          "title": "Includedcount",
+          "type": "integer"
+        },
+        "latencyMs": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Latencyms",
+          "type": "integer"
+        },
+        "matchCount": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Matchcount",
+          "type": "integer"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/AdvisorySourceType"
+        },
+        "status": {
+          "enum": [
+            "succeeded",
+            "empty"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sourceType",
+        "status",
+        "matchCount",
+        "includedCount",
+        "latencyMs"
+      ],
+      "title": "Round2VerificationSourceState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Redacted opt-in evidence; deliberately has no external identifier/body fields.",
+  "properties": {
+    "artifactSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Artifactsha256",
+      "type": "string"
+    },
+    "caseId": {
+      "const": "task011d-round2-controlled-profile",
+      "default": "task011d-round2-controlled-profile",
+      "title": "Caseid",
+      "type": "string"
+    },
+    "citationCount": {
+      "maximum": 60,
+      "minimum": 0,
+      "title": "Citationcount",
+      "type": "integer"
+    },
+    "externalIdentifiersInArtifact": {
+      "const": false,
+      "default": false,
+      "title": "Externalidentifiersinartifact",
+      "type": "boolean"
+    },
+    "externalLinkCount": {
+      "maximum": 60,
+      "minimum": 0,
+      "title": "Externallinkcount",
+      "type": "integer"
+    },
+    "formalApiLifecycleStatus": {
+      "const": "validated",
+      "default": "validated",
+      "title": "Formalapilifecyclestatus",
+      "type": "string"
+    },
+    "formalProjectionStatus": {
+      "const": "validated",
+      "default": "validated",
+      "title": "Formalprojectionstatus",
+      "type": "string"
+    },
+    "idempotencyReplayStatus": {
+      "const": "validated",
+      "default": "validated",
+      "title": "Idempotencyreplaystatus",
+      "type": "string"
+    },
+    "profileStatus": {
+      "const": "configured",
+      "default": "configured",
+      "title": "Profilestatus",
+      "type": "string"
+    },
+    "providerTraceExposed": {
+      "const": false,
+      "default": false,
+      "title": "Providertraceexposed",
+      "type": "boolean"
+    },
+    "queryPlan": {
+      "$ref": "#/$defs/Round2VerificationQueryPlan"
+    },
+    "rawMessagesInArtifact": {
+      "const": false,
+      "default": false,
+      "title": "Rawmessagesinartifact",
+      "type": "boolean"
+    },
+    "responseMode": {
+      "enum": [
+        "streaming",
+        "blocking"
+      ],
+      "title": "Responsemode",
+      "type": "string"
+    },
+    "resultRefCount": {
+      "maximum": 60,
+      "minimum": 0,
+      "title": "Resultrefcount",
+      "type": "integer"
+    },
+    "schemaVersion": {
+      "const": "task011d-round2-verification.v1",
+      "default": "task011d-round2-verification.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "sourceStates": {
+      "items": {
+        "$ref": "#/$defs/Round2VerificationSourceState"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Sourcestates",
+      "type": "array"
+    },
+    "syntheticQuerySha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Syntheticquerysha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "syntheticQuerySha256",
+    "queryPlan",
+    "responseMode",
+    "sourceStates",
+    "citationCount",
+    "resultRefCount",
+    "externalLinkCount",
+    "artifactSha256"
+  ],
+  "title": "Task011dRound2VerificationArtifact",
+  "type": "object"
+}

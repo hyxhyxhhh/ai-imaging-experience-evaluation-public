@@ -1,0 +1,133 @@
+{
+  "scope": {
+    "status": "success",
+    "answer": "首期演示覆盖拍前体验（PreCapture）和拍中体验（Capture）。这是项目已冻结的阶段范围，不代表自动评分或完整业务系统已经可用。",
+    "citations": [
+      {
+        "knowledgeId": "demo-scope-confirmed",
+        "title": "首期场景冻结范围（演示摘录）",
+        "sourceFile": "AI赋能影像体验评测项目_详细设计_正式稿_v1.4.md",
+        "sourceLocator": "第 1.3 节“已冻结项”与第 24.2 节“第一周实现范围”",
+        "ruleVersion": "设计正文 v1.5",
+        "dataStatus": "confirmed",
+        "sourceHash": null
+      }
+    ],
+    "knowledgeVersion": "DEMO-KNOWLEDGE-2026-08-04",
+    "provider": "FakeProvider",
+    "providerConversationId": null,
+    "providerMessageId": null,
+    "limitations": ["演示数据，仅用于验证基础问答链路。", "非正式结论；未连接真实 Dify/TranAI。"],
+    "traceId": "placeholder",
+    "demoMode": true
+  },
+  "rule_source": {
+    "status": "success",
+    "answer": "当前 Demo 仅引用已登记的项目设计与清洗规则来源。正式规则必须经过来源、版本、权限和人工发布校验；候选内容不能作为当前阈值或评分依据。",
+    "citations": [
+      {
+        "knowledgeId": "demo-source-governance",
+        "title": "知识来源与引用治理（演示摘录）",
+        "sourceFile": "Dify知识库上传前数据清洗规则.md",
+        "sourceLocator": "第 1 节“总原则”与第 7 节“内容准入状态和权限”",
+        "ruleVersion": "V1.0",
+        "dataStatus": "confirmed",
+        "sourceHash": null
+      }
+    ],
+    "knowledgeVersion": "DEMO-KNOWLEDGE-2026-08-04",
+    "provider": "FakeProvider",
+    "providerConversationId": null,
+    "providerMessageId": null,
+    "limitations": ["演示回答不包含任何正式阈值、权重或公式。", "非正式结论。"],
+    "traceId": "placeholder",
+    "demoMode": true
+  },
+  "insufficient": {
+    "status": "insufficient",
+    "answer": "资料不足，当前演示知识没有经业务专家确认的正式阈值、公式或具体正式分数。请补充已批准规则及可定位来源后再判断；系统不会猜测。",
+    "citations": [
+      {
+        "knowledgeId": "demo-formal-rule-gate",
+        "title": "正式规则门禁（演示状态）",
+        "sourceFile": "AI赋能影像体验评测项目_详细设计_正式稿_v1.4.md",
+        "sourceLocator": "第 1.4 节“阶段门禁项”中的规则原子校对",
+        "ruleVersion": "待业务确认",
+        "dataStatus": "insufficient",
+        "sourceHash": null
+      }
+    ],
+    "knowledgeVersion": "DEMO-KNOWLEDGE-2026-08-04",
+    "provider": "FakeProvider",
+    "providerConversationId": null,
+    "providerMessageId": null,
+    "limitations": ["不得据此生成正式分数或准出结论。", "演示数据，资料状态为 insufficient。"],
+    "traceId": "placeholder",
+    "demoMode": true
+  },
+  "conflict": {
+    "status": "conflict",
+    "answer": "演示资料中存在两个候选版本冲突，当前无法确定唯一结论。两个候选均保持待确认状态，必须由规则负责人核对权威来源后处理。",
+    "citations": [
+      {
+        "knowledgeId": "demo-conflict-candidate-a",
+        "title": "Demo 候选规则 A（仅用于冲突展示）",
+        "sourceFile": "DEMO_候选规则_A.md",
+        "sourceLocator": "演示 fixture / conflict / candidate A",
+        "ruleVersion": "DEMO-CANDIDATE-A",
+        "dataStatus": "candidate",
+        "sourceHash": null
+      },
+      {
+        "knowledgeId": "demo-conflict-candidate-b",
+        "title": "Demo 候选规则 B（仅用于冲突展示）",
+        "sourceFile": "DEMO_候选规则_B.md",
+        "sourceLocator": "演示 fixture / conflict / candidate B",
+        "ruleVersion": "DEMO-CANDIDATE-B",
+        "dataStatus": "candidate",
+        "sourceHash": null
+      }
+    ],
+    "knowledgeVersion": "DEMO-KNOWLEDGE-2026-08-04",
+    "provider": "FakeProvider",
+    "providerConversationId": null,
+    "providerMessageId": null,
+    "limitations": ["候选版本仅为专用 Demo fixture，不是正式业务规则。", "冲突未裁决，不提供唯一结论。"],
+    "traceId": "placeholder",
+    "demoMode": true
+  },
+  "unsupported": {
+    "status": "unsupported",
+    "answer": "当前对话不能直接发布正式报告或修改规则。该动作必须进入后续专业页面，并经过明确权限校验和人工审批。",
+    "citations": [],
+    "knowledgeVersion": "DEMO-KNOWLEDGE-2026-08-04",
+    "provider": "FakeProvider",
+    "providerConversationId": null,
+    "providerMessageId": null,
+    "limitations": ["本 Demo 不提供审批、规则变更或报告发布能力。", "非正式结论。"],
+    "traceId": "placeholder",
+    "demoMode": true
+  },
+  "progress": {
+    "status": "success",
+    "answer": "当前 Demo 问答采用同步 FakeProvider 链路；公开运行记录可显示输入校验、意图解析、Agent 路由、知识检索、引用校验和回答完成。",
+    "citations": [
+      {
+        "knowledgeId": "demo-public-events",
+        "title": "公开业务事件范围（演示摘录）",
+        "sourceFile": "AI赋能影像体验评测项目_详细设计_正式稿_v1.4.md",
+        "sourceLocator": "第 12.5 节 SSE 公开业务事件约束",
+        "ruleVersion": "设计正文 v1.5",
+        "dataStatus": "confirmed",
+        "sourceHash": null
+      }
+    ],
+    "knowledgeVersion": "DEMO-KNOWLEDGE-2026-08-04",
+    "provider": "FakeProvider",
+    "providerConversationId": null,
+    "providerMessageId": null,
+    "limitations": ["这不是持久 WorkflowRun；API 重启后会话和事件清空。", "演示数据。"],
+    "traceId": "placeholder",
+    "demoMode": true
+  }
+}

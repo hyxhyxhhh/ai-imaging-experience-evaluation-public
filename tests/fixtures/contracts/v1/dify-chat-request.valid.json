@@ -1,0 +1,11 @@
+{
+  "autoGenerateName": false,
+  "inputs": {
+    "clientContractVersion": "contracts.v1",
+    "pageContextJson": "{\"activeRunRef\":\"run-synthetic-001\",\"schemaVersion\":\"page-context.v1\",\"selectedComparisonRef\":null,\"selectedScoreResultRef\":null,\"selectedSubjectRefs\":[\"subject-synthetic-001\"],\"selectedView\":null}",
+    "turnRef": "turn-synthetic-001"
+  },
+  "query": "Synthetic knowledge question.",
+  "responseMode": "streaming",
+  "user": "dify-user-synthetic-001"
+}

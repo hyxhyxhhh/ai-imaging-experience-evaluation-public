@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "description": "Server-only AG23 candidate resolution; user UUIDs are never an input.",
+  "properties": {
+    "active_run_ref": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Active Run Ref"
+    },
+    "candidate_count": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Candidate Count",
+      "type": "integer"
+    },
+    "reason": {
+      "enum": [
+        "unique_authorized_candidate",
+        "no_authorized_candidate",
+        "multiple_authorized_candidates"
+      ],
+      "title": "Reason",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "feishu-ag23-run-resolution.v1",
+      "default": "feishu-ag23-run-resolution.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "bound",
+        "clarification_required"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "candidate_count",
+    "reason"
+  ],
+  "title": "Ag23RunResolution",
+  "type": "object"
+}

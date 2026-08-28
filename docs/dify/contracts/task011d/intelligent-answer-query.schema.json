@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "AdvisoryTurnKind": {
+      "enum": [
+        "knowledge",
+        "analysis",
+        "formal_operation"
+      ],
+      "title": "AdvisoryTurnKind",
+      "type": "string"
+    },
+    "AnswerPreference": {
+      "enum": [
+        "auto",
+        "direct",
+        "detailed",
+        "guide",
+        "executive"
+      ],
+      "title": "AnswerPreference",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conversationId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Conversationid",
+      "type": "string"
+    },
+    "preference": {
+      "$ref": "#/$defs/AnswerPreference",
+      "default": "auto"
+    },
+    "schemaVersion": {
+      "const": "intelligent-answer-query.v1",
+      "default": "intelligent-answer-query.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "subjects": {
+      "items": {
+        "maxLength": 120,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Subjects",
+      "type": "array"
+    },
+    "substantive": {
+      "const": true,
+      "default": true,
+      "title": "Substantive",
+      "type": "boolean"
+    },
+    "turnKind": {
+      "$ref": "#/$defs/AdvisoryTurnKind"
+    },
+    "turnRef": {
+      "maxLength": 240,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+      "title": "Turnref",
+      "type": "string"
+    },
+    "userQuery": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Userquery",
+      "type": "string"
+    }
+  },
+  "required": [
+    "turnRef",
+    "conversationId",
+    "userQuery",
+    "turnKind"
+  ],
+  "title": "IntelligentAnswerQuery",
+  "type": "object"
+}

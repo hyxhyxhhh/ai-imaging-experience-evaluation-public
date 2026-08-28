@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "ControlledPublicSearchItem": {
+      "additionalProperties": false,
+      "properties": {
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/EvidenceClaim"
+          },
+          "maxItems": 30,
+          "title": "Claims",
+          "type": "array"
+        },
+        "retrievedAt": {
+          "format": "date-time",
+          "title": "Retrievedat",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "url",
+        "retrievedAt"
+      ],
+      "title": "ControlledPublicSearchItem",
+      "type": "object"
+    },
+    "EvidenceClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "title": "EvidenceClaim",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ControlledPublicSearchItem"
+      },
+      "maxItems": 20,
+      "title": "Items",
+      "type": "array"
+    },
+    "querySha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Querysha256",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "controlled-public-search-response.v1",
+      "default": "controlled-public-search-response.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "snapshotVersion": {
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Snapshotversion",
+      "type": "string"
+    },
+    "totalCount": {
+      "description": "Complete bounded result count; must equal items length.",
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Totalcount",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "querySha256",
+    "snapshotVersion",
+    "totalCount"
+  ],
+  "title": "ControlledPublicSearchResponse",
+  "type": "object"
+}

@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "FeishuCardOutcome": {
+      "description": "Server-derived public outcome used only for deterministic card semantics.",
+      "enum": [
+        "in_progress",
+        "succeeded",
+        "insufficient",
+        "failed"
+      ],
+      "title": "FeishuCardOutcome",
+      "type": "string"
+    },
+    "FeishuCardStage": {
+      "enum": [
+        "queued",
+        "understanding",
+        "retrieving",
+        "validating",
+        "composing",
+        "final"
+      ],
+      "title": "FeishuCardStage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Public-only interactive-card projection reconstructed from formal facts.",
+  "properties": {
+    "citationIds": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Citationids",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Limitations",
+      "type": "array"
+    },
+    "outcome": {
+      "$ref": "#/$defs/FeishuCardOutcome",
+      "default": "in_progress"
+    },
+    "publicMarkdown": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Publicmarkdown",
+      "type": "string"
+    },
+    "requestId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Requestid",
+      "type": "string"
+    },
+    "resultBasis": {
+      "items": {
+        "maxLength": 240,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Resultbasis",
+      "type": "array"
+    },
+    "resultRefs": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Resultrefs",
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": "feishu-public-card.v1",
+      "default": "feishu-public-card.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "stage": {
+      "$ref": "#/$defs/FeishuCardStage"
+    },
+    "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "traceId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Traceid",
+      "type": "string"
+    }
+  },
+  "required": [
+    "stage",
+    "title",
+    "publicMarkdown",
+    "traceId",
+    "requestId"
+  ],
+  "title": "FeishuCardProjection",
+  "type": "object"
+}

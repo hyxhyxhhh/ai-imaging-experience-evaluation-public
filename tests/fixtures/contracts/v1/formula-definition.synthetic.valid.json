@@ -1,0 +1,85 @@
+{
+  "authoritativeSource": {
+    "documentId": "document-synthetic-formula",
+    "documentVersion": "SYNTHETIC-1",
+    "locator": {
+      "kind": "document_section",
+      "page": 1,
+      "section": "Synthetic formula contract section"
+    }
+  },
+  "caps": null,
+  "conflictStatus": "none",
+  "displayText": "Synthetic weighted expression; contract fixture only.",
+  "expressionSnapshot": {
+    "expression": "weighted_sum(synthetic_a, synthetic_b)",
+    "expressionHash": "bc61ed36ccb5888785e9d89da836e6c355154dfefcd31aa7514915c00aa0e2c5",
+    "language": "approved_formula_dsl.v1"
+  },
+  "fallback": {
+    "approvedValue": null,
+    "behavior": "score_unavailable",
+    "reasonCode": "synthetic-input-unavailable"
+  },
+  "id": "formula-synthetic-001",
+  "quoteHash": "2222222222222222222222222222222222222222222222222222222222222222",
+  "rounding": {
+    "applicationOrder": 1,
+    "decimalPlaces": 3,
+    "mode": "half_up"
+  },
+  "schemaVersion": "formula-definition.v1",
+  "scope": {
+    "cameraEntry": null,
+    "deviceScopeRefs": [],
+    "productLine": "SYNTHETIC-PRODUCT-LINE",
+    "scenarioRef": "scenario-synthetic-001",
+    "softwareScopeRefs": [],
+    "stage": "pre_capture"
+  },
+  "segments": [],
+  "unitRules": [
+    {
+      "allowedUnits": [
+        "synthetic_unit"
+      ],
+      "normalizedUnit": "synthetic_unit",
+      "variable": "synthetic_a"
+    },
+    {
+      "allowedUnits": [
+        "synthetic_unit"
+      ],
+      "normalizedUnit": "synthetic_unit",
+      "variable": "synthetic_b"
+    }
+  ],
+  "variables": [
+    {
+      "description": "Synthetic input A.",
+      "name": "synthetic_a",
+      "required": true,
+      "unit": "synthetic_unit",
+      "valueType": "decimal"
+    },
+    {
+      "description": "Synthetic input B.",
+      "name": "synthetic_b",
+      "required": true,
+      "unit": "synthetic_unit",
+      "valueType": "decimal"
+    }
+  ],
+  "verificationStatus": "verified",
+  "version": "SYNTHETIC-1",
+  "weights": [
+    {
+      "value": "0.25",
+      "variable": "synthetic_a"
+    },
+    {
+      "value": "0.75",
+      "variable": "synthetic_b"
+    }
+  ]
+}

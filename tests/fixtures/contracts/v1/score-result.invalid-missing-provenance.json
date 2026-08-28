@@ -1,0 +1,86 @@
+{
+  "baseScore": "2.375",
+  "calculationStatus": "calculated",
+  "calculatorName": "synthetic-calculator",
+  "calculatorProfile": "synthetic-profile",
+  "calculatorVersion": "synthetic-1",
+  "createdAt": "2026-08-06T00:00:00Z",
+  "finalScore": "2.375",
+  "formulaSetHash": "4444444444444444444444444444444444444444444444444444444444444444",
+  "grade": "synthetic-grade",
+  "id": "score-result-synthetic-001",
+  "indexVersion": "knowledge-synthetic-v1",
+  "inputHash": null,
+  "limitations": [
+    "Synthetic contract fixture; not a business score."
+  ],
+  "officiality": "development_candidate",
+  "resultRole": "candidate",
+  "ruleVersionId": "rule-version-synthetic-001",
+  "schemaVersion": "score-result.v1",
+  "scopeObjectId": "metric-synthetic-001",
+  "scoreItems": [
+    {
+      "deduction": "0",
+      "errorCode": null,
+      "evidenceRefs": [
+        "evidence-synthetic-001"
+      ],
+      "expressionSnapshot": {
+        "expression": "weighted_sum(synthetic_a, synthetic_b)",
+        "expressionHash": "bc61ed36ccb5888785e9d89da836e6c355154dfefcd31aa7514915c00aa0e2c5",
+        "language": "approved_formula_dsl.v1"
+      },
+      "formulaDisplay": "Synthetic weighted expression; contract fixture only.",
+      "formulaSource": {
+        "documentId": "document-synthetic-formula",
+        "documentVersion": "SYNTHETIC-1",
+        "locator": {
+          "kind": "document_section",
+          "page": 1,
+          "section": "Synthetic formula contract section"
+        }
+      },
+      "grade": "synthetic-grade",
+      "id": "score-item-synthetic-001",
+      "inputUnit": "synthetic_unit",
+      "inputValue": "1.25",
+      "metricId": "metric-synthetic-001",
+      "ordinal": 1,
+      "quoteHash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "rawResult": "2.375",
+      "roundedResult": "2.375",
+      "rounding": {
+        "applicationOrder": 1,
+        "decimalPlaces": 3,
+        "mode": "half_up"
+      },
+      "ruleAtomId": "rule-atom-synthetic-001",
+      "status": "calculated",
+      "substitutionExpression": "synthetic_a*0.25 + synthetic_b*0.75",
+      "variables": [
+        {
+          "evidenceRefs": [
+            "evidence-synthetic-001"
+          ],
+          "name": "synthetic_a",
+          "unit": "synthetic_unit",
+          "value": "1.25"
+        },
+        {
+          "evidenceRefs": [
+            "evidence-synthetic-002"
+          ],
+          "name": "synthetic_b",
+          "unit": "synthetic_unit",
+          "value": "2.75"
+        }
+      ],
+      "weight": "1"
+    }
+  ],
+  "scoreScope": "metric",
+  "supersedesId": null,
+  "testRunId": "test-run-synthetic-001",
+  "workflowRunId": "workflow-run-synthetic-001"
+}

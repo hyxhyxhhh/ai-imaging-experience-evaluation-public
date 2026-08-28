@@ -1,0 +1,11 @@
+# TASK-001 reference artifacts are byte-level fixtures and must not follow host EOL rules.
+/tests/fixtures/knowledge_reference/*.json text eol=lf
+/tests/fixtures/knowledge_reference/reference/* text eol=lf
+/tests/knowledge_reference/reference_harness.ts text eol=lf
+/scripts/build_knowledge_reference_runtime.mjs text eol=lf
+/tests/fixtures/contracts/v1/*.json text eol=lf
+/tests/fixtures/contracts/v1/*.jsonl text eol=lf
+/tests/fixtures/contracts/v1/schema/*.json text eol=lf
+/docs/dify/contracts/*.json text eol=lf
+/docs/api/dify-tools.openapi.json text eol=lf
+/apps/web/openapi.json text eol=lf

@@ -1,0 +1,72 @@
+[project]
+name = "imaging-experience-demo"
+version = "0.1.0"
+description = "Local-first imaging experience evaluation Web Demo"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+  "alembic>=1.16.4,<2",
+  "aiomysql>=0.2.0,<1",
+  "cryptography>=45,<46",
+  "fastapi>=0.116.1,<1",
+  "httpx>=0.28.1,<1",
+  "lark-oapi==1.7.1",
+  "psycopg[binary,pool]>=3.2.9,<4",
+  "pydantic>=2.11.7,<3",
+  "sqlalchemy>=2.0.43,<3",
+  "uvicorn[standard]>=0.35.0,<1",
+]
+
+[dependency-groups]
+dev = [
+  "mypy>=1.17.0,<2",
+  "pytest>=8.4.1,<9",
+  "pytest-asyncio>=1.1.0,<2",
+  "ruff>=0.12.7,<1",
+]
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+  "src/contracts",
+  "src/database",
+  "src/imaging_domain",
+  "src/provider_adapters",
+  "src/observability",
+]
+
+[tool.hatch.build]
+include = ["src/provider_adapters/fixtures/*.json"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = ["knowledge_research"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+allowed-confusables = ["，", "。", "：", "；", "？", "（", "）"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = [
+  "knowledge_research",
+  "apps/web",
+  "^docs/dify/code(?:[\\\\/]|$)",
+  "^\\.pytest-tmp-[^\\\\/]+(?:[\\\\/]|$)",
+  "^tmp(?:[\\\\/]|$)",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+asyncio_mode = "auto"
+pythonpath = [".", "src"]
+testpaths = ["tests"]
+markers = [
+  "postgres: requires the explicit TASK-003 PostgreSQL integration profile",
+]

@@ -1,0 +1,720 @@
+{
+  "$defs": {
+    "DocumentSectionLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "document_section",
+          "default": "document_section",
+          "title": "Kind",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "maximum": 100000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "section": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Section",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section"
+      ],
+      "title": "DocumentSectionLocatorV1",
+      "type": "object"
+    },
+    "ExpressionSnapshotV1": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "expressionHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expressionhash",
+          "type": "string"
+        },
+        "language": {
+          "const": "approved_formula_dsl.v1",
+          "default": "approved_formula_dsl.v1",
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression",
+        "expressionHash"
+      ],
+      "title": "ExpressionSnapshotV1",
+      "type": "object"
+    },
+    "FormulaCapsV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cap": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cap"
+        },
+        "floor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Floor"
+        }
+      },
+      "title": "FormulaCapsV1",
+      "type": "object"
+    },
+    "FormulaConflictStatus": {
+      "enum": [
+        "none",
+        "requires_review",
+        "resolved"
+      ],
+      "title": "FormulaConflictStatus",
+      "type": "string"
+    },
+    "FormulaFallbackV1": {
+      "additionalProperties": false,
+      "properties": {
+        "approvedValue": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approvedvalue"
+        },
+        "behavior": {
+          "enum": [
+            "score_unavailable",
+            "use_approved_value"
+          ],
+          "title": "Behavior",
+          "type": "string"
+        },
+        "reasonCode": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Reasoncode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "behavior",
+        "reasonCode"
+      ],
+      "title": "FormulaFallbackV1",
+      "type": "object"
+    },
+    "FormulaScopeV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cameraEntry": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cameraentry"
+        },
+        "deviceScopeRefs": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Devicescoperefs",
+          "type": "array"
+        },
+        "productLine": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Productline"
+        },
+        "scenarioRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scenarioref"
+        },
+        "softwareScopeRefs": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Softwarescoperefs",
+          "type": "array"
+        },
+        "stage": {
+          "$ref": "#/$defs/ScenarioStage"
+        }
+      },
+      "required": [
+        "stage"
+      ],
+      "title": "FormulaScopeV1",
+      "type": "object"
+    },
+    "FormulaSegmentV1": {
+      "additionalProperties": false,
+      "properties": {
+        "conditionSnapshot": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Conditionsnapshot",
+          "type": "string"
+        },
+        "expressionSnapshot": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Expressionsnapshot",
+          "type": "string"
+        },
+        "key": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "conditionSnapshot",
+        "expressionSnapshot"
+      ],
+      "title": "FormulaSegmentV1",
+      "type": "object"
+    },
+    "FormulaSourceV1": {
+      "additionalProperties": false,
+      "properties": {
+        "documentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "documentVersion": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Documentversion",
+          "type": "string"
+        },
+        "locator": {
+          "discriminator": {
+            "mapping": {
+              "document_section": "#/$defs/DocumentSectionLocatorV1",
+              "knowledge_document": "#/$defs/KnowledgeDocumentLocatorV1",
+              "sheet_cell": "#/$defs/SheetCellLocatorV1",
+              "time_range": "#/$defs/TimeRangeLocatorV1"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/DocumentSectionLocatorV1"
+            },
+            {
+              "$ref": "#/$defs/SheetCellLocatorV1"
+            },
+            {
+              "$ref": "#/$defs/TimeRangeLocatorV1"
+            },
+            {
+              "$ref": "#/$defs/KnowledgeDocumentLocatorV1"
+            }
+          ],
+          "title": "Locator"
+        }
+      },
+      "required": [
+        "documentId",
+        "documentVersion",
+        "locator"
+      ],
+      "title": "FormulaSourceV1",
+      "type": "object"
+    },
+    "FormulaValueType": {
+      "enum": [
+        "decimal",
+        "integer",
+        "boolean",
+        "category"
+      ],
+      "title": "FormulaValueType",
+      "type": "string"
+    },
+    "FormulaVariableDefinitionV1": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "required": {
+          "default": true,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "valueType": {
+          "$ref": "#/$defs/FormulaValueType"
+        }
+      },
+      "required": [
+        "name",
+        "valueType",
+        "description"
+      ],
+      "title": "FormulaVariableDefinitionV1",
+      "type": "object"
+    },
+    "FormulaVerificationStatus": {
+      "enum": [
+        "unverified",
+        "verified",
+        "revoked"
+      ],
+      "title": "FormulaVerificationStatus",
+      "type": "string"
+    },
+    "FormulaWeightV1": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "variable": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "title": "Variable",
+          "type": "string"
+        }
+      },
+      "required": [
+        "variable",
+        "value"
+      ],
+      "title": "FormulaWeightV1",
+      "type": "object"
+    },
+    "KnowledgeDocumentLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "documentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "kind": {
+          "const": "knowledge_document",
+          "default": "knowledge_document",
+          "title": "Kind",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "segmentId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segmentid"
+        }
+      },
+      "required": [
+        "documentId"
+      ],
+      "title": "KnowledgeDocumentLocatorV1",
+      "type": "object"
+    },
+    "RoundingMode": {
+      "enum": [
+        "half_up",
+        "half_even",
+        "floor",
+        "ceiling"
+      ],
+      "title": "RoundingMode",
+      "type": "string"
+    },
+    "RoundingRuleV1": {
+      "additionalProperties": false,
+      "properties": {
+        "applicationOrder": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Applicationorder",
+          "type": "integer"
+        },
+        "decimalPlaces": {
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Decimalplaces",
+          "type": "integer"
+        },
+        "mode": {
+          "$ref": "#/$defs/RoundingMode"
+        }
+      },
+      "required": [
+        "mode",
+        "decimalPlaces",
+        "applicationOrder"
+      ],
+      "title": "RoundingRuleV1",
+      "type": "object"
+    },
+    "ScenarioStage": {
+      "enum": [
+        "pre_capture",
+        "capture"
+      ],
+      "title": "ScenarioStage",
+      "type": "string"
+    },
+    "SheetCellLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cellRange": {
+          "maxLength": 40,
+          "minLength": 2,
+          "pattern": "^[A-Z]{1,3}[1-9][0-9]*(?::[A-Z]{1,3}[1-9][0-9]*)?$",
+          "title": "Cellrange",
+          "type": "string"
+        },
+        "kind": {
+          "const": "sheet_cell",
+          "default": "sheet_cell",
+          "title": "Kind",
+          "type": "string"
+        },
+        "sheet": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Sheet",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sheet",
+        "cellRange"
+      ],
+      "title": "SheetCellLocatorV1",
+      "type": "object"
+    },
+    "TimeRangeLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "endMs": {
+          "exclusiveMinimum": 0,
+          "maximum": 86400000,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "time_range",
+          "default": "time_range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "startMs": {
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startMs",
+        "endMs"
+      ],
+      "title": "TimeRangeLocatorV1",
+      "type": "object"
+    },
+    "UnitRuleV1": {
+      "additionalProperties": false,
+      "properties": {
+        "allowedUnits": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Allowedunits",
+          "type": "array"
+        },
+        "normalizedUnit": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Normalizedunit",
+          "type": "string"
+        },
+        "variable": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "title": "Variable",
+          "type": "string"
+        }
+      },
+      "required": [
+        "variable",
+        "allowedUnits",
+        "normalizedUnit"
+      ],
+      "title": "UnitRuleV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "authoritativeSource": {
+      "$ref": "#/$defs/FormulaSourceV1"
+    },
+    "caps": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FormulaCapsV1"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "conflictStatus": {
+      "$ref": "#/$defs/FormulaConflictStatus"
+    },
+    "displayText": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Displaytext",
+      "type": "string"
+    },
+    "expressionSnapshot": {
+      "$ref": "#/$defs/ExpressionSnapshotV1"
+    },
+    "fallback": {
+      "$ref": "#/$defs/FormulaFallbackV1"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "quoteHash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Quotehash",
+      "type": "string"
+    },
+    "rounding": {
+      "$ref": "#/$defs/RoundingRuleV1"
+    },
+    "schemaVersion": {
+      "const": "formula-definition.v1",
+      "default": "formula-definition.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/FormulaScopeV1"
+    },
+    "segments": {
+      "items": {
+        "$ref": "#/$defs/FormulaSegmentV1"
+      },
+      "maxItems": 100,
+      "title": "Segments",
+      "type": "array"
+    },
+    "unitRules": {
+      "items": {
+        "$ref": "#/$defs/UnitRuleV1"
+      },
+      "maxItems": 50,
+      "title": "Unitrules",
+      "type": "array"
+    },
+    "variables": {
+      "items": {
+        "$ref": "#/$defs/FormulaVariableDefinitionV1"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "title": "Variables",
+      "type": "array"
+    },
+    "verificationStatus": {
+      "$ref": "#/$defs/FormulaVerificationStatus"
+    },
+    "version": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Version",
+      "type": "string"
+    },
+    "weights": {
+      "items": {
+        "$ref": "#/$defs/FormulaWeightV1"
+      },
+      "maxItems": 50,
+      "title": "Weights",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "scope",
+    "authoritativeSource",
+    "quoteHash",
+    "displayText",
+    "expressionSnapshot",
+    "variables",
+    "fallback",
+    "rounding",
+    "verificationStatus",
+    "conflictStatus"
+  ],
+  "title": "FormulaDefinitionV1",
+  "type": "object"
+}

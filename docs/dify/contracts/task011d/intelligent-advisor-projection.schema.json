@@ -1,0 +1,418 @@
+{
+  "$defs": {
+    "AdvisorAnswerMode": {
+      "enum": [
+        "professional_direct",
+        "deep_analysis",
+        "macro_guide",
+        "executive_brief"
+      ],
+      "title": "AdvisorAnswerMode",
+      "type": "string"
+    },
+    "AdvisorCitation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidenceId": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Evidenceid",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/EvidenceLocator"
+        },
+        "retrievedAt": {
+          "format": "date-time",
+          "title": "Retrievedat",
+          "type": "string"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/AdvisorySourceType"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidenceId",
+        "sourceType",
+        "title",
+        "locator",
+        "retrievedAt"
+      ],
+      "title": "AdvisorCitation",
+      "type": "object"
+    },
+    "AdvisorConflict": {
+      "additionalProperties": false,
+      "properties": {
+        "conflictId": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Conflictid",
+          "type": "string"
+        },
+        "evidenceRefs": {
+          "items": {
+            "maxLength": 240,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 2,
+          "title": "Evidencerefs",
+          "type": "array"
+        },
+        "judgement": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Judgement",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "conflictId",
+        "evidenceRefs",
+        "judgement",
+        "rationale"
+      ],
+      "title": "AdvisorConflict",
+      "type": "object"
+    },
+    "AdvisorConflictTruncationReason": {
+      "enum": [
+        "advisor_conflict_budget"
+      ],
+      "title": "AdvisorConflictTruncationReason",
+      "type": "string"
+    },
+    "AdvisorySourceType": {
+      "enum": [
+        "confirmed_result",
+        "approved_knowledge",
+        "public_web",
+        "formal_tool_result"
+      ],
+      "title": "AdvisorySourceType",
+      "type": "string"
+    },
+    "EvidenceLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/EvidenceLocatorKind"
+        },
+        "value": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "title": "EvidenceLocator",
+      "type": "object"
+    },
+    "EvidenceLocatorKind": {
+      "enum": [
+        "result_ref",
+        "dataset_citation",
+        "public_url",
+        "formal_tool_ref"
+      ],
+      "title": "EvidenceLocatorKind",
+      "type": "string"
+    },
+    "ProjectionChannel": {
+      "enum": [
+        "web",
+        "feishu"
+      ],
+      "title": "ProjectionChannel",
+      "type": "string"
+    },
+    "RetrievalState": {
+      "additionalProperties": false,
+      "properties": {
+        "attempted": {
+          "const": true,
+          "default": true,
+          "title": "Attempted",
+          "type": "boolean"
+        },
+        "collectionRef": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Collectionref",
+          "type": "string"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cursor"
+        },
+        "includedCount": {
+          "maximum": 200,
+          "minimum": 0,
+          "title": "Includedcount",
+          "type": "integer"
+        },
+        "latencyMs": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Latencyms",
+          "type": "integer"
+        },
+        "matchCount": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Matchcount",
+          "type": "integer"
+        },
+        "omittedCount": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Omittedcount",
+          "type": "integer"
+        },
+        "snapshotVersion": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Snapshotversion",
+          "type": "string"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/AdvisorySourceType"
+        },
+        "status": {
+          "$ref": "#/$defs/RetrievalStatus"
+        },
+        "totalCount": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Totalcount",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "truncationReason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TruncationReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sourceType",
+        "status",
+        "latencyMs",
+        "matchCount",
+        "totalCount",
+        "includedCount",
+        "omittedCount",
+        "truncated",
+        "truncationReason",
+        "collectionRef",
+        "cursor",
+        "snapshotVersion"
+      ],
+      "title": "RetrievalState",
+      "type": "object"
+    },
+    "RetrievalStatus": {
+      "enum": [
+        "succeeded",
+        "empty",
+        "failed",
+        "timed_out",
+        "not_configured"
+      ],
+      "title": "RetrievalStatus",
+      "type": "string"
+    },
+    "TruncationReason": {
+      "enum": [
+        "source_limit",
+        "model_context_budget"
+      ],
+      "title": "TruncationReason",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "answerMode": {
+      "$ref": "#/$defs/AdvisorAnswerMode"
+    },
+    "channel": {
+      "$ref": "#/$defs/ProjectionChannel"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/AdvisorCitation"
+      },
+      "maxItems": 60,
+      "title": "Citations",
+      "type": "array"
+    },
+    "conflictIncludedCount": {
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Conflictincludedcount",
+      "type": "integer"
+    },
+    "conflictOmittedCount": {
+      "maximum": 50,
+      "minimum": 0,
+      "title": "Conflictomittedcount",
+      "type": "integer"
+    },
+    "conflictTotalCount": {
+      "maximum": 50,
+      "minimum": 0,
+      "title": "Conflicttotalcount",
+      "type": "integer"
+    },
+    "conflictTruncated": {
+      "title": "Conflicttruncated",
+      "type": "boolean"
+    },
+    "conflictTruncationReason": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AdvisorConflictTruncationReason"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "conflicts": {
+      "items": {
+        "$ref": "#/$defs/AdvisorConflict"
+      },
+      "maxItems": 20,
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "externalLinks": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Externallinks",
+      "type": "array"
+    },
+    "judgementSummary": {
+      "maxLength": 1500,
+      "minLength": 1,
+      "title": "Judgementsummary",
+      "type": "string"
+    },
+    "mainAnswer": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Mainanswer",
+      "type": "string"
+    },
+    "nextSteps": {
+      "items": {
+        "maxLength": 300,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Nextsteps",
+      "type": "array"
+    },
+    "resultRefs": {
+      "items": {
+        "maxLength": 240,
+        "minLength": 3,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Resultrefs",
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": "intelligent-advisor-projection.v1",
+      "default": "intelligent-advisor-projection.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "snapshotSha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Snapshotsha256",
+      "type": "string"
+    },
+    "sourceStates": {
+      "items": {
+        "$ref": "#/$defs/RetrievalState"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Sourcestates",
+      "type": "array"
+    },
+    "turnRef": {
+      "maxLength": 240,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+      "title": "Turnref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "channel",
+    "turnRef",
+    "snapshotSha256",
+    "answerMode",
+    "mainAnswer",
+    "judgementSummary",
+    "conflictTotalCount",
+    "conflictIncludedCount",
+    "conflictOmittedCount",
+    "conflictTruncated",
+    "conflictTruncationReason",
+    "sourceStates"
+  ],
+  "title": "IntelligentAdvisorProjection",
+  "type": "object"
+}

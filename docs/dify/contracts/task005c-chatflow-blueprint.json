@@ -1,0 +1,484 @@
+{
+  "businessOutputWrapper": {
+    "acceptedToolStatuses": [
+      "ok",
+      "insufficient",
+      "failed"
+    ],
+    "artifact": "docs/dify/code/task005c_business_output_wrapper.py",
+    "businessFacts": "tool_response_only",
+    "directReplySelector": [
+      "5000000000022",
+      "result"
+    ],
+    "formalOutputContractArtifact": "docs/dify/contracts/formal-chat-output.schema.json",
+    "inputSelectors": {
+      "body": [
+        "5000000000020",
+        "body"
+      ],
+      "intent": [
+        "5000000000003",
+        "intent"
+      ],
+      "public_answer": [
+        "5000000000021",
+        "text"
+      ],
+      "status_code": [
+        "5000000000020",
+        "status_code"
+      ],
+      "turn_ref": [
+        "5000000000003",
+        "turn_ref"
+      ]
+    },
+    "modelPublicAnswerPolicy": "validated_then_discarded",
+    "nodeId": "5000000000022",
+    "outputFields": [
+      "result"
+    ],
+    "schemaVersion": "business-output-wrapper.v1"
+  },
+  "clarificationOrMetaHelp": {
+    "artifact": "docs/dify/code/task005c_clarification_or_meta_help.py",
+    "formalIntent": "general_qa",
+    "metaHelpRoute": "route == meta_help -> ELSE",
+    "nodeId": "5000000000080",
+    "outputFields": [
+      "result"
+    ],
+    "retrievalPolicy": "bypass",
+    "schemaVersion": "clarification-meta-help.v1"
+  },
+  "collectionNormalization": {
+    "comparison": [
+      "全部机型",
+      "所有机型",
+      "全部对象",
+      "所有对象"
+    ],
+    "dataQuality": [
+      "这批",
+      "全部数据",
+      "所有数据",
+      "整体数据",
+      "当前数据"
+    ]
+  },
+  "datasetId": "afdc4fa9-818c-44d2-a481-f0ec9ed05442",
+  "directReplyOutputs": [
+    "5000000000013",
+    "5000000000023",
+    "5000000000081"
+  ],
+  "edgeCount": 15,
+  "edges": [
+    {
+      "source": "5000000000001",
+      "sourceHandle": "source",
+      "target": "5000000000002"
+    },
+    {
+      "source": "5000000000002",
+      "sourceHandle": "source",
+      "target": "5000000000003"
+    },
+    {
+      "source": "5000000000003",
+      "sourceHandle": "source",
+      "target": "5000000000004"
+    },
+    {
+      "source": "5000000000004",
+      "sourceHandle": "true",
+      "target": "5000000000009"
+    },
+    {
+      "source": "5000000000009",
+      "sourceHandle": "source",
+      "target": "5000000000010"
+    },
+    {
+      "source": "5000000000010",
+      "sourceHandle": "source",
+      "target": "5000000000014"
+    },
+    {
+      "source": "5000000000014",
+      "sourceHandle": "source",
+      "target": "5000000000011"
+    },
+    {
+      "source": "5000000000011",
+      "sourceHandle": "source",
+      "target": "5000000000012"
+    },
+    {
+      "source": "5000000000012",
+      "sourceHandle": "source",
+      "target": "5000000000013"
+    },
+    {
+      "source": "5000000000004",
+      "sourceHandle": "tool",
+      "target": "5000000000020"
+    },
+    {
+      "source": "5000000000020",
+      "sourceHandle": "source",
+      "target": "5000000000021"
+    },
+    {
+      "source": "5000000000021",
+      "sourceHandle": "source",
+      "target": "5000000000022"
+    },
+    {
+      "source": "5000000000022",
+      "sourceHandle": "source",
+      "target": "5000000000023"
+    },
+    {
+      "source": "5000000000004",
+      "sourceHandle": "false",
+      "target": "5000000000080"
+    },
+    {
+      "source": "5000000000080",
+      "sourceHandle": "source",
+      "target": "5000000000081"
+    }
+  ],
+  "knowledgeContextCompaction": {
+    "artifact": "docs/dify/code/task_dify_knowledge_context_compactor.py",
+    "inputSelectors": {
+      "answer_query": [
+        "5000000000009",
+        "answer_query"
+      ],
+      "intent": [
+        "5000000000003",
+        "intent"
+      ],
+      "resources": [
+        "5000000000010",
+        "result"
+      ]
+    },
+    "maxContextChars": 24000,
+    "maxResources": 4,
+    "nodeId": "5000000000014",
+    "outputFields": [
+      "context_text",
+      "response_mode",
+      "question_type",
+      "answer_intent",
+      "answer_depth",
+      "answer_plan_json",
+      "input_count",
+      "output_count",
+      "duplicate_count",
+      "truncated_count",
+      "context_chars",
+      "evidence_scope",
+      "target_stage",
+      "matching_stage_count",
+      "target_mode",
+      "matching_mode_count",
+      "matching_target_count"
+    ],
+    "responseModes": [
+      "exact_fact",
+      "definition",
+      "relation",
+      "formula_rule",
+      "list",
+      "comparison",
+      "explanation",
+      "summary",
+      "analysis"
+    ],
+    "schemaVersion": "knowledge-context-compaction.v1"
+  },
+  "knowledgeExplainer": {
+    "answerPlanSelector": [
+      "5000000000014",
+      "answer_plan_json"
+    ],
+    "citationContextSelector": [
+      "5000000000010",
+      "result"
+    ],
+    "handoffProtocol": "knowledge-handoff.v1-single-header-eof-body",
+    "nodeId": "5000000000011",
+    "promptArtifact": "docs/dify/prompts/task-dify-knowledge-explainer-v2.md",
+    "promptContextSelector": [
+      "5000000000014",
+      "context_text"
+    ],
+    "questionSelector": [
+      "5000000000009",
+      "answer_query"
+    ],
+    "reasoningMode": "disabled",
+    "responseModeSelector": [
+      "5000000000014",
+      "response_mode"
+    ]
+  },
+  "knowledgeOutputWrapper": {
+    "artifact": "docs/dify/code/task005c_knowledge_output_wrapper.py",
+    "inputSelectors": {
+      "answer": [
+        "5000000000011",
+        "text"
+      ],
+      "evidence_scope": [
+        "5000000000014",
+        "evidence_scope"
+      ],
+      "intent": [
+        "5000000000003",
+        "intent"
+      ],
+      "resources": [
+        "5000000000010",
+        "result"
+      ],
+      "turn_ref": [
+        "5000000000003",
+        "turn_ref"
+      ]
+    },
+    "nodeId": "5000000000012",
+    "outputFields": [
+      "result"
+    ],
+    "schemaVersion": "knowledge-output-wrapper.v1",
+    "successViewByIntent": {
+      "general_qa": "text",
+      "rule_query": "rule_answer"
+    }
+  },
+  "knowledgeQueryPreparation": {
+    "allowedIntents": [
+      "general_qa",
+      "rule_query"
+    ],
+    "answerQuestionSelector": [
+      "5000000000009",
+      "answer_query"
+    ],
+    "artifact": "docs/dify/code/task011a_knowledge_query_preparer.py",
+    "contractArtifact": "docs/dify/contracts/knowledge-query-preparation.schema.json",
+    "inputSelectors": {
+      "intent": [
+        "5000000000003",
+        "intent"
+      ],
+      "user_query": [
+        "5000000000003",
+        "user_query"
+      ]
+    },
+    "nodeId": "5000000000009",
+    "outputFields": [
+      "schemaVersion",
+      "original_query_sha256",
+      "retrieval_query",
+      "answer_query",
+      "applied_aliases"
+    ],
+    "retrievalPolicy": "normalized_original_query_unless_ab_proven",
+    "retrievalQuerySelector": [
+      "5000000000009",
+      "retrieval_query"
+    ],
+    "schemaVersion": "knowledge-query-preparation.v3"
+  },
+  "model": "Deepseek-v4-flash",
+  "nodeCount": 16,
+  "nodes": [
+    {
+      "id": "5000000000001",
+      "title": "00_开始",
+      "type": "start"
+    },
+    {
+      "id": "5000000000002",
+      "title": "01_问题理解",
+      "type": "llm"
+    },
+    {
+      "id": "5000000000003",
+      "title": "02_契约校验与路由准备",
+      "type": "code"
+    },
+    {
+      "id": "5000000000004",
+      "title": "03_意图路由",
+      "type": "if-else"
+    },
+    {
+      "id": "5000000000009",
+      "title": "09_知识检索查询准备",
+      "type": "code"
+    },
+    {
+      "id": "5000000000010",
+      "title": "10_正式知识检索",
+      "type": "knowledge-retrieval"
+    },
+    {
+      "id": "5000000000014",
+      "title": "10A_知识上下文裁剪",
+      "type": "code"
+    },
+    {
+      "id": "5000000000011",
+      "title": "11_知识解释",
+      "type": "llm"
+    },
+    {
+      "id": "5000000000012",
+      "title": "12_知识输出封装",
+      "type": "code"
+    },
+    {
+      "id": "5000000000013",
+      "title": "99A_知识回答",
+      "type": "answer"
+    },
+    {
+      "id": "5000000000020",
+      "title": "20_业务能力调用",
+      "type": "http-request"
+    },
+    {
+      "id": "5000000000021",
+      "title": "21_业务事实解释",
+      "type": "llm"
+    },
+    {
+      "id": "5000000000022",
+      "title": "22_业务输出封装",
+      "type": "code"
+    },
+    {
+      "id": "5000000000023",
+      "title": "99B_业务回答",
+      "type": "answer"
+    },
+    {
+      "id": "5000000000080",
+      "title": "80_受控澄清",
+      "type": "code"
+    },
+    {
+      "id": "5000000000081",
+      "title": "99C_澄清回答",
+      "type": "answer"
+    }
+  ],
+  "publicReasoningPolicy": {
+    "businessNumbers": "postgresql_snapshot_only",
+    "forbidden": [
+      "chain_of_thought",
+      "agent_thought",
+      "hidden_prompt",
+      "provider_raw"
+    ],
+    "knowledgeFacts": "retrieval_only",
+    "knowledgeInferenceLabel": "模型归纳",
+    "toolFacts": "immutable"
+  },
+  "publicResponseModes": [
+    "exact_fact",
+    "definition",
+    "relation",
+    "formula_rule",
+    "list",
+    "comparison",
+    "explanation",
+    "summary",
+    "analysis"
+  ],
+  "queryPlanner": {
+    "inputSelector": [
+      "5000000000001",
+      "sys.query"
+    ],
+    "nodeId": "5000000000002",
+    "outputContract": "query-plan.v1",
+    "promptArtifact": "docs/dify/prompts/task005c-query-plan-v2.md"
+  },
+  "routeConditions": {
+    "clarification": "route == clarification -> ELSE",
+    "knowledge": "route == knowledge",
+    "metaHelp": "route == meta_help -> ELSE",
+    "tool": "route == tool"
+  },
+  "schemaVersion": "task005c-chatflow-blueprint.v6",
+  "selectorVariables": [
+    [
+      "5000000000001",
+      "sys.query"
+    ],
+    [
+      "5000000000001",
+      "sys.user_id"
+    ],
+    [
+      "5000000000003",
+      "user_query"
+    ],
+    [
+      "5000000000003",
+      "intent"
+    ],
+    [
+      "5000000000009",
+      "retrieval_query"
+    ],
+    [
+      "5000000000009",
+      "answer_query"
+    ],
+    [
+      "5000000000014",
+      "context_text"
+    ],
+    [
+      "5000000000014",
+      "response_mode"
+    ],
+    [
+      "5000000000014",
+      "answer_plan_json"
+    ],
+    [
+      "5000000000020",
+      "body"
+    ],
+    [
+      "5000000000020",
+      "status_code"
+    ],
+    [
+      "5000000000021",
+      "text"
+    ],
+    [
+      "5000000000022",
+      "result"
+    ]
+  ],
+  "systemTemplateVariables": [
+    "{{#sys.query#}}",
+    "{{#sys.user_id#}}"
+  ],
+  "validatorArtifact": "docs/dify/code/task005c_query_plan_validator.py",
+  "workflowOutput": "workflow_finished.data.outputs.answer"
+}

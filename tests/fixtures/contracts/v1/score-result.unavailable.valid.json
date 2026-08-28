@@ -1,0 +1,27 @@
+{
+  "baseScore": null,
+  "calculationStatus": "score_unavailable",
+  "calculatorName": null,
+  "calculatorProfile": null,
+  "calculatorVersion": null,
+  "createdAt": "2026-08-06T00:00:00Z",
+  "finalScore": null,
+  "formulaSetHash": null,
+  "grade": null,
+  "id": "score-result-synthetic-unavailable",
+  "indexVersion": null,
+  "inputHash": null,
+  "limitations": [
+    "Synthetic input is intentionally unavailable."
+  ],
+  "officiality": "development_candidate",
+  "resultRole": "candidate",
+  "ruleVersionId": null,
+  "schemaVersion": "score-result.v1",
+  "scopeObjectId": "metric-synthetic-002",
+  "scoreItems": [],
+  "scoreScope": "metric",
+  "supersedesId": null,
+  "testRunId": "test-run-synthetic-002",
+  "workflowRunId": "workflow-run-synthetic-002"
+}

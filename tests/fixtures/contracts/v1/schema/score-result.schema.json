@@ -1,0 +1,839 @@
+{
+  "$defs": {
+    "CalculationStatus": {
+      "enum": [
+        "calculated",
+        "score_unavailable",
+        "invalidated"
+      ],
+      "title": "CalculationStatus",
+      "type": "string"
+    },
+    "DocumentSectionLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "document_section",
+          "default": "document_section",
+          "title": "Kind",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "maximum": 100000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "section": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Section",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section"
+      ],
+      "title": "DocumentSectionLocatorV1",
+      "type": "object"
+    },
+    "ExpressionSnapshotV1": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Expression",
+          "type": "string"
+        },
+        "expressionHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expressionhash",
+          "type": "string"
+        },
+        "language": {
+          "const": "approved_formula_dsl.v1",
+          "default": "approved_formula_dsl.v1",
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression",
+        "expressionHash"
+      ],
+      "title": "ExpressionSnapshotV1",
+      "type": "object"
+    },
+    "FormulaSourceV1": {
+      "additionalProperties": false,
+      "properties": {
+        "documentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "documentVersion": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Documentversion",
+          "type": "string"
+        },
+        "locator": {
+          "discriminator": {
+            "mapping": {
+              "document_section": "#/$defs/DocumentSectionLocatorV1",
+              "knowledge_document": "#/$defs/KnowledgeDocumentLocatorV1",
+              "sheet_cell": "#/$defs/SheetCellLocatorV1",
+              "time_range": "#/$defs/TimeRangeLocatorV1"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/DocumentSectionLocatorV1"
+            },
+            {
+              "$ref": "#/$defs/SheetCellLocatorV1"
+            },
+            {
+              "$ref": "#/$defs/TimeRangeLocatorV1"
+            },
+            {
+              "$ref": "#/$defs/KnowledgeDocumentLocatorV1"
+            }
+          ],
+          "title": "Locator"
+        }
+      },
+      "required": [
+        "documentId",
+        "documentVersion",
+        "locator"
+      ],
+      "title": "FormulaSourceV1",
+      "type": "object"
+    },
+    "KnowledgeDocumentLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "documentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "kind": {
+          "const": "knowledge_document",
+          "default": "knowledge_document",
+          "title": "Kind",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "segmentId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segmentid"
+        }
+      },
+      "required": [
+        "documentId"
+      ],
+      "title": "KnowledgeDocumentLocatorV1",
+      "type": "object"
+    },
+    "RoundingMode": {
+      "enum": [
+        "half_up",
+        "half_even",
+        "floor",
+        "ceiling"
+      ],
+      "title": "RoundingMode",
+      "type": "string"
+    },
+    "RoundingRuleV1": {
+      "additionalProperties": false,
+      "properties": {
+        "applicationOrder": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Applicationorder",
+          "type": "integer"
+        },
+        "decimalPlaces": {
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Decimalplaces",
+          "type": "integer"
+        },
+        "mode": {
+          "$ref": "#/$defs/RoundingMode"
+        }
+      },
+      "required": [
+        "mode",
+        "decimalPlaces",
+        "applicationOrder"
+      ],
+      "title": "RoundingRuleV1",
+      "type": "object"
+    },
+    "ScoreItemStatus": {
+      "enum": [
+        "calculated",
+        "score_unavailable",
+        "invalidated"
+      ],
+      "title": "ScoreItemStatus",
+      "type": "string"
+    },
+    "ScoreItemV1": {
+      "additionalProperties": false,
+      "properties": {
+        "deduction": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deduction"
+        },
+        "errorCode": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Errorcode"
+        },
+        "evidenceRefs": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Evidencerefs",
+          "type": "array"
+        },
+        "expressionSnapshot": {
+          "$ref": "#/$defs/ExpressionSnapshotV1"
+        },
+        "formulaDisplay": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Formuladisplay",
+          "type": "string"
+        },
+        "formulaSource": {
+          "$ref": "#/$defs/FormulaSourceV1"
+        },
+        "grade": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grade"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "inputUnit": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inputunit"
+        },
+        "inputValue": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inputvalue"
+        },
+        "metricId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Metricid",
+          "type": "string"
+        },
+        "ordinal": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Ordinal",
+          "type": "integer"
+        },
+        "quoteHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Quotehash",
+          "type": "string"
+        },
+        "rawResult": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rawresult"
+        },
+        "roundedResult": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Roundedresult"
+        },
+        "rounding": {
+          "$ref": "#/$defs/RoundingRuleV1"
+        },
+        "ruleAtomId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Ruleatomid",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ScoreItemStatus"
+        },
+        "substitutionExpression": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Substitutionexpression"
+        },
+        "variables": {
+          "items": {
+            "$ref": "#/$defs/ScoreVariableValueV1"
+          },
+          "maxItems": 50,
+          "title": "Variables",
+          "type": "array"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight"
+        }
+      },
+      "required": [
+        "id",
+        "ordinal",
+        "ruleAtomId",
+        "metricId",
+        "evidenceRefs",
+        "formulaDisplay",
+        "expressionSnapshot",
+        "formulaSource",
+        "quoteHash",
+        "rounding",
+        "status"
+      ],
+      "title": "ScoreItemV1",
+      "type": "object"
+    },
+    "ScoreOfficiality": {
+      "enum": [
+        "development_candidate",
+        "reviewed_candidate",
+        "formal"
+      ],
+      "title": "ScoreOfficiality",
+      "type": "string"
+    },
+    "ScoreResultRole": {
+      "enum": [
+        "candidate",
+        "reviewed"
+      ],
+      "title": "ScoreResultRole",
+      "type": "string"
+    },
+    "ScoreScope": {
+      "enum": [
+        "metric",
+        "kep",
+        "scenario",
+        "overall"
+      ],
+      "title": "ScoreScope",
+      "type": "string"
+    },
+    "ScoreVariableValueV1": {
+      "additionalProperties": false,
+      "properties": {
+        "evidenceRefs": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Evidencerefs",
+          "type": "array"
+        },
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+          "title": "Name",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "evidenceRefs"
+      ],
+      "title": "ScoreVariableValueV1",
+      "type": "object"
+    },
+    "SheetCellLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cellRange": {
+          "maxLength": 40,
+          "minLength": 2,
+          "pattern": "^[A-Z]{1,3}[1-9][0-9]*(?::[A-Z]{1,3}[1-9][0-9]*)?$",
+          "title": "Cellrange",
+          "type": "string"
+        },
+        "kind": {
+          "const": "sheet_cell",
+          "default": "sheet_cell",
+          "title": "Kind",
+          "type": "string"
+        },
+        "sheet": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Sheet",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sheet",
+        "cellRange"
+      ],
+      "title": "SheetCellLocatorV1",
+      "type": "object"
+    },
+    "TimeRangeLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "endMs": {
+          "exclusiveMinimum": 0,
+          "maximum": 86400000,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "time_range",
+          "default": "time_range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "startMs": {
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startMs",
+        "endMs"
+      ],
+      "title": "TimeRangeLocatorV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "baseScore": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Basescore"
+    },
+    "calculationStatus": {
+      "$ref": "#/$defs/CalculationStatus"
+    },
+    "calculatorName": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calculatorname"
+    },
+    "calculatorProfile": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calculatorprofile"
+    },
+    "calculatorVersion": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calculatorversion"
+    },
+    "createdAt": {
+      "format": "date-time",
+      "title": "Createdat",
+      "type": "string"
+    },
+    "finalScore": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,12}|(?=[\\d.]{1,19}0*$)\\d{0,12}\\.\\d{0,6}0*$)",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finalscore"
+    },
+    "formulaSetHash": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Formulasethash"
+    },
+    "grade": {
+      "anyOf": [
+        {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Grade"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "indexVersion": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Indexversion"
+    },
+    "inputHash": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Inputhash"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Limitations",
+      "type": "array"
+    },
+    "officiality": {
+      "$ref": "#/$defs/ScoreOfficiality"
+    },
+    "resultRole": {
+      "$ref": "#/$defs/ScoreResultRole"
+    },
+    "ruleVersionId": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ruleversionid"
+    },
+    "schemaVersion": {
+      "const": "score-result.v1",
+      "default": "score-result.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "scopeObjectId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Scopeobjectid",
+      "type": "string"
+    },
+    "scoreItems": {
+      "items": {
+        "$ref": "#/$defs/ScoreItemV1"
+      },
+      "maxItems": 500,
+      "title": "Scoreitems",
+      "type": "array"
+    },
+    "scoreScope": {
+      "$ref": "#/$defs/ScoreScope"
+    },
+    "supersedesId": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedesid"
+    },
+    "testRunId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Testrunid",
+      "type": "string"
+    },
+    "workflowRunId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Workflowrunid",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "workflowRunId",
+    "testRunId",
+    "resultRole",
+    "scoreScope",
+    "scopeObjectId",
+    "calculationStatus",
+    "officiality",
+    "createdAt"
+  ],
+  "title": "ScoreResultV1",
+  "type": "object"
+}

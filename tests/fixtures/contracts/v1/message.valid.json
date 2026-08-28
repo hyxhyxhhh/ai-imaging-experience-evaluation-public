@@ -1,0 +1,30 @@
+{
+  "classification": "S2",
+  "content": {
+    "advisorProjection": null,
+    "analysisSummary": null,
+    "assistantPayload": null,
+    "citationIds": [
+      "citation-synthetic-001"
+    ],
+    "citations": [],
+    "kind": "assistant_answer",
+    "limitations": [
+      "Synthetic contract fixture only."
+    ],
+    "markdown": "Synthetic answer with controlled references.",
+    "runStatusResultIds": [],
+    "scoreResultIds": [
+      "score-result-synthetic-001"
+    ]
+  },
+  "conversationId": "conversation-synthetic-001",
+  "correlationId": "correlation-synthetic-001",
+  "createdAt": "2026-08-06T00:00:00Z",
+  "id": "message-synthetic-001",
+  "messageType": "assistant_answer",
+  "permissionScopeId": "scope-synthetic-001",
+  "role": "assistant",
+  "schemaVersion": "message.v1",
+  "status": "accepted"
+}

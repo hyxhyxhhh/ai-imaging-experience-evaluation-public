@@ -1,0 +1,11 @@
+# GitLab CODEOWNERS: final approval stays with the project maintainer.
+* @yuxin.hu2
+
+# Changes to these authority boundaries always require maintainer review.
+/AGENTS.md @yuxin.hu2
+/migrations/ @yuxin.hu2
+/src/contracts/ @yuxin.hu2
+/docs/adr/ @yuxin.hu2
+/docs/plans/ @yuxin.hu2
+/docs/tasks/ @yuxin.hu2
+/.gitlab-ci.yml @yuxin.hu2

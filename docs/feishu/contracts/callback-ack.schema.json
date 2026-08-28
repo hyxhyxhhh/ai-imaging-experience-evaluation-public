@@ -1,0 +1,120 @@
+{
+  "$defs": {
+    "FeishuIngressDecision": {
+      "enum": [
+        "accepted",
+        "event_replayed",
+        "message_replayed",
+        "unknown_app",
+        "cross_tenant",
+        "unknown_identity",
+        "identity_not_authorized",
+        "bot_sender",
+        "app_sender",
+        "group_not_mentioned",
+        "group_not_authorized",
+        "invalid_event",
+        "unsupported_schema",
+        "unsupported_event_type",
+        "unsupported_message_type",
+        "empty_message",
+        "idempotency_conflict",
+        "callback_budget_exceeded"
+      ],
+      "title": "FeishuIngressDecision",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Deterministic return value consumed by the SDK callback wrapper.",
+  "properties": {
+    "command_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Command Id"
+    },
+    "conversation_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Conversation Id"
+    },
+    "decision": {
+      "$ref": "#/$defs/FeishuIngressDecision"
+    },
+    "event_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Event Id"
+    },
+    "message_id": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Message Id"
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "replayed",
+        "ignored",
+        "rejected",
+        "retry"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "trace_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Trace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "trace_id",
+    "decision"
+  ],
+  "title": "FeishuCallbackAck",
+  "type": "object"
+}

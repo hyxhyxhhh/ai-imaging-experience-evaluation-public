@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "const": "zh-CN",
+      "default": "zh-CN",
+      "title": "Language",
+      "type": "string"
+    },
+    "maxResults": {
+      "default": 10,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Maxresults",
+      "type": "integer"
+    },
+    "query": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "querySha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Querysha256",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "controlled-public-search-request.v1",
+      "default": "controlled-public-search-request.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query",
+    "querySha256"
+  ],
+  "title": "ControlledPublicSearchRequest",
+  "type": "object"
+}

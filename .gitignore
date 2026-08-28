@@ -1,0 +1,63 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.paas.example
+.envrc
+.direnv/
+*.secret
+*.pem
+*.key
+secrets/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+.pnpm-store/
+*.log
+
+# Runtime and controlled data
+/data/
+/mysql-poc-data/
+/tmp/
+/.codex-tmp-*/
+/.pytest-tmp-*/
+/tmp_score_review/
+/.knowledge/
+logs/
+uploads/
+reports/
+backups/
+dumps/
+*.dump
+*.sql.gz
+/tests/artifacts/
+/artifacts/
+/.task011a-local/
+
+# Existing read-only reference retains its own Git history until TASK-001
+# freezes and imports it through the approved migration path.
+/knowledge_research/
+
+# Local tools and editors
+/.codex-imported/
+.idea/
+.vscode/
+*.swp
+*.tmp
+Thumbs.db
+.DS_Store

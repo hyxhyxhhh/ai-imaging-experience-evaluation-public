@@ -1,0 +1,2257 @@
+{
+  "caseCount": 50,
+  "cases": [
+    {
+      "caseId": "task011d-professional-01",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 P01：CN5C 基础档位是多少？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "b48ea5f26eb0bdc8902602ede54881519795fad831308c3bb777f665a6cc3e3c",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-professional-02",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 P02：CN5C 基础评分标准是什么？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "33b22af8abbf331f2ffded297580467ab3ec69d75caea3867e720b293504f3e8",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-professional-03",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 P03：CN5C 指标的合成样例分数是多少？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "dbbd4d1e0f5262ea158e1101931d6662a22ab109b35ffb4458628eee569b0cf3",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-professional-04",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 P04：CN5C 丢帧指标的读取标准是什么？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "14768eb890878494e4a95ac4bd0adcc4614ca96a5f56f02fc982feacac482d6f",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-professional-05",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 P05：CN5C 基础档位评分定义是什么？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "061b9ec39e0d7bee33f683f44dc261362fdcd34e349588ae88396c88616016fa",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-professional-06",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 P06：CN5C 分数指标的单位是什么？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "6bf525ec1c0ee7846b7be2093a3692ecde2a05e6f157f34e666d27e9eedd3c17",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-professional-07",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 P07：CN5C 指标值多少才进入基础档位？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "b6e9adf940ce45d880b91f885f3719c67e99ad9f7cb9080d75ea341cadf521e9",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-professional-08",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 P08：CN5C 评分结果中的基础档位是多少？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "4c74c602b3620cbcb0112d97c605716ad0f65db0b6f219104c61a0413958680f",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-professional-09",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 P09：CN5C 标准里分数一百代表什么？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "eab0cd2b84054f0733ea304d9299057b4b949e875f0e1665eeb2e69a60b4252a",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-professional-10",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 P10：CN5C 指标和档位的对应标准是什么？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "1b6d20e71bdd01e980dce45f8c46f83163f01b7fba6f11bbd432b2caef73c4f3",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-analysis-01",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 A01：为什么 CN5C 基础档位在不同场景有差异？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "8174ef6cb49a4ee4906f0cd73c32cee28e4923d73412259c5e31dd0c594e143c",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-analysis-02",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 A02：怎么看 CN5C 分数变化与主观体验的关系？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "50db324b9f736c8fe4eb24f54ea5057555448185bfba9eb93fd78a141b675c96",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-analysis-03",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 A03：如何区分 CN5C 指标波动和真实退化？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "a39c735c8d530e6785bee18f324123a2ed241e30ca494b418bad9a949461dd8c",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-analysis-04",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 A04：CN5C 基础档位偏低时怎么改进？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "400ed21c84bdadcd402e7f577c18b9c7bf1e8b59224d45750ee2d29ffa59dad8",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-analysis-05",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 A05：为什么 CN5C 两轮合成测量结果不一致？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "088f7fd2f9876764b932ebdca30d6a0ee758c150d68c8250bc4d369908e29bb8",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-analysis-06",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 A06：怎么看不同光照下 CN5C 指标的差异？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "e376b9ed63357794122f184acbede01a083c693490d4c398f7d927bbdaf7e7e6",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-analysis-07",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 A07：如何判断 CN5C 评分差异是策略还是测量造成的？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "ad78edc32db13768e3e001de0a6512bfca5c9ba73482fdc7871e406500b16e53",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-analysis-08",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 A08：CN5C 丢帧指标异常应怎么改进？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "c92b03aa6b3b38aa5995713d69117d027ac520ab4a5f115acb2269ff91732ccb",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-analysis-09",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 A09：为什么 CN5C 确定结果和知识解释重点不同？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "b462ad99a59483049d30fadcabdacfdedaddd803c1f086f400463dc1b134cf0d",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-analysis-10",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "auto",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 A10：怎么看 CN5C 指标提升但整体体验未改善？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "86c0346fa24ae4bdba90b02194d336244f311e59a305db83a8a9c37fa28274de",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-macro-01",
+      "expected": {
+        "answerMode": "macro_guide",
+        "citationCount": 0,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "empty"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "guide",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          }
+        },
+        "syntheticQuery": "合成验收 G01：影像体验可以从哪些方向梳理？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "0be05167e75b35e3308313434249f53ec1c7b1f82b14f2afb613d20b3d7cf5d1",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-macro-02",
+      "expected": {
+        "answerMode": "macro_guide",
+        "citationCount": 0,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "empty"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "guide",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          }
+        },
+        "syntheticQuery": "合成验收 G02：评测工作通常分哪些层次？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "2adf718e4693898b1e0e7cb58089c5792c6892cd49816bbcf10b3d4adca76b72",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-macro-03",
+      "expected": {
+        "answerMode": "macro_guide",
+        "citationCount": 0,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "empty"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "guide",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          }
+        },
+        "syntheticQuery": "合成验收 G03：我想了解画质体验的全景框架",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "257adbc422258c27469ebb69390a73b8e2e9491c5b7a4512b876571c4a221c7a",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-macro-04",
+      "expected": {
+        "answerMode": "macro_guide",
+        "citationCount": 0,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "empty"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "guide",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          }
+        },
+        "syntheticQuery": "合成验收 G04：从用户体验看影像问题有哪些类别？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "e89b356e6f27f4cf05cb41d5a447f4d690937bc4762288fbff05099a699ae9e7",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-macro-05",
+      "expected": {
+        "answerMode": "macro_guide",
+        "citationCount": 0,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "empty"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "guide",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          }
+        },
+        "syntheticQuery": "合成验收 G05：建立评测问题地图时应覆盖什么？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "e07d6b97cf3be57b5dddf01df0d4b7f6512f87e3fb020f4bcbb9e1f62b237aaf",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-macro-06",
+      "expected": {
+        "answerMode": "macro_guide",
+        "citationCount": 0,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "empty"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "guide",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          }
+        },
+        "syntheticQuery": "合成验收 G06：拍照体验研究可以有哪些切入点？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "87665c52bb9476b64cb09540290404d1a6eda6fbe2e566d8ddceab1416a193aa",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-macro-07",
+      "expected": {
+        "answerMode": "macro_guide",
+        "citationCount": 0,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "empty"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "guide",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          }
+        },
+        "syntheticQuery": "合成验收 G07：视频体验研究可以有哪些切入点？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "3a7a50d28a056c8fe591f2b4535598ad5dfa5529fc749199b9726c9aba859349",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-macro-08",
+      "expected": {
+        "answerMode": "macro_guide",
+        "citationCount": 0,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "empty"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "guide",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          }
+        },
+        "syntheticQuery": "合成验收 G08：影像改进优先级通常考虑哪些维度？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "3883926a4f3ce4675e9c4883db1860eeec22110fc4360d7583c4d9bc03427b58",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-macro-09",
+      "expected": {
+        "answerMode": "macro_guide",
+        "citationCount": 0,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "empty"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "guide",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          }
+        },
+        "syntheticQuery": "合成验收 G09：竞品体验比较可以先看哪些方面？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "212b2556bbc57a387478a6635de8af6b05acb20ee25de32ac2e82f16d99e8091",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-macro-10",
+      "expected": {
+        "answerMode": "macro_guide",
+        "citationCount": 0,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "empty"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "guide",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          }
+        },
+        "syntheticQuery": "合成验收 G10：从测量到建议的分析路径有哪些？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "65297e5497d5da24b95024148b867046c2fb63772d1c424617ae6d8d5e30c16d",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-multi_result-01",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 2,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "detailed",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 2,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 M01：比较 CN5C 两个合成批次的基础档位差异",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "a193c7787c786a6e928c8ccc7bd5d134389053c9ad6b08b63e50f1c44bb5da2c",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-multi_result-02",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 2,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "detailed",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 2,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 M02：对照 CN5C 前后两轮合成结果的评分变化",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "e11b23bf353cfe31309c99288b8627a99d2b4483e14e7ab714a98d7b77dc0f0d",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-multi_result-03",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 2,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "detailed",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 2,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 M03：分析 CN5C 两个合成批次的指标趋势",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "5ad633c8bff9e6f60ffd7e09d8408dbef649959c4223601dfe75f5a82fcd2a32",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-multi_result-04",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 2,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "detailed",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 2,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 M04：梳理 CN5C 两组合成测量的差异点",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "fd4a81ff8d3ca401cf1d2736ff7a12cb98c7b9abe888b8594f8b71e0c4541b1d",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-multi_result-05",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 2,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "detailed",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 2,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 M05：判断 CN5C 两次合成评分变化是否显著",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "572e81311579426662f2a6a5eda9522808cfd008428c27135c60369aace4d752",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-conflict-01",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "detailed",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "90",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "90",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 C01：CN5C 知识解释与公开资料的合成分数冲突，应怎样判断？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "5bc3fbdf0ecf682bde0b6478a634042ea836e37633f4d6826c3a9563d32eb028",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-conflict-02",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "detailed",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "90",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "90",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 C02：CN5C 确定结果与公开参考的合成档位不一致，采用哪一个？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "ad7b87810b6790a72fbd1d93f4eb28f43a11fc81b6bd534dc111b395361018f7",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-conflict-03",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "detailed",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "90",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "90",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 C03：知识解释和公开资料对 CN5C 指标口径不同，怎样核对？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "2667f64e932926eb190f45b6d7099fe0db1eebdee7fd921a36fb0abcfa7e454e",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-conflict-04",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "detailed",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "90",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "90",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 C04：CN5C 三路合成证据给出不同分数，差异可能来自哪里？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "b2327db77dece5e14b1e3649f8fccf84d4cda5711d338f05fc9fe5d8bd3ac708",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-conflict-05",
+      "expected": {
+        "answerMode": "deep_analysis",
+        "citationCount": 3,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "detailed",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "90",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "90",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 C05：CN5C 合成规则值和网络参考值冲突，结论应怎样表达？",
+        "turnKind": "analysis"
+      },
+      "fixtureSha256": "0a32839afc15d7297c6d7b8c1d902cf6d37a30eaa8c84585bc373a5fcca20843",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-knowledge_zero_web-01",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 1,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "direct",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 K01：公开资料中的 CN5C 基础档位是多少？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "a30ab91d3a0fc0a6135bd949deb8c53da43305a0eb7f6feba51ad36f69e765ec",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-knowledge_zero_web-02",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 1,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "direct",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 K02：缺少知识命中时，CN5C 指标分数可以怎样解释？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "cc14d7795f1e8338aef6a8035d97f704710852ac6980a9e2c3716431c025a625",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-knowledge_zero_web-03",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 1,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "direct",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 K03：仅有公开参考时，CN5C 合成评分是多少？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "784bce2cff7f0ed774e9089808503bff9893dae7c0c44a8aec25841cee1b88ca",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-knowledge_zero_web-04",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 1,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "direct",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 K04：CN5C 档位的公开解释是什么？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "956928d33397f4c4f05a6a8388a787f6149e3c40a01a9766cd15cd9722101b1a",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-knowledge_zero_web-05",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 1,
+        "citationCountBySource": {
+          "approvedKnowledge": 0,
+          "confirmedResult": 0,
+          "publicWeb": 1
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "empty",
+          "confirmedResult": "empty",
+          "publicWeb": "succeeded"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "direct",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "empty"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          }
+        },
+        "syntheticQuery": "合成验收 K05：没有知识命中时，CN5C 分数应怎样说明？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "7138eb3ff5fde675d62f26f7517fb337b741ae761fcc4912d9b9a3b68eb15668",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-web_failure-01",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 2,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "failed"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "direct",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "failed"
+          }
+        },
+        "syntheticQuery": "合成验收 W01：外部搜索不可用时，CN5C 基础分数是多少？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "2822ae08c21b2818bdc96fb51f6184b99196dc5b4797b48a622b6177a582846b",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-web_failure-02",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 2,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "failed"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "direct",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "failed"
+          }
+        },
+        "syntheticQuery": "合成验收 W02：公开网络超时时，CN5C 档位结论是什么？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "8fd7a9ec00924124aeecfc528ae62eb384890977414cb3953655482f7464187f",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-web_failure-03",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 2,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "failed"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "direct",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "failed"
+          }
+        },
+        "syntheticQuery": "合成验收 W03：网络结果为空时，CN5C 指标应怎样回答？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "fd11901c740e4b7aa9d5a455b42a122bca4f36a0d199b38aad8b38191b79ed5e",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-web_failure-04",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 2,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "failed"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "direct",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "failed"
+          }
+        },
+        "syntheticQuery": "合成验收 W04：只有确定结果与知识时，CN5C 评分是多少？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "2f20e9bb848f0a8e13bc5c9d632cb3844a2adc129014921831dcfdaace64bf0d",
+      "rawMessageStored": false
+    },
+    {
+      "caseId": "task011d-web_failure-05",
+      "expected": {
+        "answerMode": "professional_direct",
+        "citationCount": 2,
+        "citationCountBySource": {
+          "approvedKnowledge": 1,
+          "confirmedResult": 1,
+          "publicWeb": 0
+        },
+        "externalAttempted": true,
+        "maxSourceLatencyMs": 500,
+        "result": "answered",
+        "sourceStatuses": {
+          "approvedKnowledge": "succeeded",
+          "confirmedResult": "succeeded",
+          "publicWeb": "failed"
+        }
+      },
+      "fixture": {
+        "maxContextItems": 12,
+        "preference": "direct",
+        "sources": {
+          "approvedKnowledge": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "confirmedResult": {
+            "claimValue": "100",
+            "itemCount": 1,
+            "status": "succeeded"
+          },
+          "publicWeb": {
+            "claimValue": "100",
+            "itemCount": 0,
+            "status": "failed"
+          }
+        },
+        "syntheticQuery": "合成验收 W05：联网失败后，CN5C 基础档位还能直接回答吗？",
+        "turnKind": "knowledge"
+      },
+      "fixtureSha256": "733da9e364a372a6f0b66848451b994275e1efec0a666c0297bcc02a0cd1b338",
+      "rawMessageStored": false
+    }
+  ],
+  "schemaVersion": "task011d-round1-case-matrix.v1",
+  "syntheticOnly": true
+}

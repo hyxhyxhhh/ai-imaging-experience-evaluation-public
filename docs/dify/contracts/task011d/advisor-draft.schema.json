@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "AdvisorAnswerMode": {
+      "enum": [
+        "professional_direct",
+        "deep_analysis",
+        "macro_guide",
+        "executive_brief"
+      ],
+      "title": "AdvisorAnswerMode",
+      "type": "string"
+    },
+    "AdvisorConflict": {
+      "additionalProperties": false,
+      "properties": {
+        "conflictId": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Conflictid",
+          "type": "string"
+        },
+        "evidenceRefs": {
+          "items": {
+            "maxLength": 240,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 2,
+          "title": "Evidencerefs",
+          "type": "array"
+        },
+        "judgement": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Judgement",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "conflictId",
+        "evidenceRefs",
+        "judgement",
+        "rationale"
+      ],
+      "title": "AdvisorConflict",
+      "type": "object"
+    },
+    "ConfidenceLevel": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "ConfidenceLevel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "answerMode": {
+      "$ref": "#/$defs/AdvisorAnswerMode"
+    },
+    "citedEvidenceRefs": {
+      "items": {
+        "maxLength": 240,
+        "minLength": 3,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+        "type": "string"
+      },
+      "maxItems": 60,
+      "title": "Citedevidencerefs",
+      "type": "array"
+    },
+    "confidence": {
+      "$ref": "#/$defs/ConfidenceLevel"
+    },
+    "confidenceNote": {
+      "maxLength": 600,
+      "minLength": 1,
+      "title": "Confidencenote",
+      "type": "string"
+    },
+    "conflicts": {
+      "items": {
+        "$ref": "#/$defs/AdvisorConflict"
+      },
+      "maxItems": 20,
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "judgementSummary": {
+      "maxLength": 1500,
+      "minLength": 1,
+      "title": "Judgementsummary",
+      "type": "string"
+    },
+    "mainAnswer": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Mainanswer",
+      "type": "string"
+    },
+    "nextSteps": {
+      "items": {
+        "maxLength": 300,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Nextsteps",
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": "advisor-draft.v1",
+      "default": "advisor-draft.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    }
+  },
+  "required": [
+    "answerMode",
+    "mainAnswer",
+    "judgementSummary",
+    "confidence",
+    "confidenceNote"
+  ],
+  "title": "AdvisorDraft",
+  "type": "object"
+}

@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "FeishuPrincipalSource": {
+      "enum": [
+        "explicit_identity",
+        "tenant_s1_public"
+      ],
+      "title": "FeishuPrincipalSource",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Redacted audit payload stored beside indexed ingress facts.",
+  "properties": {
+    "contentStored": {
+      "const": false,
+      "default": false,
+      "title": "Contentstored",
+      "type": "boolean"
+    },
+    "invalidEnvelope": {
+      "default": false,
+      "title": "Invalidenvelope",
+      "type": "boolean"
+    },
+    "payloadStored": {
+      "const": false,
+      "default": false,
+      "title": "Payloadstored",
+      "type": "boolean"
+    },
+    "policyVersion": {
+      "const": "task-011a-round-1",
+      "default": "task-011a-round-1",
+      "title": "Policyversion",
+      "type": "string"
+    },
+    "principalSource": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeishuPrincipalSource"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schemaVersion": {
+      "const": "feishu-ingress-audit.v1",
+      "default": "feishu-ingress-audit.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "sdkAuthenticated": {
+      "const": true,
+      "default": true,
+      "title": "Sdkauthenticated",
+      "type": "boolean"
+    }
+  },
+  "title": "FeishuIngressAudit",
+  "type": "object"
+}

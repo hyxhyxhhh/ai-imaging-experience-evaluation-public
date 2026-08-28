@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "datasetId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Datasetid",
+      "type": "string"
+    },
+    "language": {
+      "const": "zh-CN",
+      "default": "zh-CN",
+      "title": "Language",
+      "type": "string"
+    },
+    "maxResults": {
+      "default": 10,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Maxresults",
+      "type": "integer"
+    },
+    "query": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "querySha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Querysha256",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "controlled-approved-knowledge-request.v1",
+      "default": "controlled-approved-knowledge-request.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query",
+    "querySha256",
+    "datasetId"
+  ],
+  "title": "ControlledKnowledgeRequest",
+  "type": "object"
+}

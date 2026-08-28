@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "KnowledgeRetrievalAlias": {
+      "enum": [
+        "project_goal",
+        "ag23_base_tier",
+        "base_tier",
+        "rule_source",
+        "formula_weight_threshold",
+        "kep_kei"
+      ],
+      "title": "KnowledgeRetrievalAlias",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Exact output emitted by the deterministic Dify knowledge-query node.",
+  "properties": {
+    "answer_query": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Answer Query",
+      "type": "string",
+      "x-maxUtf8Bytes": 3000
+    },
+    "applied_aliases": {
+      "items": {
+        "$ref": "#/$defs/KnowledgeRetrievalAlias"
+      },
+      "maxItems": 6,
+      "title": "Applied Aliases",
+      "type": "array"
+    },
+    "original_query_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Original Query Sha256",
+      "type": "string"
+    },
+    "retrieval_query": {
+      "maxLength": 1200,
+      "minLength": 1,
+      "title": "Retrieval Query",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "knowledge-query-preparation.v2",
+      "title": "Schemaversion",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "original_query_sha256",
+    "retrieval_query",
+    "answer_query",
+    "applied_aliases"
+  ],
+  "title": "KnowledgeRetrievalQueryPreparation",
+  "type": "object"
+}

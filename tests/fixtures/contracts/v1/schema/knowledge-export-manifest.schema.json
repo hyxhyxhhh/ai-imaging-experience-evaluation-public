@@ -1,0 +1,228 @@
+{
+  "$defs": {
+    "Classification": {
+      "enum": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "title": "Classification",
+      "type": "string"
+    },
+    "KnowledgeExportFileV1": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/Classification"
+        },
+        "exportFormat": {
+          "$ref": "#/$defs/KnowledgeExportFormat"
+        },
+        "fileId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Fileid",
+          "type": "string"
+        },
+        "notes": {
+          "maxLength": 1000,
+          "title": "Notes",
+          "type": "string"
+        },
+        "originalTitle": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Originaltitle",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "permissionScopeId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Permissionscopeid",
+          "type": "string"
+        },
+        "publicationZone": {
+          "$ref": "#/$defs/PublicationZone"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "sizeBytes": {
+          "maximum": 2000000000,
+          "minimum": 0,
+          "title": "Sizebytes",
+          "type": "integer"
+        },
+        "sourceObjectId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourceobjectid"
+        },
+        "sourceUri": {
+          "format": "uri",
+          "minLength": 1,
+          "title": "Sourceuri",
+          "type": "string"
+        },
+        "sourceVersion": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Sourceversion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fileId",
+        "path",
+        "sourceUri",
+        "originalTitle",
+        "sourceVersion",
+        "exportFormat",
+        "classification",
+        "publicationZone",
+        "sha256",
+        "sizeBytes",
+        "permissionScopeId",
+        "notes"
+      ],
+      "title": "KnowledgeExportFileV1",
+      "type": "object"
+    },
+    "KnowledgeExportFormat": {
+      "enum": [
+        "md",
+        "docx",
+        "pdf",
+        "txt",
+        "xlsx",
+        "csv",
+        "json"
+      ],
+      "title": "KnowledgeExportFormat",
+      "type": "string"
+    },
+    "ManifestIntegrityV1": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "sha256",
+          "default": "sha256",
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "contentSetHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Contentsethash",
+          "type": "string"
+        },
+        "fileCount": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Filecount",
+          "type": "integer"
+        },
+        "totalSizeBytes": {
+          "maximum": 2000000000000,
+          "minimum": 0,
+          "title": "Totalsizebytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "fileCount",
+        "totalSizeBytes",
+        "contentSetHash"
+      ],
+      "title": "ManifestIntegrityV1",
+      "type": "object"
+    },
+    "PublicationZone": {
+      "enum": [
+        "official_rule",
+        "controlled_reference",
+        "case_evidence",
+        "candidate_quarantine",
+        "evaluation_gold"
+      ],
+      "title": "PublicationZone",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "exportBatchId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Exportbatchid",
+      "type": "string"
+    },
+    "exportedAt": {
+      "format": "date-time",
+      "title": "Exportedat",
+      "type": "string"
+    },
+    "exportedBy": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Exportedby",
+      "type": "string"
+    },
+    "integrity": {
+      "$ref": "#/$defs/ManifestIntegrityV1"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/KnowledgeExportFileV1"
+      },
+      "maxItems": 10000,
+      "minItems": 1,
+      "title": "Items",
+      "type": "array"
+    },
+    "knowledgeVersion": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Knowledgeversion",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "knowledge-export-manifest.v1",
+      "default": "knowledge-export-manifest.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    }
+  },
+  "required": [
+    "exportBatchId",
+    "exportedAt",
+    "exportedBy",
+    "knowledgeVersion",
+    "items",
+    "integrity"
+  ],
+  "title": "KnowledgeExportManifestV1",
+  "type": "object"
+}

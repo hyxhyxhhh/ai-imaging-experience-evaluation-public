@@ -1,0 +1,324 @@
+{
+  "$defs": {
+    "FeishuLiveEvidenceCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "active_mappings": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Active Mappings",
+          "type": "integer"
+        },
+        "created_mappings": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Created Mappings",
+          "type": "integer"
+        },
+        "direct_attempts": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Direct Attempts",
+          "type": "integer"
+        },
+        "direct_commands": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Direct Commands",
+          "type": "integer"
+        },
+        "direct_deliveries": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Direct Deliveries",
+          "type": "integer"
+        },
+        "direct_failed_jobs": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Direct Failed Jobs",
+          "type": "integer"
+        },
+        "direct_final_deliveries": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Direct Final Deliveries",
+          "type": "integer"
+        },
+        "direct_ingress": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Direct Ingress",
+          "type": "integer"
+        },
+        "direct_initial_cards": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Direct Initial Cards",
+          "type": "integer"
+        },
+        "direct_jobs": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Direct Jobs",
+          "type": "integer"
+        },
+        "direct_succeeded_jobs": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Direct Succeeded Jobs",
+          "type": "integer"
+        },
+        "direct_terminal_jobs": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Direct Terminal Jobs",
+          "type": "integer"
+        },
+        "disabled_mappings": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Disabled Mappings",
+          "type": "integer"
+        },
+        "expected_mappings": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Expected Mappings",
+          "type": "integer"
+        },
+        "grant_checks": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Grant Checks",
+          "type": "integer"
+        },
+        "group_attempts": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Group Attempts",
+          "type": "integer"
+        },
+        "group_commands": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Group Commands",
+          "type": "integer"
+        },
+        "group_deliveries": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Group Deliveries",
+          "type": "integer"
+        },
+        "group_failed_jobs": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Group Failed Jobs",
+          "type": "integer"
+        },
+        "group_final_deliveries": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Group Final Deliveries",
+          "type": "integer"
+        },
+        "group_ingress": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Group Ingress",
+          "type": "integer"
+        },
+        "group_initial_cards": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Group Initial Cards",
+          "type": "integer"
+        },
+        "group_jobs": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Group Jobs",
+          "type": "integer"
+        },
+        "group_succeeded_jobs": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Group Succeeded Jobs",
+          "type": "integer"
+        },
+        "group_terminal_jobs": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Group Terminal Jobs",
+          "type": "integer"
+        },
+        "reused_mappings": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Reused Mappings",
+          "type": "integer"
+        },
+        "valid_grants": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Valid Grants",
+          "type": "integer"
+        }
+      },
+      "title": "FeishuLiveEvidenceCounts",
+      "type": "object"
+    },
+    "FeishuLiveEvidenceHashes": {
+      "additionalProperties": false,
+      "properties": {
+        "direct_challenge_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direct Challenge Sha256"
+        },
+        "direct_message_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direct Message Sha256"
+        },
+        "group_challenge_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Challenge Sha256"
+        },
+        "group_message_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Message Sha256"
+        },
+        "target_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Target Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_sha256"
+      ],
+      "title": "FeishuLiveEvidenceHashes",
+      "type": "object"
+    },
+    "FeishuLiveMode": {
+      "enum": [
+        "provision",
+        "disable",
+        "preflight",
+        "connection-smoke",
+        "message-evidence"
+      ],
+      "title": "FeishuLiveMode",
+      "type": "string"
+    },
+    "FeishuLiveOutcome": {
+      "enum": [
+        "passed",
+        "failed",
+        "inconclusive"
+      ],
+      "title": "FeishuLiveOutcome",
+      "type": "string"
+    },
+    "FeishuLiveStatusCode": {
+      "enum": [
+        "FEISHU_PROVISIONED",
+        "FEISHU_PROVISION_REPLAYED",
+        "FEISHU_PROVISION_FAILED",
+        "FEISHU_MAPPING_DISABLED",
+        "FEISHU_DISABLE_FAILED",
+        "FEISHU_PREFLIGHT_PASSED",
+        "FEISHU_PREFLIGHT_FAILED",
+        "FEISHU_CONNECTION_FAILED",
+        "FEISHU_CONNECTION_INCONCLUSIVE",
+        "FEISHU_MESSAGE_EVIDENCE_PASSED",
+        "FEISHU_MESSAGE_EVIDENCE_FAILED"
+      ],
+      "title": "FeishuLiveStatusCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Strict, credential-free live evidence persisted only to ignored storage.",
+  "properties": {
+    "counts": {
+      "$ref": "#/$defs/FeishuLiveEvidenceCounts"
+    },
+    "hashes": {
+      "$ref": "#/$defs/FeishuLiveEvidenceHashes"
+    },
+    "mode": {
+      "$ref": "#/$defs/FeishuLiveMode"
+    },
+    "outcome": {
+      "$ref": "#/$defs/FeishuLiveOutcome"
+    },
+    "revision": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-z_]{1,80}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision"
+    },
+    "schema_version": {
+      "const": "task011a.feishu-live.v1",
+      "default": "task011a.feishu-live.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status_code": {
+      "$ref": "#/$defs/FeishuLiveStatusCode"
+    }
+  },
+  "required": [
+    "mode",
+    "outcome",
+    "status_code",
+    "counts",
+    "hashes"
+  ],
+  "title": "FeishuLiveEvidence",
+  "type": "object"
+}

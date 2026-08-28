@@ -1,0 +1,146 @@
+{
+  "$defs": {
+    "ControlledKnowledgeSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/EvidenceClaim"
+          },
+          "maxItems": 30,
+          "title": "Claims",
+          "type": "array"
+        },
+        "content": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "documentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "retrievedAt": {
+          "format": "date-time",
+          "title": "Retrievedat",
+          "type": "string"
+        },
+        "segmentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Segmentid",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "documentId",
+        "segmentId",
+        "title",
+        "content",
+        "retrievedAt"
+      ],
+      "title": "ControlledKnowledgeSegment",
+      "type": "object"
+    },
+    "EvidenceClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "title": "EvidenceClaim",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "datasetId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Datasetid",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ControlledKnowledgeSegment"
+      },
+      "maxItems": 20,
+      "title": "Items",
+      "type": "array"
+    },
+    "querySha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Querysha256",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "controlled-approved-knowledge-response.v1",
+      "default": "controlled-approved-knowledge-response.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "snapshotVersion": {
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Snapshotversion",
+      "type": "string"
+    },
+    "totalCount": {
+      "description": "Complete bounded result count; must equal items length.",
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Totalcount",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "querySha256",
+    "datasetId",
+    "snapshotVersion",
+    "totalCount"
+  ],
+  "title": "ControlledKnowledgeResponse",
+  "type": "object"
+}

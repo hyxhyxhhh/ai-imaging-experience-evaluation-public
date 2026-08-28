@@ -1,0 +1,112 @@
+{
+  "$defs": {
+    "FeishuCardDeliveryOperation": {
+      "enum": [
+        "initial_reply_and_card",
+        "update_card"
+      ],
+      "title": "FeishuCardDeliveryOperation",
+      "type": "string"
+    },
+    "FeishuCardDeliveryStatus": {
+      "enum": [
+        "pending",
+        "leased",
+        "retryable",
+        "delivered",
+        "terminal"
+      ],
+      "title": "FeishuCardDeliveryStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Credential-free audit fact for one offline card delivery attempt.",
+  "properties": {
+    "attempt": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Attempt",
+      "type": "integer"
+    },
+    "commandId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Commandid",
+      "type": "string"
+    },
+    "deliveryId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Deliveryid",
+      "type": "string"
+    },
+    "failureCode": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "minLength": 2,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failurecode"
+    },
+    "ingressId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Ingressid",
+      "type": "string"
+    },
+    "occurredAt": {
+      "format": "date-time",
+      "title": "Occurredat",
+      "type": "string"
+    },
+    "operation": {
+      "$ref": "#/$defs/FeishuCardDeliveryOperation"
+    },
+    "outcome": {
+      "enum": [
+        "succeeded",
+        "retry_scheduled",
+        "terminal"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "projectionVersion": {
+      "minimum": 1,
+      "title": "Projectionversion",
+      "type": "integer"
+    },
+    "schemaVersion": {
+      "const": "feishu-card-delivery-audit.v1",
+      "default": "feishu-card-delivery-audit.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/FeishuCardDeliveryStatus"
+    }
+  },
+  "required": [
+    "deliveryId",
+    "ingressId",
+    "commandId",
+    "operation",
+    "projectionVersion",
+    "attempt",
+    "status",
+    "outcome",
+    "occurredAt"
+  ],
+  "title": "FeishuCardDeliveryAudit",
+  "type": "object"
+}

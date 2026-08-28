@@ -1,0 +1,344 @@
+{
+  "$defs": {
+    "PresentationPreference": {
+      "additionalProperties": false,
+      "properties": {
+        "detailLevel": {
+          "default": "normal",
+          "enum": [
+            "compact",
+            "normal",
+            "detailed"
+          ],
+          "title": "Detaillevel",
+          "type": "string"
+        },
+        "includeEvidence": {
+          "default": true,
+          "title": "Includeevidence",
+          "type": "boolean"
+        },
+        "includeExplanation": {
+          "default": true,
+          "title": "Includeexplanation",
+          "type": "boolean"
+        },
+        "view": {
+          "$ref": "#/$defs/UiView",
+          "default": "text"
+        }
+      },
+      "title": "PresentationPreference",
+      "type": "object"
+    },
+    "QueryFilters": {
+      "additionalProperties": false,
+      "properties": {
+        "scoreMax": {
+          "anyOf": [
+            {
+              "maximum": 100000,
+              "minimum": -100000,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scoremax"
+        },
+        "scoreMin": {
+          "anyOf": [
+            {
+              "maximum": 100000,
+              "minimum": -100000,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scoremin"
+        },
+        "sortBy": {
+          "default": "score",
+          "enum": [
+            "score",
+            "score_gap",
+            "name",
+            "quality_severity"
+          ],
+          "title": "Sortby",
+          "type": "string"
+        },
+        "sortOrder": {
+          "default": "desc",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "title": "Sortorder",
+          "type": "string"
+        },
+        "topN": {
+          "default": 10,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Topn",
+          "type": "integer"
+        }
+      },
+      "title": "QueryFilters",
+      "type": "object"
+    },
+    "QueryIntent": {
+      "enum": [
+        "general_qa",
+        "rule_query",
+        "run_analyze",
+        "run_status",
+        "score_overview",
+        "score_detail",
+        "comparison",
+        "score_explain",
+        "data_quality",
+        "report_draft"
+      ],
+      "title": "QueryIntent",
+      "type": "string"
+    },
+    "QueryPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "ambiguities": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Ambiguities",
+          "type": "array"
+        },
+        "filters": {
+          "$ref": "#/$defs/QueryFilters"
+        },
+        "intent": {
+          "$ref": "#/$defs/QueryIntent"
+        },
+        "missingFields": {
+          "items": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Missingfields",
+          "type": "array"
+        },
+        "presentation": {
+          "$ref": "#/$defs/PresentationPreference"
+        },
+        "runRef": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "schemaVersion": {
+          "const": "query-plan.v1",
+          "default": "query-plan.v1",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/QueryScope"
+        },
+        "subjects": {
+          "items": {
+            "$ref": "#/$defs/SubjectMention"
+          },
+          "maxItems": 8,
+          "title": "Subjects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "intent"
+      ],
+      "title": "QueryPlan",
+      "type": "object"
+    },
+    "QueryScope": {
+      "additionalProperties": false,
+      "properties": {
+        "keiMentions": {
+          "items": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Keimentions",
+          "type": "array"
+        },
+        "kepMentions": {
+          "items": {
+            "maxLength": 120,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Kepmentions",
+          "type": "array"
+        },
+        "loadStates": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Loadstates",
+          "type": "array"
+        },
+        "metricMentions": {
+          "items": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Metricmentions",
+          "type": "array"
+        },
+        "phases": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Phases",
+          "type": "array"
+        }
+      },
+      "title": "QueryScope",
+      "type": "object"
+    },
+    "RunReference": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "active",
+            "explicit"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "rawMention": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rawmention"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "RunReference",
+      "type": "object"
+    },
+    "SubjectMention": {
+      "additionalProperties": false,
+      "properties": {
+        "rawMention": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Rawmention",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/SubjectRole"
+        }
+      },
+      "required": [
+        "rawMention",
+        "role"
+      ],
+      "title": "SubjectMention",
+      "type": "object"
+    },
+    "SubjectRole": {
+      "enum": [
+        "subject",
+        "competitor"
+      ],
+      "title": "SubjectRole",
+      "type": "string"
+    },
+    "UiView": {
+      "enum": [
+        "text",
+        "rule_answer",
+        "run_status",
+        "score_overview",
+        "score_detail",
+        "comparison_chart",
+        "quality_summary",
+        "report_draft"
+      ],
+      "title": "UiView",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conversationRef": {
+      "maxLength": 42,
+      "minLength": 42,
+      "pattern": "^dify-user-[a-f0-9]{32}$",
+      "title": "Conversationref",
+      "type": "string"
+    },
+    "queryPlan": {
+      "$ref": "#/$defs/QueryPlan"
+    },
+    "schemaVersion": {
+      "const": "business-capability-request.v1",
+      "default": "business-capability-request.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "turnRef": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Turnref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "conversationRef",
+    "turnRef",
+    "queryPlan"
+  ],
+  "title": "BusinessCapabilityRequest",
+  "type": "object"
+}

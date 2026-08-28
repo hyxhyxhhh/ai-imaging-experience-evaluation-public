@@ -1,0 +1,335 @@
+{
+  "$defs": {
+    "BusinessCapability": {
+      "enum": [
+        "context_read",
+        "run_analyze",
+        "score_query",
+        "comparison_query",
+        "score_explain",
+        "quality_query",
+        "report_facts"
+      ],
+      "title": "BusinessCapability",
+      "type": "string"
+    },
+    "BusinessResultStatus": {
+      "enum": [
+        "ok",
+        "clarification_required",
+        "insufficient",
+        "failed"
+      ],
+      "title": "BusinessResultStatus",
+      "type": "string"
+    },
+    "ContextUpdates": {
+      "additionalProperties": false,
+      "properties": {
+        "activeRunRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Activerunref"
+        },
+        "pendingUploadRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pendinguploadref"
+        },
+        "ruleVersionRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ruleversionref"
+        },
+        "selectedComparisonId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedcomparisonid"
+        },
+        "selectedScoreResultId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedscoreresultid"
+        },
+        "selectedSubjectRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedsubjectref"
+        },
+        "selectedView": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UiView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ContextUpdates",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "evidenceId": {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Evidenceid",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "workbook_source",
+            "rule_atom",
+            "result_snapshot"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "sourceRef": {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Sourceref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidenceId",
+        "kind",
+        "sourceRef"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "PreviewRow": {
+      "additionalProperties": false,
+      "properties": {
+        "values": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ScalarValue"
+          },
+          "maxProperties": 20,
+          "propertyNames": {
+            "maxLength": 80,
+            "minLength": 1
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "title": "PreviewRow",
+      "type": "object"
+    },
+    "QueryIntent": {
+      "enum": [
+        "general_qa",
+        "rule_query",
+        "run_analyze",
+        "run_status",
+        "score_overview",
+        "score_detail",
+        "comparison",
+        "score_explain",
+        "data_quality",
+        "report_draft"
+      ],
+      "title": "QueryIntent",
+      "type": "string"
+    },
+    "ScalarValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "UiView": {
+      "enum": [
+        "text",
+        "rule_answer",
+        "run_status",
+        "score_overview",
+        "score_detail",
+        "comparison_chart",
+        "quality_summary",
+        "report_draft"
+      ],
+      "title": "UiView",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contextUpdates": {
+      "$ref": "#/$defs/ContextUpdates"
+    },
+    "evidenceRefs": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "maxItems": 20,
+      "title": "Evidencerefs",
+      "type": "array"
+    },
+    "previewRows": {
+      "items": {
+        "$ref": "#/$defs/PreviewRow"
+      },
+      "maxItems": 20,
+      "title": "Previewrows",
+      "type": "array"
+    },
+    "queryIntent": {
+      "$ref": "#/$defs/QueryIntent"
+    },
+    "resultRef": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resultref"
+    },
+    "schemaVersion": {
+      "const": "business-capability-result.v1",
+      "default": "business-capability-result.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "sourceCapability": {
+      "$ref": "#/$defs/BusinessCapability"
+    },
+    "status": {
+      "$ref": "#/$defs/BusinessResultStatus"
+    },
+    "summaryFacts": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ScalarValue"
+      },
+      "maxProperties": 20,
+      "propertyNames": {
+        "maxLength": 80,
+        "minLength": 1
+      },
+      "title": "Summaryfacts",
+      "type": "object"
+    },
+    "turnRef": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Turnref",
+      "type": "string"
+    },
+    "uiView": {
+      "$ref": "#/$defs/UiView"
+    }
+  },
+  "required": [
+    "turnRef",
+    "sourceCapability",
+    "queryIntent",
+    "status",
+    "uiView"
+  ],
+  "title": "BusinessCapabilityResult",
+  "type": "object"
+}

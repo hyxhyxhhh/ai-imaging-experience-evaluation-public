@@ -1,0 +1,226 @@
+{
+  "$defs": {
+    "AdvisoryEvidenceItem": {
+      "additionalProperties": false,
+      "properties": {
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/EvidenceClaim"
+          },
+          "maxItems": 30,
+          "title": "Claims",
+          "type": "array"
+        },
+        "evidenceId": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Evidenceid",
+          "type": "string"
+        },
+        "fingerprint": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/EvidenceLocator"
+        },
+        "retrievedAt": {
+          "format": "date-time",
+          "title": "Retrievedat",
+          "type": "string"
+        },
+        "sourceRef": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Sourceref",
+          "type": "string"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/AdvisorySourceType"
+        },
+        "summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidenceId",
+        "sourceType",
+        "sourceRef",
+        "title",
+        "summary",
+        "locator",
+        "retrievedAt",
+        "fingerprint"
+      ],
+      "title": "AdvisoryEvidenceItem",
+      "type": "object"
+    },
+    "AdvisorySourceType": {
+      "enum": [
+        "confirmed_result",
+        "approved_knowledge",
+        "public_web",
+        "formal_tool_result"
+      ],
+      "title": "AdvisorySourceType",
+      "type": "string"
+    },
+    "EvidenceClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "title": "EvidenceClaim",
+      "type": "object"
+    },
+    "EvidenceLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/EvidenceLocatorKind"
+        },
+        "value": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "title": "EvidenceLocator",
+      "type": "object"
+    },
+    "EvidenceLocatorKind": {
+      "enum": [
+        "result_ref",
+        "dataset_citation",
+        "public_url",
+        "formal_tool_ref"
+      ],
+      "title": "EvidenceLocatorKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "collectionRef": {
+      "maxLength": 240,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+      "title": "Collectionref",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/AdvisoryEvidenceItem"
+      },
+      "maxItems": 200,
+      "title": "Items",
+      "type": "array"
+    },
+    "nextCursor": {
+      "anyOf": [
+        {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nextcursor"
+    },
+    "pageCount": {
+      "maximum": 200,
+      "minimum": 0,
+      "title": "Pagecount",
+      "type": "integer"
+    },
+    "remainingCount": {
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Remainingcount",
+      "type": "integer"
+    },
+    "schemaVersion": {
+      "const": "evidence-collection-page.v1",
+      "default": "evidence-collection-page.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "snapshotVersion": {
+      "maxLength": 240,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+      "title": "Snapshotversion",
+      "type": "string"
+    },
+    "sourceType": {
+      "$ref": "#/$defs/AdvisorySourceType"
+    },
+    "totalCount": {
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Totalcount",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sourceType",
+    "collectionRef",
+    "snapshotVersion",
+    "totalCount",
+    "pageCount",
+    "remainingCount"
+  ],
+  "title": "EvidenceCollectionPage",
+  "type": "object"
+}

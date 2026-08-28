@@ -1,0 +1,126 @@
+{
+  "$defs": {
+    "Classification": {
+      "enum": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "title": "Classification",
+      "type": "string"
+    },
+    "ConversationStatus": {
+      "enum": [
+        "active",
+        "archived"
+      ],
+      "title": "ConversationStatus",
+      "type": "string"
+    },
+    "SourceChannel": {
+      "enum": [
+        "web",
+        "feishu",
+        "cli",
+        "mcp"
+      ],
+      "title": "SourceChannel",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "archivedAt": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Archivedat"
+    },
+    "classification": {
+      "$ref": "#/$defs/Classification"
+    },
+    "createdAt": {
+      "format": "date-time",
+      "title": "Createdat",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "lastMessageAt": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lastmessageat"
+    },
+    "ownerUserId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Owneruserid",
+      "type": "string"
+    },
+    "permissionScopeId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Permissionscopeid",
+      "type": "string"
+    },
+    "rowVersion": {
+      "minimum": 0,
+      "title": "Rowversion",
+      "type": "integer"
+    },
+    "schemaVersion": {
+      "const": "conversation.v1",
+      "default": "conversation.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "sourceChannel": {
+      "$ref": "#/$defs/SourceChannel"
+    },
+    "status": {
+      "$ref": "#/$defs/ConversationStatus"
+    },
+    "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "ownerUserId",
+    "title",
+    "status",
+    "sourceChannel",
+    "classification",
+    "permissionScopeId",
+    "rowVersion",
+    "createdAt"
+  ],
+  "title": "ConversationV1",
+  "type": "object"
+}

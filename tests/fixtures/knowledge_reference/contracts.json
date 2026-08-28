@@ -1,0 +1,1516 @@
+{
+  "compilerVersion": "5.5.2",
+  "declarations": {
+    "ContentType": "export type ContentType = \"markdown\" | \"text\" | \"pdf\";",
+    "DomainDecision": "export type DomainDecision = \"in_domain\" | \"out_of_domain\" | \"uncertain\";",
+    "EntryLayer": "export type EntryLayer = \"L0\" | \"L1\" | \"L3\";",
+    "ExecutionMode": "export type ExecutionMode = \"map\" | \"lookup\" | \"read\" | \"explore\";",
+    "KnowledgeStatus": "export interface KnowledgeStatus {\n  lastBuildStatus: \"idle\" | \"running\" | \"success\" | \"failed\";\n  lastBuildAt: string | null;\n  buildRunId: string | null;\n  sourceSpecJson: string | null;\n  indexVersion: string;\n  degraded: boolean;\n  lastErrorSummary: string | null;\n  parseFailedCount: number;\n  skippedCount: number;\n  durationMs: number | null;\n  documentCount: number;\n  sectionCount: number;\n  evidenceCount: number;\n  // Vector embedding extension\n  embeddingEnabled: boolean;\n  vectorIndexAvailable: boolean;\n  embeddedChunkCount: number;\n}",
+    "PlanHints": "export interface PlanHints {\n  rewrittenQuery?: string;\n  queryAliases?: string[];\n  intent?: {\n    questionType?: QuestionType;\n  };\n  scope?: SearchInput[\"scope\"];\n  execution?: {\n    mode?: ExecutionMode;\n    strategy?: RetrievalStrategy;\n    entryLayer?: EntryLayer;\n    allowFallback?: boolean;\n  };\n  budget?: SearchInput[\"budget\"];\n  filters?: {\n    mustInclude?: string[];\n    shouldInclude?: string[];\n    exclude?: string[];\n  };\n  hints?: {\n    preferredDocuments?: string[];\n    preferredSections?: string[];\n    resultStyle?: \"compact\" | \"balanced\" | \"detailed\";\n  };\n  domain?: {\n    decision?: DomainDecision;\n    reason?: string;\n  };\n  meta?: {\n    plannedBy?: RetrievalPlan[\"meta\"][\"plannedBy\"];\n    skillName?: string;\n  };\n}",
+    "QuestionType": "export type QuestionType =\n  | \"fact\"\n  | \"definition\"\n  | \"howto\"\n  | \"comparison\"\n  | \"open\";",
+    "RetrievalCandidate": "export interface RetrievalCandidate {\n  id: string;\n  document: string;\n  path: string;\n  title: string;\n  section: string | null;\n  content: string;\n  score: number;\n  /** 检索来源：fts / structure / vector，多通道命中用 \"+\" 连接，如 \"fts+vector\" */\n  source?: string;\n}",
+    "RetrievalEvidence": "export interface RetrievalEvidence {\n  documentId: string;\n  document: string;\n  path: string;\n  sectionId: string | null;\n  section: string | null;\n  content: string;\n  startLine: number | null;\n  endLine: number | null;\n  /** 检索来源：fts / structure / vector，多通道命中用 \"+\" 连接 */\n  source?: string;\n}",
+    "RetrievalMeta": "export interface RetrievalMeta {\n  strategy: RetrievalStrategy;\n  entryLayer: EntryLayer;\n  degraded: boolean;\n  scopeApplied: boolean;\n}",
+    "RetrievalPlan": "export interface RetrievalPlan {\n  query: string;\n  intent: {\n    mode: ExecutionMode;\n    questionType?: QuestionType;\n  };\n  scope?: SearchInput[\"scope\"];\n  execution: {\n    strategy: RetrievalStrategy;\n    entryLayer: EntryLayer;\n    targetLayers: EntryLayer[];\n  };\n  budget: NonNullable<SearchInput[\"budget\"]>;\n  meta: {\n    plannedBy: \"default_planner\" | \"skill\" | \"mcp\" | \"cli\";\n    planVersion: string;\n  };\n}",
+    "RetrievalResult": "export interface RetrievalResult {\n  query: string;\n  strategy: RetrievalStrategy;\n  candidates: RetrievalCandidate[];\n  evidence: RetrievalEvidence[];\n  /** 可选，向后兼容 */\n  meta?: RetrievalMeta;\n  plan?: RetrievalPlan;\n  trace?: RetrievalTrace;\n}",
+    "RetrievalStrategy": "export type RetrievalStrategy = \"structure_first\" | \"evidence_first\";",
+    "SearchInput": "export interface SearchInput {\n  query: string;\n  scope?: {\n    paths?: string[];\n    tags?: string[];\n    docTypes?: ContentType[];\n  };\n  execution?: {\n    mode?: ExecutionMode;\n    strategy?: RetrievalStrategy;\n    entryLayer?: EntryLayer;\n  };\n  budget?: {\n    maxCandidates?: number;\n    maxEvidenceChunks?: number;\n  };\n  /** 外部语义提示（Skill / MCP），由 Planner 合并进最终计划 */\n  planHints?: PlanHints;\n}",
+    "SourceSpec": "export type SourceSpec =\n  | { type: \"local_dir\"; path: string; include?: string[]; exclude?: string[] }\n  | { type: \"local_file\"; path: string }\n  | {\n      type: \"honghu\";\n      knowledgeBase: string;\n      apiBaseUrl?: string;\n      authToken?: string;\n    }\n  | {\n      type: \"feishu\";\n      spaceId: string;\n      startNodeToken?: string;\n      appId?: string;\n      appSecret?: string;\n    }\n  | {\n      type: \"feishu_drive\";\n      folderToken?: string;\n      appId?: string;\n      appSecret?: string;\n    };"
+  },
+  "generatedBy": "typescript-compiler-api",
+  "schemaVersion": "knowledge-reference-contracts.v2",
+  "sourceCommit": "59b8b513bb40909e214b2f47758d99336dcaca7b",
+  "types": {
+    "ContentType": {
+      "enum": [
+        "markdown",
+        "pdf",
+        "text"
+      ],
+      "kind": "string"
+    },
+    "DomainDecision": {
+      "enum": [
+        "in_domain",
+        "out_of_domain",
+        "uncertain"
+      ],
+      "kind": "string"
+    },
+    "EntryLayer": {
+      "enum": [
+        "L0",
+        "L1",
+        "L3"
+      ],
+      "kind": "string"
+    },
+    "ExecutionMode": {
+      "enum": [
+        "explore",
+        "lookup",
+        "map",
+        "read"
+      ],
+      "kind": "string"
+    },
+    "KnowledgeStatus": {
+      "kind": "object",
+      "properties": {
+        "buildRunId": {
+          "anyOf": [
+            {
+              "kind": "null"
+            },
+            {
+              "kind": "string"
+            }
+          ],
+          "kind": "union"
+        },
+        "degraded": {
+          "anyOf": [
+            {
+              "kind": "boolean"
+            },
+            {
+              "kind": "boolean"
+            }
+          ],
+          "kind": "union"
+        },
+        "documentCount": {
+          "kind": "number"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "kind": "null"
+            },
+            {
+              "kind": "number"
+            }
+          ],
+          "kind": "union"
+        },
+        "embeddedChunkCount": {
+          "kind": "number"
+        },
+        "embeddingEnabled": {
+          "anyOf": [
+            {
+              "kind": "boolean"
+            },
+            {
+              "kind": "boolean"
+            }
+          ],
+          "kind": "union"
+        },
+        "evidenceCount": {
+          "kind": "number"
+        },
+        "indexVersion": {
+          "kind": "string"
+        },
+        "lastBuildAt": {
+          "anyOf": [
+            {
+              "kind": "null"
+            },
+            {
+              "kind": "string"
+            }
+          ],
+          "kind": "union"
+        },
+        "lastBuildStatus": {
+          "enum": [
+            "failed",
+            "idle",
+            "running",
+            "success"
+          ],
+          "kind": "string"
+        },
+        "lastErrorSummary": {
+          "anyOf": [
+            {
+              "kind": "null"
+            },
+            {
+              "kind": "string"
+            }
+          ],
+          "kind": "union"
+        },
+        "parseFailedCount": {
+          "kind": "number"
+        },
+        "sectionCount": {
+          "kind": "number"
+        },
+        "skippedCount": {
+          "kind": "number"
+        },
+        "sourceSpecJson": {
+          "anyOf": [
+            {
+              "kind": "null"
+            },
+            {
+              "kind": "string"
+            }
+          ],
+          "kind": "union"
+        },
+        "vectorIndexAvailable": {
+          "anyOf": [
+            {
+              "kind": "boolean"
+            },
+            {
+              "kind": "boolean"
+            }
+          ],
+          "kind": "union"
+        }
+      },
+      "required": [
+        "buildRunId",
+        "degraded",
+        "documentCount",
+        "durationMs",
+        "embeddedChunkCount",
+        "embeddingEnabled",
+        "evidenceCount",
+        "indexVersion",
+        "lastBuildAt",
+        "lastBuildStatus",
+        "lastErrorSummary",
+        "parseFailedCount",
+        "sectionCount",
+        "skippedCount",
+        "sourceSpecJson",
+        "vectorIndexAvailable"
+      ]
+    },
+    "PlanHints": {
+      "kind": "object",
+      "properties": {
+        "budget": {
+          "kind": "object",
+          "properties": {
+            "maxCandidates": {
+              "kind": "number"
+            },
+            "maxEvidenceChunks": {
+              "kind": "number"
+            }
+          },
+          "required": []
+        },
+        "domain": {
+          "kind": "object",
+          "properties": {
+            "decision": {
+              "enum": [
+                "in_domain",
+                "out_of_domain",
+                "uncertain"
+              ],
+              "kind": "string"
+            },
+            "reason": {
+              "kind": "string"
+            }
+          },
+          "required": []
+        },
+        "execution": {
+          "kind": "object",
+          "properties": {
+            "allowFallback": {
+              "anyOf": [
+                {
+                  "kind": "boolean"
+                },
+                {
+                  "kind": "boolean"
+                }
+              ],
+              "kind": "union"
+            },
+            "entryLayer": {
+              "enum": [
+                "L0",
+                "L1",
+                "L3"
+              ],
+              "kind": "string"
+            },
+            "mode": {
+              "enum": [
+                "explore",
+                "lookup",
+                "map",
+                "read"
+              ],
+              "kind": "string"
+            },
+            "strategy": {
+              "enum": [
+                "evidence_first",
+                "structure_first"
+              ],
+              "kind": "string"
+            }
+          },
+          "required": []
+        },
+        "filters": {
+          "kind": "object",
+          "properties": {
+            "exclude": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "mustInclude": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "shouldInclude": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            }
+          },
+          "required": []
+        },
+        "hints": {
+          "kind": "object",
+          "properties": {
+            "preferredDocuments": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "preferredSections": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "resultStyle": {
+              "enum": [
+                "balanced",
+                "compact",
+                "detailed"
+              ],
+              "kind": "string"
+            }
+          },
+          "required": []
+        },
+        "intent": {
+          "kind": "object",
+          "properties": {
+            "questionType": {
+              "enum": [
+                "comparison",
+                "definition",
+                "fact",
+                "howto",
+                "open"
+              ],
+              "kind": "string"
+            }
+          },
+          "required": []
+        },
+        "meta": {
+          "kind": "object",
+          "properties": {
+            "plannedBy": {
+              "enum": [
+                "cli",
+                "default_planner",
+                "mcp",
+                "skill"
+              ],
+              "kind": "string"
+            },
+            "skillName": {
+              "kind": "string"
+            }
+          },
+          "required": []
+        },
+        "queryAliases": {
+          "items": {
+            "kind": "string"
+          },
+          "kind": "array"
+        },
+        "rewrittenQuery": {
+          "kind": "string"
+        },
+        "scope": {
+          "kind": "object",
+          "properties": {
+            "docTypes": {
+              "items": {
+                "enum": [
+                  "markdown",
+                  "pdf",
+                  "text"
+                ],
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "paths": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "tags": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": []
+    },
+    "QuestionType": {
+      "enum": [
+        "comparison",
+        "definition",
+        "fact",
+        "howto",
+        "open"
+      ],
+      "kind": "string"
+    },
+    "RetrievalCandidate": {
+      "kind": "object",
+      "properties": {
+        "content": {
+          "kind": "string"
+        },
+        "document": {
+          "kind": "string"
+        },
+        "id": {
+          "kind": "string"
+        },
+        "path": {
+          "kind": "string"
+        },
+        "score": {
+          "kind": "number"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "kind": "null"
+            },
+            {
+              "kind": "string"
+            }
+          ],
+          "kind": "union"
+        },
+        "source": {
+          "kind": "string"
+        },
+        "title": {
+          "kind": "string"
+        }
+      },
+      "required": [
+        "content",
+        "document",
+        "id",
+        "path",
+        "score",
+        "section",
+        "title"
+      ]
+    },
+    "RetrievalEvidence": {
+      "kind": "object",
+      "properties": {
+        "content": {
+          "kind": "string"
+        },
+        "document": {
+          "kind": "string"
+        },
+        "documentId": {
+          "kind": "string"
+        },
+        "endLine": {
+          "anyOf": [
+            {
+              "kind": "null"
+            },
+            {
+              "kind": "number"
+            }
+          ],
+          "kind": "union"
+        },
+        "path": {
+          "kind": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "kind": "null"
+            },
+            {
+              "kind": "string"
+            }
+          ],
+          "kind": "union"
+        },
+        "sectionId": {
+          "anyOf": [
+            {
+              "kind": "null"
+            },
+            {
+              "kind": "string"
+            }
+          ],
+          "kind": "union"
+        },
+        "source": {
+          "kind": "string"
+        },
+        "startLine": {
+          "anyOf": [
+            {
+              "kind": "null"
+            },
+            {
+              "kind": "number"
+            }
+          ],
+          "kind": "union"
+        }
+      },
+      "required": [
+        "content",
+        "document",
+        "documentId",
+        "endLine",
+        "path",
+        "section",
+        "sectionId",
+        "startLine"
+      ]
+    },
+    "RetrievalMeta": {
+      "kind": "object",
+      "properties": {
+        "degraded": {
+          "anyOf": [
+            {
+              "kind": "boolean"
+            },
+            {
+              "kind": "boolean"
+            }
+          ],
+          "kind": "union"
+        },
+        "entryLayer": {
+          "enum": [
+            "L0",
+            "L1",
+            "L3"
+          ],
+          "kind": "string"
+        },
+        "scopeApplied": {
+          "anyOf": [
+            {
+              "kind": "boolean"
+            },
+            {
+              "kind": "boolean"
+            }
+          ],
+          "kind": "union"
+        },
+        "strategy": {
+          "enum": [
+            "evidence_first",
+            "structure_first"
+          ],
+          "kind": "string"
+        }
+      },
+      "required": [
+        "degraded",
+        "entryLayer",
+        "scopeApplied",
+        "strategy"
+      ]
+    },
+    "RetrievalPlan": {
+      "kind": "object",
+      "properties": {
+        "budget": {
+          "kind": "object",
+          "properties": {
+            "maxCandidates": {
+              "kind": "number"
+            },
+            "maxEvidenceChunks": {
+              "kind": "number"
+            }
+          },
+          "required": []
+        },
+        "execution": {
+          "kind": "object",
+          "properties": {
+            "entryLayer": {
+              "enum": [
+                "L0",
+                "L1",
+                "L3"
+              ],
+              "kind": "string"
+            },
+            "strategy": {
+              "enum": [
+                "evidence_first",
+                "structure_first"
+              ],
+              "kind": "string"
+            },
+            "targetLayers": {
+              "items": {
+                "enum": [
+                  "L0",
+                  "L1",
+                  "L3"
+                ],
+                "kind": "string"
+              },
+              "kind": "array"
+            }
+          },
+          "required": [
+            "entryLayer",
+            "strategy",
+            "targetLayers"
+          ]
+        },
+        "intent": {
+          "kind": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "explore",
+                "lookup",
+                "map",
+                "read"
+              ],
+              "kind": "string"
+            },
+            "questionType": {
+              "enum": [
+                "comparison",
+                "definition",
+                "fact",
+                "howto",
+                "open"
+              ],
+              "kind": "string"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        "meta": {
+          "kind": "object",
+          "properties": {
+            "planVersion": {
+              "kind": "string"
+            },
+            "plannedBy": {
+              "enum": [
+                "cli",
+                "default_planner",
+                "mcp",
+                "skill"
+              ],
+              "kind": "string"
+            }
+          },
+          "required": [
+            "planVersion",
+            "plannedBy"
+          ]
+        },
+        "query": {
+          "kind": "string"
+        },
+        "scope": {
+          "kind": "object",
+          "properties": {
+            "docTypes": {
+              "items": {
+                "enum": [
+                  "markdown",
+                  "pdf",
+                  "text"
+                ],
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "paths": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "tags": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "budget",
+        "execution",
+        "intent",
+        "meta",
+        "query"
+      ]
+    },
+    "RetrievalResult": {
+      "kind": "object",
+      "properties": {
+        "candidates": {
+          "items": {
+            "kind": "object",
+            "properties": {
+              "content": {
+                "kind": "string"
+              },
+              "document": {
+                "kind": "string"
+              },
+              "id": {
+                "kind": "string"
+              },
+              "path": {
+                "kind": "string"
+              },
+              "score": {
+                "kind": "number"
+              },
+              "section": {
+                "anyOf": [
+                  {
+                    "kind": "null"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ],
+                "kind": "union"
+              },
+              "source": {
+                "kind": "string"
+              },
+              "title": {
+                "kind": "string"
+              }
+            },
+            "required": [
+              "content",
+              "document",
+              "id",
+              "path",
+              "score",
+              "section",
+              "title"
+            ]
+          },
+          "kind": "array"
+        },
+        "evidence": {
+          "items": {
+            "kind": "object",
+            "properties": {
+              "content": {
+                "kind": "string"
+              },
+              "document": {
+                "kind": "string"
+              },
+              "documentId": {
+                "kind": "string"
+              },
+              "endLine": {
+                "anyOf": [
+                  {
+                    "kind": "null"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "kind": "union"
+              },
+              "path": {
+                "kind": "string"
+              },
+              "section": {
+                "anyOf": [
+                  {
+                    "kind": "null"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ],
+                "kind": "union"
+              },
+              "sectionId": {
+                "anyOf": [
+                  {
+                    "kind": "null"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ],
+                "kind": "union"
+              },
+              "source": {
+                "kind": "string"
+              },
+              "startLine": {
+                "anyOf": [
+                  {
+                    "kind": "null"
+                  },
+                  {
+                    "kind": "number"
+                  }
+                ],
+                "kind": "union"
+              }
+            },
+            "required": [
+              "content",
+              "document",
+              "documentId",
+              "endLine",
+              "path",
+              "section",
+              "sectionId",
+              "startLine"
+            ]
+          },
+          "kind": "array"
+        },
+        "meta": {
+          "kind": "object",
+          "properties": {
+            "degraded": {
+              "anyOf": [
+                {
+                  "kind": "boolean"
+                },
+                {
+                  "kind": "boolean"
+                }
+              ],
+              "kind": "union"
+            },
+            "entryLayer": {
+              "enum": [
+                "L0",
+                "L1",
+                "L3"
+              ],
+              "kind": "string"
+            },
+            "scopeApplied": {
+              "anyOf": [
+                {
+                  "kind": "boolean"
+                },
+                {
+                  "kind": "boolean"
+                }
+              ],
+              "kind": "union"
+            },
+            "strategy": {
+              "enum": [
+                "evidence_first",
+                "structure_first"
+              ],
+              "kind": "string"
+            }
+          },
+          "required": [
+            "degraded",
+            "entryLayer",
+            "scopeApplied",
+            "strategy"
+          ]
+        },
+        "plan": {
+          "kind": "object",
+          "properties": {
+            "budget": {
+              "kind": "object",
+              "properties": {
+                "maxCandidates": {
+                  "kind": "number"
+                },
+                "maxEvidenceChunks": {
+                  "kind": "number"
+                }
+              },
+              "required": []
+            },
+            "execution": {
+              "kind": "object",
+              "properties": {
+                "entryLayer": {
+                  "enum": [
+                    "L0",
+                    "L1",
+                    "L3"
+                  ],
+                  "kind": "string"
+                },
+                "strategy": {
+                  "enum": [
+                    "evidence_first",
+                    "structure_first"
+                  ],
+                  "kind": "string"
+                },
+                "targetLayers": {
+                  "items": {
+                    "enum": [
+                      "L0",
+                      "L1",
+                      "L3"
+                    ],
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                }
+              },
+              "required": [
+                "entryLayer",
+                "strategy",
+                "targetLayers"
+              ]
+            },
+            "intent": {
+              "kind": "object",
+              "properties": {
+                "mode": {
+                  "enum": [
+                    "explore",
+                    "lookup",
+                    "map",
+                    "read"
+                  ],
+                  "kind": "string"
+                },
+                "questionType": {
+                  "enum": [
+                    "comparison",
+                    "definition",
+                    "fact",
+                    "howto",
+                    "open"
+                  ],
+                  "kind": "string"
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            },
+            "meta": {
+              "kind": "object",
+              "properties": {
+                "planVersion": {
+                  "kind": "string"
+                },
+                "plannedBy": {
+                  "enum": [
+                    "cli",
+                    "default_planner",
+                    "mcp",
+                    "skill"
+                  ],
+                  "kind": "string"
+                }
+              },
+              "required": [
+                "planVersion",
+                "plannedBy"
+              ]
+            },
+            "query": {
+              "kind": "string"
+            },
+            "scope": {
+              "kind": "object",
+              "properties": {
+                "docTypes": {
+                  "items": {
+                    "enum": [
+                      "markdown",
+                      "pdf",
+                      "text"
+                    ],
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                },
+                "paths": {
+                  "items": {
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                },
+                "tags": {
+                  "items": {
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                }
+              },
+              "required": []
+            }
+          },
+          "required": [
+            "budget",
+            "execution",
+            "intent",
+            "meta",
+            "query"
+          ]
+        },
+        "query": {
+          "kind": "string"
+        },
+        "strategy": {
+          "enum": [
+            "evidence_first",
+            "structure_first"
+          ],
+          "kind": "string"
+        },
+        "trace": {
+          "kind": "object",
+          "properties": {
+            "fallbackUsed": {
+              "anyOf": [
+                {
+                  "kind": "boolean"
+                },
+                {
+                  "kind": "boolean"
+                }
+              ],
+              "kind": "union"
+            },
+            "steps": {
+              "items": {
+                "kind": "object",
+                "properties": {
+                  "action": {
+                    "kind": "string"
+                  },
+                  "durationMs": {
+                    "kind": "number"
+                  },
+                  "inputCount": {
+                    "kind": "number"
+                  },
+                  "layer": {
+                    "enum": [
+                      "L0",
+                      "L1",
+                      "L3"
+                    ],
+                    "kind": "string"
+                  },
+                  "outputCount": {
+                    "kind": "number"
+                  },
+                  "reason": {
+                    "kind": "string"
+                  },
+                  "step": {
+                    "kind": "string"
+                  }
+                },
+                "required": [
+                  "action",
+                  "step"
+                ]
+              },
+              "kind": "array"
+            },
+            "totalDurationMs": {
+              "kind": "number"
+            }
+          },
+          "required": [
+            "fallbackUsed",
+            "steps",
+            "totalDurationMs"
+          ]
+        }
+      },
+      "required": [
+        "candidates",
+        "evidence",
+        "query",
+        "strategy"
+      ]
+    },
+    "RetrievalStrategy": {
+      "enum": [
+        "evidence_first",
+        "structure_first"
+      ],
+      "kind": "string"
+    },
+    "SearchInput": {
+      "kind": "object",
+      "properties": {
+        "budget": {
+          "kind": "object",
+          "properties": {
+            "maxCandidates": {
+              "kind": "number"
+            },
+            "maxEvidenceChunks": {
+              "kind": "number"
+            }
+          },
+          "required": []
+        },
+        "execution": {
+          "kind": "object",
+          "properties": {
+            "entryLayer": {
+              "enum": [
+                "L0",
+                "L1",
+                "L3"
+              ],
+              "kind": "string"
+            },
+            "mode": {
+              "enum": [
+                "explore",
+                "lookup",
+                "map",
+                "read"
+              ],
+              "kind": "string"
+            },
+            "strategy": {
+              "enum": [
+                "evidence_first",
+                "structure_first"
+              ],
+              "kind": "string"
+            }
+          },
+          "required": []
+        },
+        "planHints": {
+          "kind": "object",
+          "properties": {
+            "budget": {
+              "kind": "object",
+              "properties": {
+                "maxCandidates": {
+                  "kind": "number"
+                },
+                "maxEvidenceChunks": {
+                  "kind": "number"
+                }
+              },
+              "required": []
+            },
+            "domain": {
+              "kind": "object",
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "in_domain",
+                    "out_of_domain",
+                    "uncertain"
+                  ],
+                  "kind": "string"
+                },
+                "reason": {
+                  "kind": "string"
+                }
+              },
+              "required": []
+            },
+            "execution": {
+              "kind": "object",
+              "properties": {
+                "allowFallback": {
+                  "anyOf": [
+                    {
+                      "kind": "boolean"
+                    },
+                    {
+                      "kind": "boolean"
+                    }
+                  ],
+                  "kind": "union"
+                },
+                "entryLayer": {
+                  "enum": [
+                    "L0",
+                    "L1",
+                    "L3"
+                  ],
+                  "kind": "string"
+                },
+                "mode": {
+                  "enum": [
+                    "explore",
+                    "lookup",
+                    "map",
+                    "read"
+                  ],
+                  "kind": "string"
+                },
+                "strategy": {
+                  "enum": [
+                    "evidence_first",
+                    "structure_first"
+                  ],
+                  "kind": "string"
+                }
+              },
+              "required": []
+            },
+            "filters": {
+              "kind": "object",
+              "properties": {
+                "exclude": {
+                  "items": {
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                },
+                "mustInclude": {
+                  "items": {
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                },
+                "shouldInclude": {
+                  "items": {
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                }
+              },
+              "required": []
+            },
+            "hints": {
+              "kind": "object",
+              "properties": {
+                "preferredDocuments": {
+                  "items": {
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                },
+                "preferredSections": {
+                  "items": {
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                },
+                "resultStyle": {
+                  "enum": [
+                    "balanced",
+                    "compact",
+                    "detailed"
+                  ],
+                  "kind": "string"
+                }
+              },
+              "required": []
+            },
+            "intent": {
+              "kind": "object",
+              "properties": {
+                "questionType": {
+                  "enum": [
+                    "comparison",
+                    "definition",
+                    "fact",
+                    "howto",
+                    "open"
+                  ],
+                  "kind": "string"
+                }
+              },
+              "required": []
+            },
+            "meta": {
+              "kind": "object",
+              "properties": {
+                "plannedBy": {
+                  "enum": [
+                    "cli",
+                    "default_planner",
+                    "mcp",
+                    "skill"
+                  ],
+                  "kind": "string"
+                },
+                "skillName": {
+                  "kind": "string"
+                }
+              },
+              "required": []
+            },
+            "queryAliases": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "rewrittenQuery": {
+              "kind": "string"
+            },
+            "scope": {
+              "kind": "object",
+              "properties": {
+                "docTypes": {
+                  "items": {
+                    "enum": [
+                      "markdown",
+                      "pdf",
+                      "text"
+                    ],
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                },
+                "paths": {
+                  "items": {
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                },
+                "tags": {
+                  "items": {
+                    "kind": "string"
+                  },
+                  "kind": "array"
+                }
+              },
+              "required": []
+            }
+          },
+          "required": []
+        },
+        "query": {
+          "kind": "string"
+        },
+        "scope": {
+          "kind": "object",
+          "properties": {
+            "docTypes": {
+              "items": {
+                "enum": [
+                  "markdown",
+                  "pdf",
+                  "text"
+                ],
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "paths": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "tags": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "SourceSpec": {
+      "anyOf": [
+        {
+          "kind": "object",
+          "properties": {
+            "exclude": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "include": {
+              "items": {
+                "kind": "string"
+              },
+              "kind": "array"
+            },
+            "path": {
+              "kind": "string"
+            },
+            "type": {
+              "const": "local_dir",
+              "kind": "string"
+            }
+          },
+          "required": [
+            "path",
+            "type"
+          ]
+        },
+        {
+          "kind": "object",
+          "properties": {
+            "path": {
+              "kind": "string"
+            },
+            "type": {
+              "const": "local_file",
+              "kind": "string"
+            }
+          },
+          "required": [
+            "path",
+            "type"
+          ]
+        },
+        {
+          "kind": "object",
+          "properties": {
+            "apiBaseUrl": {
+              "kind": "string"
+            },
+            "authToken": {
+              "kind": "string"
+            },
+            "knowledgeBase": {
+              "kind": "string"
+            },
+            "type": {
+              "const": "honghu",
+              "kind": "string"
+            }
+          },
+          "required": [
+            "knowledgeBase",
+            "type"
+          ]
+        },
+        {
+          "kind": "object",
+          "properties": {
+            "appId": {
+              "kind": "string"
+            },
+            "appSecret": {
+              "kind": "string"
+            },
+            "spaceId": {
+              "kind": "string"
+            },
+            "startNodeToken": {
+              "kind": "string"
+            },
+            "type": {
+              "const": "feishu",
+              "kind": "string"
+            }
+          },
+          "required": [
+            "spaceId",
+            "type"
+          ]
+        },
+        {
+          "kind": "object",
+          "properties": {
+            "appId": {
+              "kind": "string"
+            },
+            "appSecret": {
+              "kind": "string"
+            },
+            "folderToken": {
+              "kind": "string"
+            },
+            "type": {
+              "const": "feishu_drive",
+              "kind": "string"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      ],
+      "kind": "union"
+    }
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "$defs": {
+    "AdvisorConflictTruncationReason": {
+      "enum": [
+        "advisor_conflict_budget"
+      ],
+      "title": "AdvisorConflictTruncationReason",
+      "type": "string"
+    },
+    "AdvisorModelConflict": {
+      "additionalProperties": false,
+      "properties": {
+        "claimKey": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Claimkey",
+          "type": "string"
+        },
+        "conflictId": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Conflictid",
+          "type": "string"
+        },
+        "evidenceRefs": {
+          "items": {
+            "maxLength": 240,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 2,
+          "title": "Evidencerefs",
+          "type": "array"
+        },
+        "observedValues": {
+          "items": {
+            "maxLength": 240,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 2,
+          "title": "Observedvalues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "conflictId",
+        "claimKey",
+        "evidenceRefs",
+        "observedValues"
+      ],
+      "title": "AdvisorModelConflict",
+      "type": "object"
+    },
+    "AdvisorModelEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/EvidenceClaim"
+          },
+          "maxItems": 30,
+          "title": "Claims",
+          "type": "array"
+        },
+        "evidenceId": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Evidenceid",
+          "type": "string"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/AdvisorySourceType"
+        },
+        "summary": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidenceId",
+        "sourceType",
+        "title",
+        "summary"
+      ],
+      "title": "AdvisorModelEvidence",
+      "type": "object"
+    },
+    "AdvisorModelSourceState": {
+      "additionalProperties": false,
+      "properties": {
+        "attempted": {
+          "const": true,
+          "default": true,
+          "title": "Attempted",
+          "type": "boolean"
+        },
+        "matchCount": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Matchcount",
+          "type": "integer"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/AdvisorySourceType"
+        },
+        "status": {
+          "$ref": "#/$defs/RetrievalStatus"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "sourceType",
+        "status",
+        "matchCount",
+        "truncated"
+      ],
+      "title": "AdvisorModelSourceState",
+      "type": "object"
+    },
+    "AdvisorySourceType": {
+      "enum": [
+        "confirmed_result",
+        "approved_knowledge",
+        "public_web",
+        "formal_tool_result"
+      ],
+      "title": "AdvisorySourceType",
+      "type": "string"
+    },
+    "AdvisoryTurnKind": {
+      "enum": [
+        "knowledge",
+        "analysis",
+        "formal_operation"
+      ],
+      "title": "AdvisoryTurnKind",
+      "type": "string"
+    },
+    "AnswerPreference": {
+      "enum": [
+        "auto",
+        "direct",
+        "detailed",
+        "guide",
+        "executive"
+      ],
+      "title": "AnswerPreference",
+      "type": "string"
+    },
+    "EvidenceClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "maxLength": 160,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$",
+          "title": "Key",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "title": "EvidenceClaim",
+      "type": "object"
+    },
+    "RetrievalStatus": {
+      "enum": [
+        "succeeded",
+        "empty",
+        "failed",
+        "timed_out",
+        "not_configured"
+      ],
+      "title": "RetrievalStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conflictIncludedCount": {
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Conflictincludedcount",
+      "type": "integer"
+    },
+    "conflictOmittedCount": {
+      "maximum": 50,
+      "minimum": 0,
+      "title": "Conflictomittedcount",
+      "type": "integer"
+    },
+    "conflictTotalCount": {
+      "maximum": 50,
+      "minimum": 0,
+      "title": "Conflicttotalcount",
+      "type": "integer"
+    },
+    "conflictTruncated": {
+      "title": "Conflicttruncated",
+      "type": "boolean"
+    },
+    "conflictTruncationReason": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AdvisorConflictTruncationReason"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "conflicts": {
+      "items": {
+        "$ref": "#/$defs/AdvisorModelConflict"
+      },
+      "maxItems": 20,
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "evidenceItems": {
+      "items": {
+        "$ref": "#/$defs/AdvisorModelEvidence"
+      },
+      "maxItems": 60,
+      "title": "Evidenceitems",
+      "type": "array"
+    },
+    "preference": {
+      "$ref": "#/$defs/AnswerPreference"
+    },
+    "schemaVersion": {
+      "const": "advisor-model-input.v1",
+      "default": "advisor-model-input.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "sourceStates": {
+      "items": {
+        "$ref": "#/$defs/AdvisorModelSourceState"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Sourcestates",
+      "type": "array"
+    },
+    "turnKind": {
+      "$ref": "#/$defs/AdvisoryTurnKind"
+    },
+    "userQuery": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Userquery",
+      "type": "string"
+    }
+  },
+  "required": [
+    "userQuery",
+    "preference",
+    "turnKind",
+    "sourceStates",
+    "conflictTotalCount",
+    "conflictIncludedCount",
+    "conflictOmittedCount",
+    "conflictTruncated",
+    "conflictTruncationReason"
+  ],
+  "title": "AdvisorModelInput",
+  "type": "object"
+}

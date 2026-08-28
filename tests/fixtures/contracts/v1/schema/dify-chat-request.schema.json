@@ -1,0 +1,104 @@
+{
+  "$defs": {
+    "DifyInputsV1": {
+      "additionalProperties": false,
+      "properties": {
+        "clientContractVersion": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clientcontractversion"
+        },
+        "pageContextJson": {
+          "anyOf": [
+            {
+              "maxLength": 8000,
+              "minLength": 2,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pagecontextjson"
+        },
+        "turnRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Turnref"
+        }
+      },
+      "title": "DifyInputsV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "autoGenerateName": {
+      "const": false,
+      "default": false,
+      "title": "Autogeneratename",
+      "type": "boolean"
+    },
+    "conversationId": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Conversationid"
+    },
+    "inputs": {
+      "$ref": "#/$defs/DifyInputsV1"
+    },
+    "query": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "responseMode": {
+      "const": "streaming",
+      "default": "streaming",
+      "title": "Responsemode",
+      "type": "string"
+    },
+    "user": {
+      "maxLength": 128,
+      "minLength": 3,
+      "title": "User",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query",
+    "user"
+  ],
+  "title": "DifyChatRequestV1",
+  "type": "object"
+}

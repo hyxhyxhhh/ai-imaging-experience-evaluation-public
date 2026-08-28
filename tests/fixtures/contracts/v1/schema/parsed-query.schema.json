@@ -1,0 +1,192 @@
+{
+  "$defs": {
+    "AgentKey": {
+      "enum": [
+        "basic_qa",
+        "kei_explain",
+        "comparison_insight",
+        "jira_analysis",
+        "report_draft"
+      ],
+      "title": "AgentKey",
+      "type": "string"
+    },
+    "ControlledPageContext": {
+      "additionalProperties": false,
+      "properties": {
+        "activeRunRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Activerunref"
+        },
+        "schemaVersion": {
+          "const": "page-context.v1",
+          "default": "page-context.v1",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "selectedComparisonRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedcomparisonref"
+        },
+        "selectedScoreResultRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedscoreresultref"
+        },
+        "selectedSubjectRefs": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Selectedsubjectrefs",
+          "type": "array"
+        },
+        "selectedView": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UiView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ControlledPageContext",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "QueryIntent": {
+      "enum": [
+        "general_qa",
+        "rule_query",
+        "run_analyze",
+        "run_status",
+        "score_overview",
+        "score_detail",
+        "comparison",
+        "score_explain",
+        "data_quality",
+        "report_draft"
+      ],
+      "title": "QueryIntent",
+      "type": "string"
+    },
+    "UiView": {
+      "enum": [
+        "text",
+        "rule_answer",
+        "run_status",
+        "score_overview",
+        "score_detail",
+        "comparison_chart",
+        "quality_summary",
+        "report_draft"
+      ],
+      "title": "UiView",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agentKey": {
+      "$ref": "#/$defs/AgentKey"
+    },
+    "conversationId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Conversationid",
+      "type": "string"
+    },
+    "entities": {
+      "additionalProperties": {
+        "$ref": "#/$defs/JsonValue"
+      },
+      "maxProperties": 40,
+      "propertyNames": {
+        "maxLength": 80,
+        "minLength": 1
+      },
+      "title": "Entities",
+      "type": "object"
+    },
+    "intent": {
+      "$ref": "#/$defs/QueryIntent"
+    },
+    "knowledgeVersion": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Knowledgeversion",
+      "type": "string"
+    },
+    "pageContext": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ControlledPageContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "query": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "parsed-query.v1",
+      "default": "parsed-query.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    }
+  },
+  "required": [
+    "agentKey",
+    "intent",
+    "query",
+    "knowledgeVersion",
+    "conversationId"
+  ],
+  "title": "ParsedQueryV1",
+  "type": "object"
+}

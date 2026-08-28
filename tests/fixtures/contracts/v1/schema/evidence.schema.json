@@ -1,0 +1,324 @@
+{
+  "$defs": {
+    "Classification": {
+      "enum": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "title": "Classification",
+      "type": "string"
+    },
+    "DocumentSectionLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "document_section",
+          "default": "document_section",
+          "title": "Kind",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "maximum": 100000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "section": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Section",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section"
+      ],
+      "title": "DocumentSectionLocatorV1",
+      "type": "object"
+    },
+    "EvidenceCreatorType": {
+      "enum": [
+        "user",
+        "system",
+        "agent"
+      ],
+      "title": "EvidenceCreatorType",
+      "type": "string"
+    },
+    "EvidenceSourceKind": {
+      "enum": [
+        "lab_result_cell",
+        "lab_report_section",
+        "jira_issue",
+        "optional_attachment",
+        "knowledge_document",
+        "review"
+      ],
+      "title": "EvidenceSourceKind",
+      "type": "string"
+    },
+    "EvidenceType": {
+      "enum": [
+        "measurement",
+        "document_excerpt",
+        "issue_record",
+        "media_excerpt",
+        "knowledge_excerpt",
+        "review_record"
+      ],
+      "title": "EvidenceType",
+      "type": "string"
+    },
+    "EvidenceValidationStatus": {
+      "enum": [
+        "pending",
+        "valid",
+        "invalid",
+        "revoked"
+      ],
+      "title": "EvidenceValidationStatus",
+      "type": "string"
+    },
+    "KnowledgeDocumentLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "documentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Documentid",
+          "type": "string"
+        },
+        "kind": {
+          "const": "knowledge_document",
+          "default": "knowledge_document",
+          "title": "Kind",
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "segmentId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segmentid"
+        }
+      },
+      "required": [
+        "documentId"
+      ],
+      "title": "KnowledgeDocumentLocatorV1",
+      "type": "object"
+    },
+    "SheetCellLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "cellRange": {
+          "maxLength": 40,
+          "minLength": 2,
+          "pattern": "^[A-Z]{1,3}[1-9][0-9]*(?::[A-Z]{1,3}[1-9][0-9]*)?$",
+          "title": "Cellrange",
+          "type": "string"
+        },
+        "kind": {
+          "const": "sheet_cell",
+          "default": "sheet_cell",
+          "title": "Kind",
+          "type": "string"
+        },
+        "sheet": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Sheet",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sheet",
+        "cellRange"
+      ],
+      "title": "SheetCellLocatorV1",
+      "type": "object"
+    },
+    "TimeRangeLocatorV1": {
+      "additionalProperties": false,
+      "properties": {
+        "endMs": {
+          "exclusiveMinimum": 0,
+          "maximum": 86400000,
+          "title": "Endms",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "time_range",
+          "default": "time_range",
+          "title": "Kind",
+          "type": "string"
+        },
+        "startMs": {
+          "maximum": 86400000,
+          "minimum": 0,
+          "title": "Startms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startMs",
+        "endMs"
+      ],
+      "title": "TimeRangeLocatorV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "classification": {
+      "$ref": "#/$defs/Classification"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "createdById": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Createdbyid",
+      "type": "string"
+    },
+    "createdByType": {
+      "$ref": "#/$defs/EvidenceCreatorType"
+    },
+    "evidenceType": {
+      "$ref": "#/$defs/EvidenceType"
+    },
+    "excerpt": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Excerpt",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "permissionScopeId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Permissionscopeid",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "evidence.v1",
+      "default": "evidence.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "sourceHash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Sourcehash",
+      "type": "string"
+    },
+    "sourceId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Sourceid",
+      "type": "string"
+    },
+    "sourceKind": {
+      "$ref": "#/$defs/EvidenceSourceKind"
+    },
+    "sourceLocator": {
+      "discriminator": {
+        "mapping": {
+          "document_section": "#/$defs/DocumentSectionLocatorV1",
+          "knowledge_document": "#/$defs/KnowledgeDocumentLocatorV1",
+          "sheet_cell": "#/$defs/SheetCellLocatorV1",
+          "time_range": "#/$defs/TimeRangeLocatorV1"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/DocumentSectionLocatorV1"
+        },
+        {
+          "$ref": "#/$defs/SheetCellLocatorV1"
+        },
+        {
+          "$ref": "#/$defs/TimeRangeLocatorV1"
+        },
+        {
+          "$ref": "#/$defs/KnowledgeDocumentLocatorV1"
+        }
+      ],
+      "title": "Sourcelocator"
+    },
+    "testRunId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Testrunid",
+      "type": "string"
+    },
+    "validationStatus": {
+      "$ref": "#/$defs/EvidenceValidationStatus"
+    }
+  },
+  "required": [
+    "id",
+    "testRunId",
+    "evidenceType",
+    "sourceKind",
+    "sourceId",
+    "sourceLocator",
+    "excerpt",
+    "confidence",
+    "sourceHash",
+    "classification",
+    "permissionScopeId",
+    "createdByType",
+    "createdById",
+    "validationStatus"
+  ],
+  "title": "EvidenceV1",
+  "type": "object"
+}

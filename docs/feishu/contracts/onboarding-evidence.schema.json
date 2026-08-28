@@ -1,0 +1,195 @@
+{
+  "$defs": {
+    "FeishuOnboardingEvidenceCounts": {
+      "additionalProperties": false,
+      "properties": {
+        "conflicts": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Conflicts",
+          "type": "integer"
+        },
+        "direct_captures": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Direct Captures",
+          "type": "integer"
+        },
+        "group_captures": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Group Captures",
+          "type": "integer"
+        },
+        "replays": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Replays",
+          "type": "integer"
+        }
+      },
+      "title": "FeishuOnboardingEvidenceCounts",
+      "type": "object"
+    },
+    "FeishuOnboardingEvidenceHashes": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Candidate Sha256"
+        },
+        "direct_challenge_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Direct Challenge Sha256",
+          "type": "string"
+        },
+        "group_challenge_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Group Challenge Sha256",
+          "type": "string"
+        },
+        "profile_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Profile Sha256"
+        },
+        "session_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Session Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_sha256",
+        "direct_challenge_sha256",
+        "group_challenge_sha256"
+      ],
+      "title": "FeishuOnboardingEvidenceHashes",
+      "type": "object"
+    },
+    "FeishuOnboardingMode": {
+      "enum": [
+        "discovery-prepare",
+        "discovery-capture",
+        "onboarding-finalize"
+      ],
+      "title": "FeishuOnboardingMode",
+      "type": "string"
+    },
+    "FeishuOnboardingOutcome": {
+      "enum": [
+        "passed",
+        "failed",
+        "inconclusive"
+      ],
+      "title": "FeishuOnboardingOutcome",
+      "type": "string"
+    },
+    "FeishuOnboardingRejectionReason": {
+      "description": "Fixed public reasons for a matched discovery challenge rejection.",
+      "enum": [
+        "sender_type",
+        "header_sender_tenant_mismatch",
+        "header_timestamp_before_issued",
+        "message_timestamp_before_issued",
+        "header_timestamp_after_callback_now",
+        "message_timestamp_after_callback_now",
+        "mention_tenant_mismatch",
+        "app_mismatch",
+        "direct_chat_type",
+        "direct_group_context_present",
+        "direct_unexpected_mentions",
+        "group_chat_type",
+        "group_chat_context_missing",
+        "group_bot_mention_set_mismatch",
+        "cross_message_tenant_conflict",
+        "cross_message_sender_conflict",
+        "cross_message_fingerprint_conflict",
+        "existing_kind_different_observation",
+        "challenge_mismatch",
+        "unknown_or_normalization"
+      ],
+      "title": "FeishuOnboardingRejectionReason",
+      "type": "string"
+    },
+    "FeishuOnboardingStatusCode": {
+      "enum": [
+        "FEISHU_DISCOVERY_READY",
+        "FEISHU_DISCOVERY_PARTIAL",
+        "FEISHU_DISCOVERY_REPLAYED",
+        "FEISHU_DISCOVERY_CAPTURED",
+        "FEISHU_DISCOVERY_EXPIRED",
+        "FEISHU_DISCOVERY_CONFLICT",
+        "FEISHU_ONBOARDING_FINALIZED",
+        "FEISHU_ONBOARDING_FINALIZE_REPLAYED",
+        "FEISHU_ONBOARDING_STATE_INVALID"
+      ],
+      "title": "FeishuOnboardingStatusCode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Public redacted evidence; identifiers and challenge plaintext are forbidden.",
+  "properties": {
+    "counts": {
+      "$ref": "#/$defs/FeishuOnboardingEvidenceCounts"
+    },
+    "hashes": {
+      "$ref": "#/$defs/FeishuOnboardingEvidenceHashes"
+    },
+    "mode": {
+      "$ref": "#/$defs/FeishuOnboardingMode"
+    },
+    "outcome": {
+      "$ref": "#/$defs/FeishuOnboardingOutcome"
+    },
+    "rejection_reason": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeishuOnboardingRejectionReason"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_version": {
+      "const": "task011a.feishu-onboarding.v1",
+      "default": "task011a.feishu-onboarding.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status_code": {
+      "$ref": "#/$defs/FeishuOnboardingStatusCode"
+    }
+  },
+  "required": [
+    "mode",
+    "outcome",
+    "status_code",
+    "counts",
+    "hashes"
+  ],
+  "title": "FeishuOnboardingEvidence",
+  "type": "object"
+}

@@ -1,0 +1,30 @@
+{
+  "answer": "Synthetic Provider answer.",
+  "citations": [
+    {
+      "dataStatus": "confirmed",
+      "knowledgeId": "dify:dataset-synthetic:document-synthetic:segment-synthetic",
+      "providerDatasetId": "dataset-synthetic",
+      "providerDocumentId": "document-synthetic",
+      "providerSegmentId": "segment-synthetic",
+      "ruleVersion": "SYNTHETIC-1",
+      "sourceFile": "synthetic-document.md",
+      "sourceHash": "7777777777777777777777777777777777777777777777777777777777777777",
+      "sourceLocator": "document_id=document-synthetic; segment_id=segment-synthetic",
+      "title": "Synthetic Provider citation"
+    }
+  ],
+  "knowledgeVersion": "SYNTHETIC-KNOWLEDGE-V1",
+  "limitations": [
+    "Provider citation is not formal Evidence."
+  ],
+  "provenance": {
+    "appId": "app-synthetic-001",
+    "conversationId": "provider-conversation-synthetic-001",
+    "datasetId": "dataset-other",
+    "messageId": "provider-message-synthetic-001",
+    "provider": "SyntheticDify"
+  },
+  "schemaVersion": "dify-answer.v1",
+  "status": "success"
+}

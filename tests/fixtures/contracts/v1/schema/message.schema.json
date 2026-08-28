@@ -1,0 +1,1124 @@
+{
+  "$defs": {
+    "AdvisorAnswerMode": {
+      "enum": [
+        "professional_direct",
+        "deep_analysis",
+        "macro_guide",
+        "executive_brief"
+      ],
+      "title": "AdvisorAnswerMode",
+      "type": "string"
+    },
+    "AdvisorCitation": {
+      "additionalProperties": false,
+      "properties": {
+        "evidenceId": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Evidenceid",
+          "type": "string"
+        },
+        "locator": {
+          "$ref": "#/$defs/EvidenceLocator"
+        },
+        "retrievedAt": {
+          "format": "date-time",
+          "title": "Retrievedat",
+          "type": "string"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/AdvisorySourceType"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidenceId",
+        "sourceType",
+        "title",
+        "locator",
+        "retrievedAt"
+      ],
+      "title": "AdvisorCitation",
+      "type": "object"
+    },
+    "AdvisorConflict": {
+      "additionalProperties": false,
+      "properties": {
+        "conflictId": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Conflictid",
+          "type": "string"
+        },
+        "evidenceRefs": {
+          "items": {
+            "maxLength": 240,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 2,
+          "title": "Evidencerefs",
+          "type": "array"
+        },
+        "judgement": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Judgement",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "conflictId",
+        "evidenceRefs",
+        "judgement",
+        "rationale"
+      ],
+      "title": "AdvisorConflict",
+      "type": "object"
+    },
+    "AdvisorConflictTruncationReason": {
+      "enum": [
+        "advisor_conflict_budget"
+      ],
+      "title": "AdvisorConflictTruncationReason",
+      "type": "string"
+    },
+    "AdvisorySourceType": {
+      "enum": [
+        "confirmed_result",
+        "approved_knowledge",
+        "public_web",
+        "formal_tool_result"
+      ],
+      "title": "AdvisorySourceType",
+      "type": "string"
+    },
+    "AssistantAnswerContentV1": {
+      "additionalProperties": false,
+      "properties": {
+        "advisorProjection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IntelligentAdvisorProjection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "analysisSummary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublicAnalysisSummaryV1"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "assistantPayload": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssistantPayload"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "citationIds": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Citationids",
+          "type": "array"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/FormalKnowledgeCitationV1"
+          },
+          "maxItems": 20,
+          "title": "Citations",
+          "type": "array"
+        },
+        "kind": {
+          "const": "assistant_answer",
+          "default": "assistant_answer",
+          "title": "Kind",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Limitations",
+          "type": "array"
+        },
+        "markdown": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Markdown",
+          "type": "string"
+        },
+        "providerTrace": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProviderTraceV1"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "runStatusResultIds": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Runstatusresultids",
+          "type": "array"
+        },
+        "scoreResultIds": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Scoreresultids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "markdown"
+      ],
+      "title": "AssistantAnswerContentV1",
+      "type": "object"
+    },
+    "AssistantPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "contextUpdates": {
+          "$ref": "#/$defs/ContextUpdates"
+        },
+        "intent": {
+          "$ref": "#/$defs/QueryIntent"
+        },
+        "resultRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resultref"
+        },
+        "schemaVersion": {
+          "const": "assistant-payload.v1",
+          "default": "assistant-payload.v1",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/AssistantPayloadStatus"
+        },
+        "turnRef": {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Turnref",
+          "type": "string"
+        },
+        "uiView": {
+          "$ref": "#/$defs/UiView"
+        }
+      },
+      "required": [
+        "turnRef",
+        "intent",
+        "status",
+        "uiView"
+      ],
+      "title": "AssistantPayload",
+      "type": "object"
+    },
+    "AssistantPayloadStatus": {
+      "enum": [
+        "ok",
+        "clarification_required",
+        "insufficient",
+        "conflict",
+        "failed"
+      ],
+      "title": "AssistantPayloadStatus",
+      "type": "string"
+    },
+    "BusinessEventContentV1": {
+      "additionalProperties": false,
+      "properties": {
+        "eventType": {
+          "maxLength": 120,
+          "minLength": 3,
+          "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)+$",
+          "title": "Eventtype",
+          "type": "string"
+        },
+        "kind": {
+          "const": "business_event",
+          "default": "business_event",
+          "title": "Kind",
+          "type": "string"
+        },
+        "resourceRefs": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Resourcerefs",
+          "type": "array"
+        },
+        "summary": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "eventType",
+        "summary"
+      ],
+      "title": "BusinessEventContentV1",
+      "type": "object"
+    },
+    "Classification": {
+      "enum": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "title": "Classification",
+      "type": "string"
+    },
+    "ContextUpdates": {
+      "additionalProperties": false,
+      "properties": {
+        "activeRunRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Activerunref"
+        },
+        "pendingUploadRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pendinguploadref"
+        },
+        "ruleVersionRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ruleversionref"
+        },
+        "selectedComparisonId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedcomparisonid"
+        },
+        "selectedScoreResultId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedscoreresultid"
+        },
+        "selectedSubjectRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedsubjectref"
+        },
+        "selectedView": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UiView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ContextUpdates",
+      "type": "object"
+    },
+    "EvidenceLocator": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/EvidenceLocatorKind"
+        },
+        "value": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "title": "EvidenceLocator",
+      "type": "object"
+    },
+    "EvidenceLocatorKind": {
+      "enum": [
+        "result_ref",
+        "dataset_citation",
+        "public_url",
+        "formal_tool_ref"
+      ],
+      "title": "EvidenceLocatorKind",
+      "type": "string"
+    },
+    "FormalKnowledgeCitationV1": {
+      "additionalProperties": false,
+      "description": "Public, source-located citation from the single approved Dify Dataset.",
+      "properties": {
+        "authorityStatus": {
+          "const": "department_approved",
+          "default": "department_approved",
+          "title": "Authoritystatus",
+          "type": "string"
+        },
+        "citationId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "title": "Citationid",
+          "type": "string"
+        },
+        "datasetId": {
+          "const": "afdc4fa9-818c-44d2-a481-f0ec9ed05442",
+          "title": "Datasetid",
+          "type": "string"
+        },
+        "documentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Documentid",
+          "type": "string"
+        },
+        "documentName": {
+          "maxLength": 250,
+          "minLength": 1,
+          "title": "Documentname",
+          "type": "string"
+        },
+        "retrievalStatus": {
+          "const": "source_located",
+          "default": "source_located",
+          "title": "Retrievalstatus",
+          "type": "string"
+        },
+        "segmentId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Segmentid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "citationId",
+        "datasetId",
+        "documentId",
+        "documentName",
+        "segmentId"
+      ],
+      "title": "FormalKnowledgeCitationV1",
+      "type": "object"
+    },
+    "IntelligentAdvisorProjection": {
+      "additionalProperties": false,
+      "properties": {
+        "answerMode": {
+          "$ref": "#/$defs/AdvisorAnswerMode"
+        },
+        "channel": {
+          "$ref": "#/$defs/ProjectionChannel"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/AdvisorCitation"
+          },
+          "maxItems": 60,
+          "title": "Citations",
+          "type": "array"
+        },
+        "conflictIncludedCount": {
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Conflictincludedcount",
+          "type": "integer"
+        },
+        "conflictOmittedCount": {
+          "maximum": 50,
+          "minimum": 0,
+          "title": "Conflictomittedcount",
+          "type": "integer"
+        },
+        "conflictTotalCount": {
+          "maximum": 50,
+          "minimum": 0,
+          "title": "Conflicttotalcount",
+          "type": "integer"
+        },
+        "conflictTruncated": {
+          "title": "Conflicttruncated",
+          "type": "boolean"
+        },
+        "conflictTruncationReason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AdvisorConflictTruncationReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/AdvisorConflict"
+          },
+          "maxItems": 20,
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "externalLinks": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 60,
+          "title": "Externallinks",
+          "type": "array"
+        },
+        "judgementSummary": {
+          "maxLength": 1500,
+          "minLength": 1,
+          "title": "Judgementsummary",
+          "type": "string"
+        },
+        "mainAnswer": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Mainanswer",
+          "type": "string"
+        },
+        "nextSteps": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Nextsteps",
+          "type": "array"
+        },
+        "resultRefs": {
+          "items": {
+            "maxLength": 240,
+            "minLength": 3,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+            "type": "string"
+          },
+          "maxItems": 60,
+          "title": "Resultrefs",
+          "type": "array"
+        },
+        "schemaVersion": {
+          "const": "intelligent-advisor-projection.v1",
+          "default": "intelligent-advisor-projection.v1",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "snapshotSha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshotsha256",
+          "type": "string"
+        },
+        "sourceStates": {
+          "items": {
+            "$ref": "#/$defs/RetrievalState"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Sourcestates",
+          "type": "array"
+        },
+        "turnRef": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Turnref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel",
+        "turnRef",
+        "snapshotSha256",
+        "answerMode",
+        "mainAnswer",
+        "judgementSummary",
+        "conflictTotalCount",
+        "conflictIncludedCount",
+        "conflictOmittedCount",
+        "conflictTruncated",
+        "conflictTruncationReason",
+        "sourceStates"
+      ],
+      "title": "IntelligentAdvisorProjection",
+      "type": "object"
+    },
+    "MessageRole": {
+      "enum": [
+        "user",
+        "assistant",
+        "business_event"
+      ],
+      "title": "MessageRole",
+      "type": "string"
+    },
+    "MessageStatus": {
+      "enum": [
+        "accepted",
+        "failed",
+        "redacted"
+      ],
+      "title": "MessageStatus",
+      "type": "string"
+    },
+    "MessageType": {
+      "enum": [
+        "user_text",
+        "assistant_answer",
+        "business_event"
+      ],
+      "title": "MessageType",
+      "type": "string"
+    },
+    "ProjectionChannel": {
+      "enum": [
+        "web",
+        "feishu"
+      ],
+      "title": "ProjectionChannel",
+      "type": "string"
+    },
+    "ProviderTraceV1": {
+      "additionalProperties": false,
+      "properties": {
+        "conversationId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Conversationid",
+          "type": "string"
+        },
+        "messageId": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Messageid",
+          "type": "string"
+        },
+        "provider": {
+          "const": "dify",
+          "default": "dify",
+          "title": "Provider",
+          "type": "string"
+        },
+        "taskId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Taskid"
+        }
+      },
+      "required": [
+        "conversationId",
+        "messageId"
+      ],
+      "title": "ProviderTraceV1",
+      "type": "object"
+    },
+    "PublicAnalysisSummaryV1": {
+      "additionalProperties": false,
+      "description": "Deterministic public reasoning summary; never model chain-of-thought.",
+      "properties": {
+        "basis": {
+          "enum": [
+            "approved_knowledge",
+            "postgresql_scoring_facts",
+            "postgresql_run_status",
+            "controlled_status"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "capability": {
+          "anyOf": [
+            {
+              "enum": [
+                "context_read",
+                "run_analyze",
+                "score_query",
+                "comparison_query",
+                "score_explain",
+                "quality_query",
+                "report_facts"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capability"
+        },
+        "citationCount": {
+          "default": 0,
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Citationcount",
+          "type": "integer"
+        },
+        "evidenceCount": {
+          "default": 0,
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Evidencecount",
+          "type": "integer"
+        },
+        "intent": {
+          "$ref": "#/$defs/QueryIntent"
+        },
+        "outcome": {
+          "$ref": "#/$defs/AssistantPayloadStatus"
+        },
+        "resultRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resultref"
+        },
+        "schemaVersion": {
+          "const": "public-analysis-summary.v1",
+          "default": "public-analysis-summary.v1",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "citation_validated",
+            "result_snapshot_validated",
+            "status_validated"
+          ],
+          "title": "Verification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "intent",
+        "outcome",
+        "basis",
+        "verification"
+      ],
+      "title": "PublicAnalysisSummaryV1",
+      "type": "object"
+    },
+    "QueryIntent": {
+      "enum": [
+        "general_qa",
+        "rule_query",
+        "run_analyze",
+        "run_status",
+        "score_overview",
+        "score_detail",
+        "comparison",
+        "score_explain",
+        "data_quality",
+        "report_draft"
+      ],
+      "title": "QueryIntent",
+      "type": "string"
+    },
+    "RetrievalState": {
+      "additionalProperties": false,
+      "properties": {
+        "attempted": {
+          "const": true,
+          "default": true,
+          "title": "Attempted",
+          "type": "boolean"
+        },
+        "collectionRef": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Collectionref",
+          "type": "string"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cursor"
+        },
+        "includedCount": {
+          "maximum": 200,
+          "minimum": 0,
+          "title": "Includedcount",
+          "type": "integer"
+        },
+        "latencyMs": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Latencyms",
+          "type": "integer"
+        },
+        "matchCount": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Matchcount",
+          "type": "integer"
+        },
+        "omittedCount": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Omittedcount",
+          "type": "integer"
+        },
+        "snapshotVersion": {
+          "maxLength": 240,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]+$",
+          "title": "Snapshotversion",
+          "type": "string"
+        },
+        "sourceType": {
+          "$ref": "#/$defs/AdvisorySourceType"
+        },
+        "status": {
+          "$ref": "#/$defs/RetrievalStatus"
+        },
+        "totalCount": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Totalcount",
+          "type": "integer"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "truncationReason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TruncationReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sourceType",
+        "status",
+        "latencyMs",
+        "matchCount",
+        "totalCount",
+        "includedCount",
+        "omittedCount",
+        "truncated",
+        "truncationReason",
+        "collectionRef",
+        "cursor",
+        "snapshotVersion"
+      ],
+      "title": "RetrievalState",
+      "type": "object"
+    },
+    "RetrievalStatus": {
+      "enum": [
+        "succeeded",
+        "empty",
+        "failed",
+        "timed_out",
+        "not_configured"
+      ],
+      "title": "RetrievalStatus",
+      "type": "string"
+    },
+    "TruncationReason": {
+      "enum": [
+        "source_limit",
+        "model_context_budget"
+      ],
+      "title": "TruncationReason",
+      "type": "string"
+    },
+    "UiView": {
+      "enum": [
+        "text",
+        "rule_answer",
+        "run_status",
+        "score_overview",
+        "score_detail",
+        "comparison_chart",
+        "quality_summary",
+        "report_draft"
+      ],
+      "title": "UiView",
+      "type": "string"
+    },
+    "UserTextContentV1": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "user_text",
+          "default": "user_text",
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "UserTextContentV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "classification": {
+      "$ref": "#/$defs/Classification"
+    },
+    "content": {
+      "discriminator": {
+        "mapping": {
+          "assistant_answer": "#/$defs/AssistantAnswerContentV1",
+          "business_event": "#/$defs/BusinessEventContentV1",
+          "user_text": "#/$defs/UserTextContentV1"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/UserTextContentV1"
+        },
+        {
+          "$ref": "#/$defs/AssistantAnswerContentV1"
+        },
+        {
+          "$ref": "#/$defs/BusinessEventContentV1"
+        }
+      ],
+      "title": "Content"
+    },
+    "conversationId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Conversationid",
+      "type": "string"
+    },
+    "correlationId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Correlationid",
+      "type": "string"
+    },
+    "createdAt": {
+      "format": "date-time",
+      "title": "Createdat",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "messageType": {
+      "$ref": "#/$defs/MessageType"
+    },
+    "permissionScopeId": {
+      "maxLength": 128,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Permissionscopeid",
+      "type": "string"
+    },
+    "role": {
+      "$ref": "#/$defs/MessageRole"
+    },
+    "schemaVersion": {
+      "const": "message.v1",
+      "default": "message.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/MessageStatus"
+    }
+  },
+  "required": [
+    "id",
+    "conversationId",
+    "role",
+    "messageType",
+    "content",
+    "status",
+    "classification",
+    "permissionScopeId",
+    "correlationId",
+    "createdAt"
+  ],
+  "title": "MessageV1",
+  "type": "object"
+}

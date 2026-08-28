@@ -1,0 +1,204 @@
+{
+  "$defs": {
+    "AssistantPayloadStatus": {
+      "enum": [
+        "ok",
+        "clarification_required",
+        "insufficient",
+        "conflict",
+        "failed"
+      ],
+      "title": "AssistantPayloadStatus",
+      "type": "string"
+    },
+    "ContextUpdates": {
+      "additionalProperties": false,
+      "properties": {
+        "activeRunRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Activerunref"
+        },
+        "pendingUploadRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pendinguploadref"
+        },
+        "ruleVersionRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ruleversionref"
+        },
+        "selectedComparisonId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedcomparisonid"
+        },
+        "selectedScoreResultId": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedscoreresultid"
+        },
+        "selectedSubjectRef": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 3,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selectedsubjectref"
+        },
+        "selectedView": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UiView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ContextUpdates",
+      "type": "object"
+    },
+    "QueryIntent": {
+      "enum": [
+        "general_qa",
+        "rule_query",
+        "run_analyze",
+        "run_status",
+        "score_overview",
+        "score_detail",
+        "comparison",
+        "score_explain",
+        "data_quality",
+        "report_draft"
+      ],
+      "title": "QueryIntent",
+      "type": "string"
+    },
+    "UiView": {
+      "enum": [
+        "text",
+        "rule_answer",
+        "run_status",
+        "score_overview",
+        "score_detail",
+        "comparison_chart",
+        "quality_summary",
+        "report_draft"
+      ],
+      "title": "UiView",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contextUpdates": {
+      "$ref": "#/$defs/ContextUpdates"
+    },
+    "intent": {
+      "$ref": "#/$defs/QueryIntent"
+    },
+    "resultRef": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 3,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Resultref"
+    },
+    "schemaVersion": {
+      "const": "assistant-payload.v1",
+      "default": "assistant-payload.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/AssistantPayloadStatus"
+    },
+    "turnRef": {
+      "maxLength": 128,
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "title": "Turnref",
+      "type": "string"
+    },
+    "uiView": {
+      "$ref": "#/$defs/UiView"
+    }
+  },
+  "required": [
+    "turnRef",
+    "intent",
+    "status",
+    "uiView"
+  ],
+  "title": "AssistantPayload",
+  "type": "object"
+}

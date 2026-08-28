@@ -1,0 +1,125 @@
+{
+  "artifacts": {
+    "contractSchemaSha256": "33a2b47f5134da8ed81cd5082ce0858c5ac88b5b471578bf25a4df167dc5446f",
+    "harnessSha256": "313ccb095d73443e473f3eb7bf6609f5d2db9541c5b45cc9097aa6d26568f831",
+    "runtimeSha256": "d11f2f16c626599e0b2d5ef40660d114adbde26305d68a54dc9d5ec71e454eaf",
+    "runtimeSourceMapSha256": "0eac1bc672754633737897099c9b4db1320fd180af0f676f261bce94cd0c0377"
+  },
+  "generation": {
+    "branchIndependent": true,
+    "ciSelfContained": true,
+    "contractInput": "reference/contract-schema.json",
+    "runtimeInput": "reference/reference-runtime.mjs"
+  },
+  "knownMissingInputs": [
+    "fixtures/files",
+    "fixtures/regression/mvp-query-suite.json",
+    "scripts/eval_regression.py"
+  ],
+  "packages": [
+    {
+      "name": "knowledge-retrieval",
+      "path": "package.json",
+      "private": true,
+      "scripts": {
+        "build": "pnpm -r run build",
+        "clean": "pnpm -r run clean",
+        "eval:regression": "node ./packages/cli/dist/index.js build --source fixtures/files --exclude '**/测试集使用说明.md' && python3 scripts/eval_regression.py --mode command --command \"node ./packages/cli/dist/index.js search --json --top-k 12\" --output-json fixtures/regression/last-report.json",
+        "kb": "node ./packages/cli/dist/index.js",
+        "mcp": "node ./packages/mcp/dist/server.js",
+        "test": "pnpm -r run test",
+        "test:coverage": "pnpm --filter @knowledge/core test:coverage"
+      },
+      "version": null
+    },
+    {
+      "name": "@knowledge/cli",
+      "path": "packages/cli/package.json",
+      "private": false,
+      "scripts": {
+        "build": "tsup",
+        "clean": "rm -rf dist",
+        "test": "vitest run"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "name": "@knowledge/core",
+      "path": "packages/core/package.json",
+      "private": false,
+      "scripts": {
+        "build": "tsup",
+        "clean": "rm -rf dist",
+        "test": "vitest run",
+        "test:coverage": "vitest run --coverage",
+        "test:watch": "vitest"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "name": "@knowledge/mcp",
+      "path": "packages/mcp/package.json",
+      "private": false,
+      "scripts": {
+        "build": "tsup",
+        "clean": "rm -rf dist",
+        "test": "vitest run"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "name": "@knowledge/skill",
+      "path": "packages/skill/package.json",
+      "private": false,
+      "scripts": {
+        "build": "tsup",
+        "clean": "rm -rf dist",
+        "test": "vitest run"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "publicCommands": {
+    "build": "pnpm -r run build",
+    "clean": "pnpm -r run clean",
+    "eval:regression": "node ./packages/cli/dist/index.js build --source fixtures/files --exclude '**/测试集使用说明.md' && python3 scripts/eval_regression.py --mode command --command \"node ./packages/cli/dist/index.js search --json --top-k 12\" --output-json fixtures/regression/last-report.json",
+    "kb": "node ./packages/cli/dist/index.js",
+    "mcp": "node ./packages/mcp/dist/server.js",
+    "test": "pnpm -r run test",
+    "test:coverage": "pnpm --filter @knowledge/core test:coverage"
+  },
+  "schemaVersion": "knowledge-reference-manifest.v2",
+  "source": {
+    "aggregateSourceSha256": "9682207f83dfc530cdab8707bcabef390ef81e81d9b1d0a29d6083b70198e017",
+    "commit": "59b8b513bb40909e214b2f47758d99336dcaca7b",
+    "readMethod": "git-object-database",
+    "remoteUrlRecorded": false,
+    "sourceHashes": {
+      "package.json": "4d649684f2121a1e65e5589bc6aef1902131b43bd5ac29cfbeec2fba98a2156b",
+      "packages/cli/package.json": "4ecd82221cae57a3fc1adc1264bfc6ab38d4a618844fb82b658efac3a87642d1",
+      "packages/cli/src/index.ts": "24318c4ae33d9df6ca09b20454aa5bcb9e844b91ad7ec9e4c2bf469fb9e5884d",
+      "packages/core/package.json": "0a09782adf596e3f69cf75d85a701fb6adb8a274852e5a302b7cb555ea7f810d",
+      "packages/core/src/retrieval/retrieval.ts": "6867c043cb455c1ae717055687ef73ccba59195cb9fcb4aa4c0e82c8c360c42e",
+      "packages/core/src/status/status.ts": "ef3aee4a51a995f81747d4d89908acf22a54d3cca670b22ea13236fea88f06d0",
+      "packages/core/src/types/index.ts": "fe8bb8e655623bcef8258302268a592339148a8187b907dc138c2989ce0b91d1",
+      "packages/mcp/package.json": "622e619eda47e28493b1cc1528323ed60bf16af700bd5fef1d204fcb083313af",
+      "packages/mcp/src/tools/knowledge-search.ts": "f367519f3f47e4dd6633d26dc450cb9dc22d854e48f8f2969f306ecae4d2e440",
+      "packages/mcp/src/tools/knowledge-status.ts": "1eee2aae28991d505fa6620d4e6056b9a5e01e6126e84657710cb6eca7ac24e4",
+      "packages/skill/package.json": "08203eb54ccf46374cf56beb6acedbc1914faecc054539b3fa5e43b47994bb8f",
+      "packages/skill/src/index.ts": "906943f9b20fa15b4e15acc931c0a50b73478dad8418a34549ab7f133af06d7e",
+      "pnpm-lock.yaml": "27e88de1ecf206ec0bafc94e79668ea2c24221724b48bc4388490ead72d99c22",
+      "pnpm-workspace.yaml": "0fb360452b0231d114d0b0ad6cc76bb48fe528382f55827cf93739bf64ec79e1"
+    },
+    "trackedFileCount": 91,
+    "tree": "f0985f9cc36b20c398345965dcb69017a7168048"
+  },
+  "toolchain": {
+    "esbuildVersion": "0.19.12",
+    "lockfileVersion": "6.0",
+    "nodeEngine": ">=18",
+    "observedNodeVersion": "v22.23.1",
+    "observedPnpmVersion": "11.16.0",
+    "refreshPnpmVersion": "8.15.9",
+    "typescriptVersion": "5.5.2"
+  }
+}

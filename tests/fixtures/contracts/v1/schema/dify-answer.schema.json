@@ -1,0 +1,246 @@
+{
+  "$defs": {
+    "AnswerStatus": {
+      "enum": [
+        "success",
+        "insufficient",
+        "conflict",
+        "unsupported",
+        "unverified"
+      ],
+      "title": "AnswerStatus",
+      "type": "string"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "dataStatus": {
+          "$ref": "#/$defs/CitationDataStatus"
+        },
+        "knowledgeId": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Knowledgeid",
+          "type": "string"
+        },
+        "providerDatasetId": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Providerdatasetid"
+        },
+        "providerDocumentId": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Providerdocumentid"
+        },
+        "providerSegmentId": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Providersegmentid"
+        },
+        "ruleVersion": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ruleversion"
+        },
+        "sourceFile": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Sourcefile",
+          "type": "string"
+        },
+        "sourceHash": {
+          "anyOf": [
+            {
+              "pattern": "^[a-fA-F0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sourcehash"
+        },
+        "sourceLocator": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Sourcelocator",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "knowledgeId",
+        "title",
+        "sourceFile",
+        "sourceLocator",
+        "ruleVersion",
+        "dataStatus"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "CitationDataStatus": {
+      "enum": [
+        "confirmed",
+        "candidate",
+        "insufficient",
+        "unverified"
+      ],
+      "title": "CitationDataStatus",
+      "type": "string"
+    },
+    "DifyProviderProvenanceV1": {
+      "additionalProperties": false,
+      "properties": {
+        "appId": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Appid"
+        },
+        "conversationId": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Conversationid",
+          "type": "string"
+        },
+        "datasetId": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Datasetid"
+        },
+        "messageId": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Messageid",
+          "type": "string"
+        },
+        "provider": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "conversationId",
+        "messageId"
+      ],
+      "title": "DifyProviderProvenanceV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "answer": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Answer",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "maxItems": 20,
+      "title": "Citations",
+      "type": "array"
+    },
+    "knowledgeVersion": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Knowledgeversion",
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Limitations",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/DifyProviderProvenanceV1"
+    },
+    "schemaVersion": {
+      "const": "dify-answer.v1",
+      "default": "dify-answer.v1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/AnswerStatus"
+    }
+  },
+  "required": [
+    "status",
+    "answer",
+    "knowledgeVersion",
+    "provenance"
+  ],
+  "title": "DifyAnswerV1",
+  "type": "object"
+}

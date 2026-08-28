@@ -1,0 +1,17 @@
+{
+  "answer": "Synthetic source did not contain enough information.",
+  "citations": [],
+  "knowledgeVersion": "SYNTHETIC-KNOWLEDGE-V1",
+  "limitations": [
+    "Additional synthetic source is required."
+  ],
+  "provenance": {
+    "appId": "app-synthetic-001",
+    "conversationId": "provider-conversation-synthetic-001",
+    "datasetId": "dataset-synthetic",
+    "messageId": "provider-message-synthetic-002",
+    "provider": "SyntheticDify"
+  },
+  "schemaVersion": "dify-answer.v1",
+  "status": "insufficient"
+}

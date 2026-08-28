@@ -1,0 +1,45 @@
+{
+  "exportBatchId": "knowledge-export-synthetic-001",
+  "exportedAt": "2026-08-06T00:00:00Z",
+  "exportedBy": "user-synthetic-exporter",
+  "integrity": {
+    "algorithm": "sha256",
+    "contentSetHash": "26d5b03a2e2ff7aa5f099b938991a01ba227dd2286afa9f596d6f8d176c2303b",
+    "fileCount": 2,
+    "totalSizeBytes": 192
+  },
+  "items": [
+    {
+      "classification": "S2",
+      "exportFormat": "md",
+      "fileId": "knowledge-file-synthetic-001",
+      "notes": "",
+      "originalTitle": "Synthetic rule source",
+      "path": "files/synthetic-rule.md",
+      "permissionScopeId": "scope-synthetic-001",
+      "publicationZone": "official_rule",
+      "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+      "sizeBytes": 128,
+      "sourceObjectId": "source-object-synthetic-001",
+      "sourceUri": "https://synthetic.invalid/wiki/source-001",
+      "sourceVersion": "SYNTHETIC-1"
+    },
+    {
+      "classification": "S1",
+      "exportFormat": "txt",
+      "fileId": "knowledge-file-synthetic-002",
+      "notes": "",
+      "originalTitle": "Synthetic reference source",
+      "path": "files/synthetic-reference.txt",
+      "permissionScopeId": "scope-synthetic-002",
+      "publicationZone": "controlled_reference",
+      "sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+      "sizeBytes": 64,
+      "sourceObjectId": null,
+      "sourceUri": "https://synthetic.invalid/wiki/source-002",
+      "sourceVersion": "SYNTHETIC-1"
+    }
+  ],
+  "knowledgeVersion": "SYNTHETIC-KNOWLEDGE-V1",
+  "schemaVersion": "knowledge-export-manifest.v1"
+}

@@ -1,0 +1,14 @@
+{
+  "archivedAt": null,
+  "classification": "S2",
+  "createdAt": "2026-08-06T00:00:00Z",
+  "id": "conversation-synthetic-001",
+  "lastMessageAt": "2026-08-06T00:00:00Z",
+  "ownerUserId": "user-synthetic-001",
+  "permissionScopeId": "scope-synthetic-001",
+  "rowVersion": 0,
+  "schemaVersion": "conversation.v1",
+  "sourceChannel": "web",
+  "status": "archived",
+  "title": "Synthetic formal conversation"
+}

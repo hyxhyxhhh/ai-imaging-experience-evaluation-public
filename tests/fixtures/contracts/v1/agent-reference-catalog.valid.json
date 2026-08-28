@@ -1,0 +1,59 @@
+{
+  "evidenceRecords": [
+    {
+      "evidenceId": "evidence-synthetic-001",
+      "permissionScopeId": "scope-synthetic-001",
+      "sourceHash": "8888888888888888888888888888888888888888888888888888888888888888",
+      "validationStatus": "valid"
+    }
+  ],
+  "formulaRecords": [
+    {
+      "applicableScopeRefs": [
+        "metric-synthetic-001"
+      ],
+      "conflictStatus": "none",
+      "formulaHash": "9999999999999999999999999999999999999999999999999999999999999999",
+      "formulaId": "formula-synthetic-001",
+      "permissionScopeId": "scope-synthetic-001",
+      "sourceDocumentId": "document-synthetic-formula",
+      "sourceHash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sourceLocator": {
+        "kind": "document_section",
+        "page": 1,
+        "section": "Synthetic formula contract section"
+      },
+      "sourceVerified": true,
+      "verificationStatus": "verified",
+      "version": "SYNTHETIC-1"
+    }
+  ],
+  "permissionScopeId": "scope-synthetic-001",
+  "requestedScopeRefs": [
+    "metric-synthetic-001"
+  ],
+  "ruleRecords": [
+    {
+      "applicableScopeRefs": [
+        "metric-synthetic-001"
+      ],
+      "current": true,
+      "permissionScopeId": "scope-synthetic-001",
+      "ruleAtomId": "rule-atom-synthetic-001",
+      "version": "SYNTHETIC-1"
+    }
+  ],
+  "schemaVersion": "agent-reference-catalog.v1",
+  "scoreResultRecords": [
+    {
+      "calculationStatus": "calculated",
+      "formulaSetHash": "4444444444444444444444444444444444444444444444444444444444444444",
+      "hashValidated": true,
+      "inputHash": "3333333333333333333333333333333333333333333333333333333333333333",
+      "officiality": "development_candidate",
+      "permissionScopeId": "scope-synthetic-001",
+      "scopeRef": "metric-synthetic-001",
+      "scoreResultId": "score-result-synthetic-001"
+    }
+  ]
+}

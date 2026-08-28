@@ -1,0 +1,54 @@
+{
+  "conclusion": {
+    "code": "score_results_available",
+    "subjectRefs": [
+      "subject-synthetic-001"
+    ],
+    "text": "Synthetic candidate explanation backed by result references."
+  },
+  "findings": [
+    {
+      "confidence": 0.5,
+      "evidenceRefs": [
+        "evidence-missing-001"
+      ],
+      "findingType": "synthetic-finding",
+      "limitations": [
+        "Synthetic fixture only."
+      ],
+      "risk": "low",
+      "ruleRefs": [
+        {
+          "ruleAtomId": "rule-atom-synthetic-001",
+          "version": "SYNTHETIC-1"
+        }
+      ],
+      "severity": "minor",
+      "title": "Synthetic candidate finding"
+    }
+  ],
+  "formulaRefs": [
+    {
+      "formulaHash": "9999999999999999999999999999999999999999999999999999999999999999",
+      "formulaId": "formula-synthetic-001",
+      "sourceDocumentId": "document-synthetic-formula",
+      "sourceHash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "sourceLocator": {
+        "kind": "document_section",
+        "page": 1,
+        "section": "Synthetic formula contract section"
+      },
+      "version": "SYNTHETIC-1"
+    }
+  ],
+  "limitations": [
+    "Synthetic contract fixture; no formal fact."
+  ],
+  "needsHumanReview": true,
+  "runId": "agent-run-synthetic-001",
+  "schemaVersion": "agent-output.v1",
+  "scoreResultRefs": [
+    "score-result-synthetic-001"
+  ],
+  "status": "success"
+}

@@ -1,0 +1,309 @@
+{
+  "advisorPrompt": "docs/dify/prompts/task011d-intelligent-advisor.md",
+  "answerContract": "intelligent-advisor-answer.v1",
+  "conflictBudget": {
+    "canonicalConflictRebuild": "retained_evidence_claims",
+    "citationMaxItems": 60,
+    "fullEvidenceMaxItems": 50,
+    "metadata": [
+      "total",
+      "included",
+      "omitted",
+      "truncated",
+      "reason"
+    ],
+    "modelDraftAnswerProjectionMaxItems": 20,
+    "omittedSemantics": "full_minus_included",
+    "selection": "canonical_context_eligible_prefix",
+    "serverExactBinding": true,
+    "totalSemantics": "retained_full_conflicts",
+    "truncationReason": "advisor_conflict_budget"
+  },
+  "contractArtifacts": {
+    "advisor-draft.v1": "advisor-draft.schema.json",
+    "advisor-model-input.v1": "advisor-model-input.schema.json",
+    "controlled-approved-knowledge-request.v1": "controlled-approved-knowledge-request.schema.json",
+    "controlled-approved-knowledge-response.v1": "controlled-approved-knowledge-response.schema.json",
+    "controlled-public-search-request.v1": "controlled-public-search-request.schema.json",
+    "controlled-public-search-response.v1": "controlled-public-search-response.schema.json",
+    "evidence-collection-page.v1": "evidence-collection-page.schema.json",
+    "external-search-request.v1": "external-search-request.schema.json",
+    "intelligent-advisor-answer.v1": "intelligent-advisor-answer.schema.json",
+    "intelligent-advisor-projection.v1": "intelligent-advisor-projection.schema.json",
+    "intelligent-advisor-turn.v1": "intelligent-advisor-turn.schema.json",
+    "intelligent-answer-query.v1": "intelligent-answer-query.schema.json",
+    "source-retrieval-result.v1": "source-retrieval-result.schema.json",
+    "task011d-round2-verification.v1": "task011d-round2-verification.schema.json"
+  },
+  "controlledProviderCollections": {
+    "continuationCursor": false,
+    "maxItemsPerSource": 20,
+    "responseSchemas": [
+      "controlled-approved-knowledge-response.v1",
+      "controlled-public-search-response.v1"
+    ],
+    "semantics": "complete_bounded_top_n",
+    "totalCountEqualsItemsLength": true
+  },
+  "datasetBinding": {
+    "defaultDatasetId": "synthetic-task011d-approved-dataset",
+    "mutationAllowed": false,
+    "policy": "single_existing_formal_dataset",
+    "realValueStored": false,
+    "round1OfflineConfigurationKey": "expected_dataset_id",
+    "round2ConfigurationKey": "TASK011D_DATASET_ID",
+    "round2RequiresInjectedSingleDataset": true
+  },
+  "deploymentStatus": "controlled_profile_unpublished",
+  "difySubgraph": {
+    "input": "advisor-model-input.v1",
+    "mayAccessPostgresql": false,
+    "mayCallKnowledgeRetrieval": false,
+    "mayCallPublicWeb": false,
+    "nodes": [
+      "dify-00",
+      "dify-10",
+      "dify-20"
+    ],
+    "output": "advisor-draft.v1"
+  },
+  "edges": [
+    {
+      "source": "server-00",
+      "target": "server-01"
+    },
+    {
+      "source": "server-01",
+      "target": "server-02"
+    },
+    {
+      "source": "server-02",
+      "target": "server-10"
+    },
+    {
+      "source": "server-02",
+      "target": "server-11"
+    },
+    {
+      "source": "server-02",
+      "target": "server-12"
+    },
+    {
+      "source": "server-10",
+      "target": "server-20"
+    },
+    {
+      "source": "server-11",
+      "target": "server-20"
+    },
+    {
+      "source": "server-12",
+      "target": "server-20"
+    },
+    {
+      "source": "server-20",
+      "target": "server-21"
+    },
+    {
+      "source": "server-21",
+      "target": "dify-00"
+    },
+    {
+      "source": "dify-00",
+      "target": "dify-10"
+    },
+    {
+      "source": "dify-10",
+      "target": "dify-20"
+    },
+    {
+      "source": "dify-20",
+      "target": "server-30"
+    },
+    {
+      "source": "server-30",
+      "target": "server-40"
+    },
+    {
+      "source": "server-40",
+      "target": "server-50"
+    }
+  ],
+  "evidenceBoundary": {
+    "modelMayReturn": [
+      "current_turn_evidence_ids"
+    ],
+    "promptInjectionFiltering": "server_deterministic",
+    "providerContentTrusted": false,
+    "serverRebuilds": [
+      "citations",
+      "urls",
+      "resultRefs",
+      "collectionRefs"
+    ]
+  },
+  "externalSearch": {
+    "conditionalNetworkDecision": false,
+    "defaultProvider": "fake_offline",
+    "providerRequestSchema": "controlled-public-search-request.v1",
+    "rawConversationAllowed": false,
+    "retryAllowed": false,
+    "round2Adapter": "controlled_public_search_http",
+    "sanitizedInternalRequestSchema": "external-search-request.v1",
+    "serverSanitizerRequired": true
+  },
+  "fixedFiveSectionTemplate": false,
+  "formalApi": {
+    "acceptedContract": "MessageCommandAcceptedResponse",
+    "projectionSource": "persisted assistant message after succeeded terminal status",
+    "resultContract": "message.v1/assistant_answer/advisorProjection",
+    "resultRead": "GET /api/v1/conversations/{conversation_id}/messages",
+    "statusContract": "MessageCommandStatusResponse",
+    "stream": "FormalPublicEvent lifecycle SSE",
+    "streamCarriesProjection": false,
+    "submit": "POST /api/v1/conversations/{conversation_id}/messages",
+    "version": "v1"
+  },
+  "mandatoryParallelGroup": {
+    "alwaysAttempted": true,
+    "branches": [
+      "server-10",
+      "server-11",
+      "server-12"
+    ],
+    "executionOwner": "server",
+    "failureCancelsSiblings": false,
+    "fanOutNode": "server-02",
+    "independentTimeouts": true,
+    "joinNode": "server-20"
+  },
+  "nodes": [
+    {
+      "executionOwner": "server",
+      "id": "server-00",
+      "title": "Formal API message command",
+      "type": "server-api"
+    },
+    {
+      "executionOwner": "server",
+      "id": "server-01",
+      "title": "Trusted conversation and turn binding",
+      "type": "server-code"
+    },
+    {
+      "executionOwner": "server",
+      "id": "server-02",
+      "title": "Three-source concurrent prepare",
+      "type": "server-fan-out"
+    },
+    {
+      "executionOwner": "server",
+      "id": "server-10",
+      "title": "PostgreSQL confirmed-result selector",
+      "type": "server-read-only"
+    },
+    {
+      "executionOwner": "server",
+      "id": "server-11",
+      "title": "Controlled approved-knowledge adapter",
+      "type": "server-http"
+    },
+    {
+      "executionOwner": "server",
+      "id": "server-12",
+      "title": "Controlled public-search adapter",
+      "type": "server-http"
+    },
+    {
+      "executionOwner": "server",
+      "id": "server-20",
+      "title": "Normalize, budget, deduplicate, conflict",
+      "type": "server-code"
+    },
+    {
+      "executionOwner": "server",
+      "id": "server-21",
+      "title": "Bounded preparation store",
+      "type": "server-store"
+    },
+    {
+      "executionOwner": "dify-unpublished",
+      "id": "dify-00",
+      "title": "Validate advisor_model_input_json",
+      "type": "start"
+    },
+    {
+      "executionOwner": "dify-unpublished",
+      "id": "dify-10",
+      "title": "Intelligent advisor LLM",
+      "type": "llm"
+    },
+    {
+      "executionOwner": "dify-unpublished",
+      "id": "dify-20",
+      "title": "Emit advisor-draft.v1",
+      "type": "structured-output"
+    },
+    {
+      "executionOwner": "server",
+      "id": "server-30",
+      "title": "Exact-bind evidence and rebuild locators",
+      "type": "server-code"
+    },
+    {
+      "executionOwner": "server",
+      "id": "server-40",
+      "title": "Persist versioned advisor projection",
+      "type": "server-store"
+    },
+    {
+      "executionOwner": "server",
+      "id": "server-50",
+      "title": "Formal status, message JSON, lifecycle SSE",
+      "type": "server-api"
+    }
+  ],
+  "optionalFormalTool": {
+    "enabled": false,
+    "reason": "outside_task011d_round2_runtime"
+  },
+  "publishAllowed": false,
+  "rollbackProfile": "task011a-formal-chatflow",
+  "round": 2,
+  "round2FormalAdapter": {
+    "advisorInput": "advisor-model-input.v1",
+    "advisorOutput": "advisor-draft.v1",
+    "blockingRequiresControlledConfirmation": true,
+    "collectionStore": "memory_single_worker",
+    "conversationMemory": false,
+    "crossProcessGate": "postgresql_advisory_lock",
+    "implicitRetry": false,
+    "profile": "explicit_opt_in_only",
+    "publishAllowed": false,
+    "responseModes": [
+      "streaming",
+      "blocking"
+    ],
+    "serverExactBinding": true
+  },
+  "schemaVersion": "task011d-intelligent-answering-blueprint.v1",
+  "streamingTerminal": {
+    "acceptedEmptyErrorShapes": [
+      "missing",
+      "null",
+      "empty_string"
+    ],
+    "aliasesMustMatch": true,
+    "fallbackAllowed": false,
+    "messageEndIdAliases": [
+      "id",
+      "message_id"
+    ],
+    "messageEndIdRequired": true,
+    "messageReplaceAllowed": false,
+    "requiredStatus": "succeeded",
+    "retryAllowed": false,
+    "traceBinding": "all_events",
+    "workflowFinishedCount": 1
+  }
+}
